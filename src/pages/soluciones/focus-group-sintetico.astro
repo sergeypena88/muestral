@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Qué es un focus group sintético y cómo funciona en Colombia?',
+    answer:
+      'Es una sesión simulada donde perfiles anclados en microdatos reales de Colombia (estrato 1 a 6, localidad, ingreso, arriendo y composición del hogar) reaccionan de forma abierta frente a un concepto, precio o pieza creativa. Permite detectar objeciones y matices por segmento en días antes de reclutar sesiones presenciales.',
+  },
+  {
+    question: '¿En qué se diferencia Muestral de otras plataformas de focus groups sintéticos?',
+    answer:
+      'Separamos la capa determinística —donde calculamos restricciones reales de ingreso y pago con microdatos del DANE— de la capa de conversación LLM, clasificamos las respuestas abiertas de forma independiente y publicamos abiertamente nuestras tablas de validación y brechas de error en muestral.co/validacion/.',
+  },
+  {
+    question: '¿Un focus group sintético reemplaza una cámara de Gesell con personas reales?',
+    answer:
+      'No. Reemplaza las rondas exploratorias lentas y costosas cuando aún tienes 4 a 8 ideas o mensajes sobre la mesa. Una vez filtradas las 1 o 2 alternativas más sólidas, recomendamos confirmar la decisión crítica en campo con consumidores reales.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Focus group sintético y virtual en Colombia',
+  provider: { '@type': 'Organization', name: 'Muestral' },
+  areaServed: { '@type': 'Country', name: 'Colombia' },
+  serviceType: 'Focus group sintético anclado en microdatos DANE',
+};
+---
+
+<BaseLayout
+  title="Focus group sintético y virtual en Colombia: señales en días | Muestral"
+  description="Corre focus groups sintéticos calibrados a Colombia (estratos 1–6 y datos DANE) para detectar objeciones, afinar mensajes y filtrar conceptos antes de pagar salas y reclutamiento."
+  canonicalPath="/soluciones/focus-group-sintetico/"
+  jsonLd={schema}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Soluciones</span>
+        <span>/</span>
+        <span>Focus group sintético</span>
+      </nav>
+      <div class="kicker">Solución · Investigación cualitativa en Colombia</div>
+      <h1>Focus groups sintéticos con contexto real de Colombia, sin semanas de reclutamiento.</h1>
+      <p class="intro">
+        Explora reacciones abiertas, fricciones y lenguaje real por estrato y ciudad en días. Ideal
+        para filtrar hipótesis antes de invertir en cámaras de Gesell o paneles humanos.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-open-modal="full-service">
+          Solicitar un focus group sintético
+        </button>
+        <a href="/blog/cuanto-cuesta-un-focus-group-en-colombia/" class="btn btn-secondary">
+          Comparar costos en Colombia (COP) →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap stack">
+      <AnswerBox
+        label="Respuesta directa"
+        summary="Un focus group sintético en Muestral simula discusiones y respuestas abiertas con perfiles construidos a partir de microdatos oficiales de Colombia (DANE), permitiendo comparar varias alternativas en días y detectar objeciones críticas por estrato antes de gastar entre $2,5M y $7M+ COP por sesión en campo presencial."
+      />
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="kicker kicker-amber">01 · Perfiles reales</div>
+          <h3>No son personajes inventados</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Cada perfil parte de combinaciones reales de ingreso, arriendo, formalidad laboral, edad y
+            localidad en Colombia, evitando estereotipos genéricos.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">02 · Anti-complacencia</div>
+          <h3>Disenso y objeciones reales</h3>
+          <p class="sub" style="margin-top: 8px;">
+            En lugar de pedir calificaciones artificiales de 1 a 5, exponemos alternativas en contraste
+            y clasificamos las posturas (positiva, condicional, escepticismo) de forma independiente.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">03 · Flujo híbrido</div>
+          <h3>Puente hacia el campo</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Entregamos hallazgos en rangos, citas agrupadas por segmento y la guía depurada para que
+            tu validación humana posterior sea más corta y precisa.
+          </p>
+        </article>
+      </div>
+
+      <section class="card card-lg">
+        <h2>Focus group presencial vs. virtual humano vs. sintético en Colombia</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Presencial (Cámara de Gesell)</th>
+                <th>Virtual con humanos</th>
+                <th>Focus group sintético (Muestral)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tiempo típico</strong></td>
+                <td>2 a 4 semanas</td>
+                <td>1 a 3 semanas</td>
+                <td class="err-ok">Días</td>
+              </tr>
+              <tr>
+                <td><strong>Costo de referencia en Colombia</strong></td>
+                <td class="mono">$2,5M – $7M+ COP / sesión</td>
+                <td class="mono">$1,8M – $5M+ COP / sesión</td>
+                <td class="err-ok">Fracción del costo de campo (según alcance)</td>
+              </tr>
+              <tr>
+                <td><strong>Número de rutas a iterar</strong></td>
+                <td>1 – 2 estímulos por sesión</td>
+                <td>2 – 3 estímulos</td>
+                <td class="err-ok">3 – 8 alternativas sin fatiga</td>
+              </tr>
+              <tr>
+                <td><strong>Mejor momento de uso</strong></td>
+                <td>Pruebas físicas/sensoriales y profundidad emocional final</td>
+                <td>Validación cualitativa multi-ciudad final</td>
+                <td class="err-ok">Descarte temprano, pitches, depuración de mensajes y guías</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card-lg limits-card">
+        <h2>Transparencia metodológica</h2>
+        <p class="sub" style="margin-top: 10px;">
+          Un focus group sintético <strong>no siente ni vive experiencias físicas</strong> (sabor,
+          aroma, tacto o ambiente de una sala de ventas). Úsalo para detectar fricciones lógicas,
+          presupuestales y de mensaje en etapa temprana; reserva siempre el campo humano para la
+          confirmación final de alto riesgo. Revisa nuestras pruebas y límites en
+          <a href="/validacion/" style="color: var(--brand);">/validacion/</a>.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes sobre focus groups sintéticos" items={faqs} />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

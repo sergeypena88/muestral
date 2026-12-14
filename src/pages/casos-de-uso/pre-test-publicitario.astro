@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Qué piezas se pueden evaluar en un pre-test publicitario con Muestral?',
+    answer:
+      'Territorios creativos, guiones de comerciales, claims y promesas de valor, copys de anuncios para Meta/TikTok/YouTube, titulares de landing pages y argumentarios comerciales de salas de venta.',
+  },
+  {
+    question: '¿Cuándo usar Muestral frente a un pre-test tradicional con Invamer, CNC o Brandstrat?',
+    answer:
+      'Cuando tienes 4 a 6 rutas creativas y necesitas descartar las débiles en días (por ejemplo para un pitch o antes de producir un comercial). Para campañas masivas de televisión o inversión publicitaria alta, Muestral te ayuda a llegar con las 1–2 mejores piezas listas para validación final con humanos.',
+  },
+  {
+    question: '¿Qué métricas entrega el pre-test?',
+    answer:
+      'Preferencia relativa en elección forzada A/B entre rutas, claridad percibida del mensaje, mapa de objeciones y disparadores de escepticismo por estrato y ciudad, más recomendaciones concretas de ajuste antes de pautar.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Pre-test publicitario con audiencias sintéticas en Colombia',
+  provider: { '@type': 'Organization', name: 'Muestral' },
+  areaServed: { '@type': 'Country', name: 'Colombia' },
+};
+---
+
+<BaseLayout
+  title="Pre-test publicitario en Colombia en días: valida campañas antes de pautar | Muestral"
+  description="Evalúa comerciales, copys, claims y territorios creativos con audiencias sintéticas calibradas a Colombia antes de producir o pautar en Meta, TikTok o TV."
+  canonicalPath="/casos-de-uso/pre-test-publicitario/"
+  jsonLd={schema}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Casos de uso</span>
+        <span>/</span>
+        <span>Pre-test publicitario</span>
+      </nav>
+      <div class="kicker">Caso de uso · Publicidad y creatividad en Colombia</div>
+      <h1>Pre-test publicitario antes de gastar en producción o pauta.</h1>
+      <p class="intro">
+        Detecta en días qué promesa convence, qué frase genera escepticismo y qué objeciones
+        aparecen por estrato en Colombia antes de rodar el comercial o encender pauta.
+      </p>
+      <div class="hero-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-open-modal="full-service"
+          data-modal-industry="Agencias de publicidad y marketing"
+        >
+          Solicitar un pre-test publicitario
+        </button>
+        <a href="/industrias/agencias-de-publicidad-y-marketing/" class="btn btn-secondary">
+          Ver solución para agencias →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap stack">
+      <AnswerBox
+        label="Cómo funciona el pre-test publicitario en Muestral"
+        summary="El pre-test publicitario con Muestral enfrenta entre 3 y 6 rutas creativas (guiones, copys o claims) en comparación forzada y preguntas abiertas frente a audiencias sintéticas ancladas en el contexto socioeconómico colombiano, entregando en días un diagnóstico de claridad, credibilidad y objeciones por segmento antes de producir o validar en campo."
+      />
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="kicker kicker-amber">01 · Claridad</div>
+          <h3>¿Se entiende la propuesta en 5 segundos?</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Identificamos frases ambiguas, jerga corporativa o beneficios que no se conectan con el
+            problema real del comprador colombiano.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">02 · Credibilidad</div>
+          <h3>Dónde salta el escepticismo</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Detectamos promesas que suenan exageradas o generan sospecha de "letra pequeña" en
+            estratos 2, 3, 4 y 5 antes de quemar pauta.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">03 · Contraste A/B</div>
+          <h3>Torneo de claims sin sesgo positivo</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Obligamos a elegir entre alternativas concretas para revelar qué ruta resiste mejor la
+            comparación y cuál conviene descartar hoy.
+          </p>
+        </article>
+      </div>
+
+      <section class="card card-lg">
+        <h2>Qué recibes en el entregable de pre-test</h2>
+        <ul class="bullets">
+          <li>
+            <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Ranking en rangos de preferencia relativa</strong> entre tus rutas creativas o piezas candidatas.</span>
+          </li>
+          <li>
+            <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Mapa de objeciones por estrato y segmento</strong> con respuestas abiertas clasificadas de forma independiente.</span>
+          </li>
+          <li>
+            <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Ajustes concretos de copy/claim</strong> y diseño de prueba rápida en campo (o A/B en pauta real) para las 1–2 piezas ganadoras.</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes sobre pre-test publicitario" items={faqs} />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

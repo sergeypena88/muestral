@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Qué tipo de conceptos se pueden probar antes de desarrollar o lanzar?',
+    answer:
+      'Proyectos inmobiliarios (tipologías, área vs. zonas comunes), nuevos productos o planes de suscripción, propuestas de valor B2C/B2B, paquetes de beneficios y reposicionamientos de marca en Colombia.',
+  },
+  {
+    question: '¿Cuántos conceptos conviene comparar en un mismo estudio?',
+    answer:
+      'Lo ideal es probar entre 3 y 6 alternativas bien diferenciadas bajo Diseño Backward, de modo que el contraste obligue a revelar qué atributo realmente mueve la elección y cuál es prescindible.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Test de concepto con audiencias sintéticas en Colombia',
+  provider: { '@type': 'Organization', name: 'Muestral' },
+  areaServed: { '@type': 'Country', name: 'Colombia' },
+};
+---
+
+<BaseLayout
+  title="Test de concepto en Colombia: valida ideas antes de invertir | Muestral"
+  description="Filtra conceptos de producto, proyectos inmobiliarios y propuestas de valor en días con audiencias sintéticas calibradas a Colombia y enfoque híbrido hacia campo."
+  canonicalPath="/casos-de-uso/test-de-concepto/"
+  jsonLd={schema}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Casos de uso</span>
+        <span>/</span>
+        <span>Test de concepto</span>
+      </nav>
+      <div class="kicker">Caso de uso · Innovación y producto en Colombia</div>
+      <h1>Test de concepto en días para descartar rápido lo que no despegará.</h1>
+      <p class="intro">
+        Antes de comprometer presupuesto en desarrollo, obra o un panel humano amplio, somete tus
+        conceptos a un torneo estructurado frente a audiencias ancladas en datos de Colombia.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-open-modal="full-service">
+          Solicitar un test de concepto
+        </button>
+        <a href="/herramientas/" class="btn btn-secondary">Calcular ahorro de tiempo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap stack">
+      <AnswerBox
+        label="Resumen del método"
+        summary="Un test de concepto en Muestral aplica Diseño Backward: define qué decisión está en juego, ancla las restricciones económicas del hogar colombiano con datos reales del DANE y somete tus conceptos a comparación A/B y preguntas abiertas para priorizar cuáles 1 o 2 merecen pasar a validación en campo."
+      />
+
+      <div class="grid-2">
+        <article class="card card-lg">
+          <div class="kicker">Aplicación · Constructoras</div>
+          <h3>Concepto de proyecto inmobiliario</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Evalúa qué pesa más por estrato y localidad: mayor área privada, plazo de cuota inicial a
+            36 meses, acabados incluidos o amenidades específicas en proyectos VIS y No VIS.
+          </p>
+          <div style="margin-top: 14px;">
+            <a href="/industrias/constructoras/" class="text-link">Ver vertical Constructoras →</a>
+          </div>
+        </article>
+
+        <article class="card card-lg">
+          <div class="kicker">Aplicación · Marcas y Agencias</div>
+          <h3>Nuevos productos, planes y propuestas de valor</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Compara propuestas de suscripción, lanzamientos de consumo masivo o servicios financieros
+            en Colombia para identificar diferenciación real y barreras de adopción.
+          </p>
+          <div style="margin-top: 14px;">
+            <a href="/industrias/agencias-de-publicidad-y-marketing/" class="text-link">
+              Ver vertical Agencias →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes sobre test de concepto" items={faqs} />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

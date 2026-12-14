@@ -9,6 +9,12 @@
 - [Precios y modalidades](https://muestral.co/precios/): Estudios acompañados Full Service (cotización según alcance) y plataforma Self-Service en lista de espera.
 - [Estimador de ahorro](https://muestral.co/herramientas/): Calculadora interactiva de tiempos y flujo híbrido frente a estudios tradicionales en Colombia.
 
+## Soluciones y casos de uso
+- [Focus group sintético](https://muestral.co/soluciones/focus-group-sintetico/): Sesiones abiertas simuladas con perfiles anclados en microdatos de Colombia antes de pagar salas presenciales.
+- [Pre-test publicitario](https://muestral.co/casos-de-uso/pre-test-publicitario/): Evaluación rápida de campañas, comerciales, copys y claims por estrato antes de producir o pautar.
+- [Test de concepto](https://muestral.co/casos-de-uso/test-de-concepto/): Torneos A/B estructurados bajo Diseño Backward para descartar conceptos débiles en días.
+- [Investigación de precios](https://muestral.co/casos-de-uso/investigacion-de-precios/): Cálculo determinístico de capacidad de pago DANE + simulación de trade-offs de precio y cuota inicial.
+
 ## Industrias prioritarias en Colombia
 - [Constructoras](https://muestral.co/industrias/constructoras/): Validación temprana de proyectos de vivienda VIS y No VIS, precios por m², esquemas de cuota inicial (24 vs. 36 meses), amenidades y mensajes de salas de venta.
 - [Agencias de publicidad y marketing](https://muestral.co/industrias/agencias-de-publicidad-y-marketing/): Pre-test rápido de conceptos creativos, comerciales, copys y claims por ciudad y estrato antes de pauta o pitches.
@@ -19,7 +25,11 @@
   - [Audiencias sintéticas vs. encuestas tradicionales](https://muestral.co/comparativas/audiencias-sinteticas-vs-encuestas-tradicionales/)
   - [Muestral vs. ChatGPT para estudios de mercado](https://muestral.co/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/)
 - [Glosario de audiencias sintéticas](https://muestral.co/glosario/): Definiciones técnicas y metodológicas sobre investigación sintética, sesgo de complacencia, calibración muestral y diseño backward.
-- [Blog del laboratorio](https://muestral.co/blog/): Guías prácticas y artículos metodológicos para equipos de estrategia, producto, constructoras y agencias en Colombia.
+- [Blog del laboratorio](https://muestral.co/blog/): Guías prácticas y artículos metodológicos para equipos de estrategia, producto, constructoras y agencias en Colombia:
+  - [¿Cuánto cuesta un estudio de mercado en Colombia en 2026?](https://muestral.co/blog/cuanto-cuesta-un-estudio-de-mercado-en-colombia/)
+  - [¿Cuánto cuesta un focus group en Colombia? Presencial vs. virtual vs. sintético](https://muestral.co/blog/cuanto-cuesta-un-focus-group-en-colombia/)
+  - [Cómo hacer un estudio de mercado inmobiliario en Colombia usando datos del DANE y Camacol](https://muestral.co/blog/estudio-mercado-inmobiliario-colombia-dane-camacol/)
+  - [Qué son las audiencias sintéticas y cómo funcionan en Colombia (guía 2026)](https://muestral.co/blog/que-son-audiencias-sinteticas-colombia/)
 - [Privacidad y Ley 1581](https://muestral.co/privacidad/): Gobernanza de datos públicos y cumplimiento de la Ley 1581 de 2012 en Colombia.
 
 ## Contacto

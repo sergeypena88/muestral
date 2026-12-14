@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Por qué fallan la mayoría de herramientas de IA al hacer investigación de precios?',
+    answer:
+      'Porque un LLM genérico no tiene restricción presupuestal: puede responder que "sí pagaría" un precio que excede la capacidad real de un hogar colombiano. En Muestral calculamos primero la capacidad de pago en código determinístico sobre microdatos del DANE (ingresos, arriendo, tasas y formalidad) antes de simular preferencias.',
+  },
+  {
+    question: '¿Se puede usar Muestral para definir precios finales sin hablar con clientes reales?',
+    answer:
+      'Sirve para acotar rangos realistas, detectar techos de pago por estrato y comparar esquemas (por ejemplo, precio base con cuota inicial a 36 meses vs. +12% con mayor área). La fijación fina final de precio en lanzamientos de alto volumen siempre conviene confirmarla en campo o con pruebas reales de demanda.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Investigación de precios y capacidad de pago en Colombia',
+  provider: { '@type': 'Organization', name: 'Muestral' },
+  areaServed: { '@type': 'Country', name: 'Colombia' },
+};
+---
+
+<BaseLayout
+  title="Investigación de precios y capacidad de pago en Colombia (DANE) | Muestral"
+  description="Evalúa precios, esquemas de pago y elasticidad en Colombia combinando una capa determinística sobre ingresos y arriendo reales del DANE con simulación de elección."
+  canonicalPath="/casos-de-uso/investigacion-de-precios/"
+  jsonLd={schema}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Casos de uso</span>
+        <span>/</span>
+        <span>Investigación de precios</span>
+      </nav>
+      <div class="kicker">Caso de uso · Pricing y demanda real en Colombia</div>
+      <h1>Investigación de precios sin optimismo inventado.</h1>
+      <p class="intro">
+        Antes de preguntar cuánto pagaría un consumidor, calculamos cuánto puede pagar realmente su
+        hogar en Colombia usando microdatos oficiales del DANE y restricciones financieras reales.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-open-modal="full-service">
+          Evaluar un esquema de precios
+        </button>
+        <a href="/validacion/#capa-deterministica" class="btn btn-secondary">
+          Ver validación de embudo financiero →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap stack">
+      <AnswerBox
+        label="La ventaja determinística de Muestral en pricing"
+        summary="A diferencia de encuestas sintéticas basadas solo en prompts, Muestral separa el cálculo de capacidad de pago (ingresos del hogar, arriendo actual, salario mínimo, tasas e indexación en código determinístico sobre DANE EM 2025) de la simulación de preferencia y objeciones, reduciendo la brecha entre lo que un consumidor dice y lo que realmente puede sostener."
+      />
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="kicker kicker-amber">01 · Embudo financiero</div>
+          <h3>Restricción presupuestal real</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Filtramos qué porcentaje de hogares por localidad y estrato realmente califica para un
+            ticket o cuota mensual antes de interpretar la intención declarada.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">02 · Trade-offs</div>
+          <h3>Precio vs. plazo vs. atributos</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Contrastamos escenarios concretos (ej. cuota inicial a 24 vs. 36 meses, plan mensual vs.
+            anual, paquetes con/sin beneficios) en elección forzada.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">03 · Rangos auditables</div>
+          <h3>Escenarios bajo, central y alto</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Reportamos siempre rangos sobre 5 sorteos de imputación y semilla fija
+            (<code>seed=2026</code>), nunca un número mágico puntual sin margen de error.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes sobre investigación de precios" items={faqs} />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

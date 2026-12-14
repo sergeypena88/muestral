@@ -14,7 +14,44 @@ const isActive = (path: string) =>
     </a>
 
     <nav class="nav-desktop" aria-label="Navegación principal">
-      <a href="/#como-funciona" class:list={['nav-link']}>Cómo funciona</a>
+      <div class="nav-dropdown">
+        <button
+          type="button"
+          class:list={[
+            'nav-link nav-trigger',
+            { active: isActive('/soluciones/') || isActive('/casos-de-uso/') },
+          ]}
+          aria-expanded="false"
+        >
+          <span>Soluciones</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="dropdown-menu">
+          <a href="/soluciones/focus-group-sintetico/" class="dropdown-item">
+            <strong>Focus group sintético</strong>
+            <span>Sesiones abiertas por estrato y ciudad en días</span>
+          </a>
+          <a href="/casos-de-uso/pre-test-publicitario/" class="dropdown-item">
+            <strong>Pre-test publicitario</strong>
+            <span>Evalúa campañas, comerciales y claims antes de pautar</span>
+          </a>
+          <a href="/casos-de-uso/test-de-concepto/" class="dropdown-item">
+            <strong>Test de concepto</strong>
+            <span>Filtra ideas y ofertas en torneos A/B estructurados</span>
+          </a>
+          <a href="/casos-de-uso/investigacion-de-precios/" class="dropdown-item">
+            <strong>Investigación de precios</strong>
+            <span>Capacidad de pago real DANE + elasticidad en rangos</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="/#como-funciona" class="dropdown-item">
+            <strong>Cómo funciona Muestral</strong>
+            <span>Proceso de 3 pasos y fichas de perfiles locales</span>
+          </a>
+        </div>
+      </div>
 
       <div class="nav-dropdown">
         <button
@@ -126,8 +163,15 @@ const isActive = (path: string) =>
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <div class="wrap mobile-drawer-inner">
       <div class="mobile-group">
+        <div class="mobile-group-label">Soluciones y casos de uso</div>
+        <a href="/soluciones/focus-group-sintetico/">Focus group sintético</a>
+        <a href="/casos-de-uso/pre-test-publicitario/">Pre-test publicitario</a>
+        <a href="/casos-de-uso/test-de-concepto/">Test de concepto</a>
+        <a href="/casos-de-uso/investigacion-de-precios/">Investigación de precios</a>
+      </div>
+
+      <div class="mobile-group">
         <div class="mobile-group-label">Plataforma y rigor</div>
-        <a href="/#como-funciona">Cómo funciona</a>
         <a href="/validacion/">Validación con datos reales</a>
         <a href="/cobertura-colombia/">Cobertura Colombia (DANE)</a>
         <a href="/precios/">Precios y modalidades</a>
