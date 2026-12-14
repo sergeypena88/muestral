@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+---
+
+<BaseLayout
+  title="Estudios abiertos sobre consumidores y demanda en Colombia | Muestral"
+  description="Estudios abiertos, benchmarks y tablas auditables publicadas por Muestral sobre vivienda, consumo y percepción publicitaria en Colombia."
+  canonicalPath="/estudios/"
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Estudios abiertos</span>
+      </nav>
+      <div class="kicker">Laboratorio abierto · Colombia</div>
+      <h1>Estudios abiertos y benchmarks en HTML auditable.</h1>
+      <p class="intro">
+        Publicamos hallazgos, tablas y límites en abierto —no encerrados en PDFs promocionales—
+        para que marcas, constructoras, agencias y periodistas puedan revisar la metodología antes de
+        citar un dato.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Política de publicación abierta"
+        summary="Cada estudio publicado por Muestral declara su fuente base (ej. DANE EM 2025), tamaño de muestra o hogares expandidos, distinción entre capa determinística y capa sintética, márgenes de error observados y qué NO concluye el estudio."
+      />
+
+      <article class="card card-lg card-highlight">
+        <div class="study-meta">
+          <span class="pill pill-ok">Publicado · Benchmark base</span>
+          <span class="mono" style="font-size: 12px; color: var(--subtle);">DANE EM 2025 × Camacol × Asobancaria</span>
+        </div>
+        <h2 style="margin-top: 14px;">Validación de demanda de vivienda en Bogotá y 21 municipios</h2>
+        <p class="sub" style="margin-top: 10px;">
+          Evaluación sobre 58.914 hogares (2,93 millones expandidos) contrastando embudo financiero,
+          top 5 de localidades de búsqueda y pruebas piloto de capa de voz LLM con brechas abiertas
+          documentadas.
+        </p>
+        <div style="margin-top: 18px;">
+          <a href="/validacion/" class="btn btn-primary btn-sm">Leer estudio y tablas completas →</a>
+        </div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="pill pill-brand">En preparación · Constructoras</span>
+          <h3 style="margin-top: 12px;">
+            Sensibilidad a cuota inicial (24 vs. 36 meses) en vivienda VIS y No VIS en Colombia
+          </h3>
+          <p class="sub" style="margin-top: 8px;">
+            Estudio abierto sobre fricciones financieras y objeciones por localidad y estrato con
+            tablas HTML y resumen descargable.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-brand">En preparación · Agencias</span>
+          <h3 style="margin-top: 12px;">
+            ¿Qué claims publicitarios generan más escepticismo en consumidores colombianos?
+          </h3>
+          <p class="sub" style="margin-top: 8px;">
+            Contraste entre respuestas abiertas sintéticas y validación humana en categorías de
+            consumo y servicios financieros.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .study-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>

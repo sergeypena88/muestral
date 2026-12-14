@@ -1,0 +1,49 @@
+:root {
+  /* Type scale */
+  --t-xs: 12px;
+  --t-sm: 14px;
+  --t-md: 16px;
+  --t-lg: 18px;
+  --t-xl: 22px;
+  --t-2xl: clamp(30px, 3.4vw, 44px);
+  --t-3xl: clamp(36px, 4.8vw, 60px);
+
+  /* Palette — Muestral Editorial Light System */
+  --bg: #ffffff;
+  --warm: #f6f4ee;
+  --tint: #f2f5f4;
+  --ink: #111827;
+  --muted: #4b5563;
+  --subtle: #6b7280;
+  --line: #e5e7eb;
+
+  /* Brand & Semantic Accents */
+  --brand: #0f4c5c;
+  --brand-2: #0b3a47;
+  --brand-soft: #e3eef0;
+  --ok: #15803d;
+  --ok-soft: #e7f5ec;
+  --warn: #b45309;
+  --warn-soft: #fdf3e4;
+  --amber: #b45309;
+  --amber-soft: #fdf3e4;
+
+  /* Dark Showcase Panel */
+  --dark: #141821;
+  --dark-2: #1d2330;
+  --dark-line: #2a3140;
+  --dark-ink: #e8ebf0;
+  --dark-muted: #b4bcc8;
+
+  /* Typography */
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Layout */
+  --r: 14px;
+  --r-lg: 18px;
+  --wrap: 1160px;
+  --wrap-narrow: 920px;
+  --header-h: 68px;
+}

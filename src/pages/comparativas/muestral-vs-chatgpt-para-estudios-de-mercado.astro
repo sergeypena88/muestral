@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Por qué ChatGPT suele decir que casi cualquier producto o campaña es buena idea?',
+    answer:
+      'Por el sesgo de complacencia (sycophancy): los modelos conversacionales están entrenados para ser amables y complacer al usuario, además de carecer de restricciones reales de ingreso, arriendo o capacidad de pago de un hogar colombiano.',
+  },
+  {
+    question: '¿Cómo mitiga Muestral esos sesgos?',
+    answer:
+      'Calculamos primero las restricciones económicas reales en código determinístico sobre microdatos del DANE, usamos preguntas abiertas clasificadas de forma independiente en lugar de escalas arbitrarias, y publicamos los casos donde el LLM sigue siendo sensible al prompt en nuestra página de validación.',
+  },
+];
+---
+
+<BaseLayout
+  title="Muestral vs. ChatGPT para estudios de mercado en Colombia | Muestral"
+  description="Por qué pedirle a ChatGPT que actúe como consumidor colombiano genera sesgo de complacencia y cómo Muestral ancla cada perfil en microdatos reales del DANE."
+  canonicalPath="/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/"
+  ogType="article"
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/comparativas/">Comparativas</a>
+        <span>/</span>
+        <span>Muestral vs. ChatGPT</span>
+      </nav>
+      <div class="kicker">Calibración vs. Prompting plano</div>
+      <h1>Muestral vs. ChatGPT para estudios de mercado</h1>
+      <p class="intro">
+        Muchos equipos ya probaron escribir "actúa como un comprador estrato 3 en Bogotá" en un
+        chatbot. Aquí explicamos exactamente dónde falla ese enfoque y qué cambia cuando separas
+        cálculo determinístico y capa de voz.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Veredicto rápido"
+        summary="ChatGPT sin calibración sirve para lluvia de ideas rápida, pero falla como herramienta de decisión porque inventa presupuestos, sufre sesgo de complacencia y no refleja la distribución demográfica real de Colombia. Muestral ancla cada perfil en microdatos oficiales del DANE (58.914 hogares en EM 2025), calcula capacidad de pago antes de preguntar y reporta rangos con error auditado."
+      />
+
+      <section class="card card-lg">
+        <h2>Diferencias técnicas clave</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dimensión</th>
+                <th>ChatGPT / LLM genérico</th>
+                <th>Muestral (Calibrado Colombia)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Origen del perfil</strong></td>
+                <td class="err-warn">Arquetipo estereotipado inventado por prompt</td>
+                <td class="err-ok">Microdatos oficiales DANE (localidad, estrato, ingreso, arriendo)</td>
+              </tr>
+              <tr>
+                <td><strong>Capacidad de pago</strong></td>
+                <td class="err-warn">No calcula restricciones reales del hogar</td>
+                <td class="err-ok">Motor financiero determinístico con tasas y topes versionados</td>
+              </tr>
+              <tr>
+                <td><strong>Sesgo de complacencia</strong></td>
+                <td class="err-warn">Alto (tiende a validar la idea del usuario)</td>
+                <td class="err-ok">Controlado con A/B forzado y clasificación independiente</td>
+              </tr>
+              <tr>
+                <td><strong>Reproducibilidad y auditoría</strong></td>
+                <td>Cambia en cada chat; sin semilla ni error medido</td>
+                <td class="err-ok">Semilla fija (<code>seed=2026</code>), 5 sorteos y rangos auditables</td>
+              </tr>
+              <tr>
+                <td><strong>Contraste contra realidad</strong></td>
+                <td>Ninguno</td>
+                <td class="err-ok">Contrastado contra Camacol, Asobancaria y La Galería</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card-lg limits-card">
+        <h2>Prueba abierta de lo que descartamos</h2>
+        <p class="sub" style="margin-top: 10px;">
+          En nuestra propia <a href="/validacion/#capa-voz" style="color: var(--brand);">página de validación</a>
+          documentamos los errores de los LLMs cuando se usan sin controles (por ejemplo, preguntas
+          amplias de opinión con 85% positivo frente a 50% real, o selección múltiple sin tope con
+          88% frente a 8% real). Precisamente por eso no vendemos "chats con personas", sino diseño
+          experimental controlado.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

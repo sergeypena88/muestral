@@ -1,0 +1,422 @@
+---
+// Synchronized 3-step workflow + Synthetic Persona Card (fixes initial active tab bug and links steps to profiles)
+---
+
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Cómo funciona</div>
+      <h2>Paneles con contexto local real, no personajes inventados.</h2>
+      <p class="lead">
+        Definimos la decisión contigo, corremos el panel con contexto colombiano y te entregamos
+        resultados en rangos listos para decidir.
+      </p>
+    </div>
+
+    <div class="how-grid" id="personaShowcase">
+      <div class="steps-col" role="list" aria-label="Pasos del proceso">
+        <button type="button" class="step-card active" data-step="0" aria-pressed="true">
+          <div class="step-num mono">01</div>
+          <div>
+            <div class="step-kicker mono">Paso 1 · Muestra local</div>
+            <h3>Arma tu muestra sintética local</h3>
+            <p>
+              Configuramos perfiles desde microdatos reales de Bogotá y principales ciudades:
+              localidad, estrato, tenencia de vivienda, ingreso y composición del hogar.
+            </p>
+          </div>
+        </button>
+
+        <button type="button" class="step-card" data-step="1" aria-pressed="false">
+          <div class="step-num mono">02</div>
+          <div>
+            <div class="step-kicker mono">Paso 2 · Estímulo y contraste</div>
+            <h3>Corre pruebas de elección y objeciones</h3>
+            <p>
+              Evaluamos conceptos, precios, cuotas iniciales o piezas creativas mediante
+              preguntas abiertas y comparaciones estructuradas A/B por segmento.
+            </p>
+          </div>
+        </button>
+
+        <button type="button" class="step-card" data-step="2" aria-pressed="false">
+          <div class="step-num mono">03</div>
+          <div>
+            <div class="step-kicker mono">Paso 3 · Decisión accionable</div>
+            <h3>Recibe un plan accionable</h3>
+            <p>
+              Entregamos hallazgos en rangos, objeciones por estrato o localidad y la prueba
+              mínima sugerida en campo para confirmar lo que sí merece inversión.
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <div class="persona-card" aria-label="Ficha ilustrativa de perfil sintético">
+        <div class="pc-top">
+          <div class="pc-tabs" role="tablist" aria-label="Perfiles sintéticos ilustrativos">
+            <button type="button" class="pc-tab active" role="tab" aria-selected="true" data-persona="0">
+              Perfil Vivienda
+            </button>
+            <button type="button" class="pc-tab" role="tab" aria-selected="false" data-persona="1">
+              Perfil Consumo
+            </button>
+            <button type="button" class="pc-tab" role="tab" aria-selected="false" data-persona="2">
+              Perfil Agencia
+            </button>
+          </div>
+        </div>
+
+        <!-- Persona 0: Carolina (Vivienda) -->
+        <div class="pc-body" data-persona-pane="0">
+          <div class="pc-head">
+            <div class="pc-avatar avatar-teal">C</div>
+            <div>
+              <div class="pc-name">Carolina</div>
+              <div class="pc-role">Jefa de hogar · Planea comprar vivienda en 2 años</div>
+            </div>
+          </div>
+
+          <div class="pc-pills">
+            <span class="pill pill-brand">Estrato 3</span>
+            <span class="pill">Asalariada · Formal</span>
+            <span class="pill">Hogar de 3</span>
+          </div>
+
+          <dl class="pc-facts">
+            <div><dt>Edad y zona</dt><dd>34 años · Suba, Bogotá</dd></div>
+            <div><dt>Ingreso hogar</dt><dd class="mono">$4,9M–$5,6M / mes</dd></div>
+            <div><dt>Tenencia actual</dt><dd>Arriendo ($1,45M)</dd></div>
+            <div><dt>Composición</dt><dd>Con pareja · 1 menor</dd></div>
+            <div><dt>Seguridad social</dt><dd>Cotiza a pensión</dd></div>
+            <div><dt>Restricción clave</dt><dd>Cuota inicial a 36 meses</dd></div>
+          </dl>
+
+          <div class="pc-tags">
+            <span>Afiliada a caja</span>
+            <span>Crédito + ahorros</span>
+            <span>Sin vehículo</span>
+            <span class="tag-warn">Perfil ilustrativo</span>
+          </div>
+        </div>
+
+        <!-- Persona 1: Andrés (Consumo) -->
+        <div class="pc-body" data-persona-pane="1" hidden>
+          <div class="pc-head">
+            <div class="pc-avatar avatar-amber">A</div>
+            <div>
+              <div class="pc-name">Andrés</div>
+              <div class="pc-role">Comprador urbano · Uso diario y comparador de precios</div>
+            </div>
+          </div>
+
+          <div class="pc-pills">
+            <span class="pill pill-brand">Estrato 4</span>
+            <span class="pill">Profesional · Formal</span>
+            <span class="pill">Hogar de 2</span>
+          </div>
+
+          <dl class="pc-facts">
+            <div><dt>Edad y zona</dt><dd>31 años · Chapinero, Bogotá</dd></div>
+            <div><dt>Ingreso hogar</dt><dd class="mono">$7,8M–$9,2M / mes</dd></div>
+            <div><dt>Tenencia actual</dt><dd>Arriendo ($2,15M)</dd></div>
+            <div><dt>Composición</dt><dd>Con pareja · 0 menores</dd></div>
+            <div><dt>Ocupación</dt><dd>2 ocupados formales</dd></div>
+            <div><dt>Fricción típica</dt><dd>Sensibilidad a costos ocultos</dd></div>
+          </dl>
+
+          <div class="pc-tags">
+            <span>Tiene perro</span>
+            <span>Sin vehículo</span>
+            <span>Arriendo</span>
+            <span class="tag-warn">Perfil ilustrativo</span>
+          </div>
+        </div>
+
+        <!-- Persona 2: Laura (Publicidad / Agencias) -->
+        <div class="pc-body" data-persona-pane="2" hidden>
+          <div class="pc-head">
+            <div class="pc-avatar avatar-teal">L</div>
+            <div>
+              <div class="pc-name">Laura</div>
+              <div class="pc-role">Decisora de compras del hogar · Audiencia de campaña digital</div>
+            </div>
+          </div>
+
+          <div class="pc-pills">
+            <span class="pill pill-brand">Estrato 3</span>
+            <span class="pill">Independiente · Comercio</span>
+            <span class="pill">Hogar de 4</span>
+          </div>
+
+          <dl class="pc-facts">
+            <div><dt>Edad y zona</dt><dd>41 años · Engativá, Bogotá</dd></div>
+            <div><dt>Ingreso hogar</dt><dd class="mono">$4,2M–$5,1M / mes</dd></div>
+            <div><dt>Consumo medios</dt><dd>WhatsApp, YouTube, TV</dd></div>
+            <div><dt>Decisión</dt><dd>Compara reseñas antes de pagar</dd></div>
+            <div><dt>Señal creativa</dt><dd>Rechaza promesas exageradas</dd></div>
+            <div><dt>Uso agencia</dt><dd>Pre-test de copy y comercial</dd></div>
+          </dl>
+
+          <div class="pc-tags">
+            <span>Pre-test creativo</span>
+            <span>Objeciones reales</span>
+            <span>Segmentación local</span>
+            <span class="tag-warn">Perfil ilustrativo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const container = document.getElementById('personaShowcase');
+  if (container) {
+    const steps = Array.from(container.querySelectorAll<HTMLButtonElement>('.step-card'));
+    const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('.pc-tab'));
+    const panes = Array.from(container.querySelectorAll<HTMLElement>('[data-persona-pane]'));
+
+    function selectIndex(idx: number) {
+      steps.forEach((s, i) => {
+        const active = i === idx;
+        s.classList.toggle('active', active);
+        s.setAttribute('aria-pressed', String(active));
+      });
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panes.forEach((p, i) => {
+        p.hidden = i !== idx;
+      });
+    }
+
+    steps.forEach((step, idx) => step.addEventListener('click', () => selectIndex(idx)));
+    tabs.forEach((tab, idx) => tab.addEventListener('click', () => selectIndex(idx)));
+  }
+</script>
+
+<style>
+  .how-grid {
+    display: grid;
+    grid-template-columns: 0.94fr 1.06fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .steps-col {
+    display: grid;
+    gap: 14px;
+  }
+
+  .step-card {
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 14px;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+
+  .step-card:hover {
+    border-color: #cbd5e1;
+  }
+
+  .step-card.active {
+    border-color: var(--brand);
+    background: var(--tint);
+  }
+
+  .step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--tint);
+    color: var(--subtle);
+    border: 1px solid var(--line);
+  }
+
+  .step-card.active .step-num {
+    background: var(--brand);
+    color: #ffffff;
+    border-color: var(--brand);
+  }
+
+  .step-kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+
+  .step-card h3 {
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .step-card p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .persona-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 22px 48px -32px rgba(17, 24, 39, 0.22);
+  }
+
+  .pc-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .pc-tab {
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--subtle);
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+
+  .pc-tab.active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+  }
+
+  .pc-body {
+    margin-top: 20px;
+  }
+
+  .pc-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pc-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .avatar-teal {
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .avatar-amber {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .pc-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pc-role {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .pc-pills {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pc-facts {
+    margin: 18px 0 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .pc-facts dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--subtle);
+  }
+
+  .pc-facts dd {
+    margin: 3px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .pc-tags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pc-tags span {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--tint);
+    color: var(--muted);
+  }
+
+  .pc-tags .tag-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  @media (max-width: 920px) {
+    .how-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pc-facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

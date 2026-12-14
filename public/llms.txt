@@ -1,0 +1,28 @@
+# Muestral — Audiencias sintéticas ancladas en datos reales de Colombia
+
+> Muestral es un laboratorio colombiano de investigación de mercados con audiencias sintéticas y modelado de demanda real. Separa explícitamente lo calculado en código determinístico (a partir de microdatos oficiales del DANE) de lo simulado mediante modelos de lenguaje, declarando rangos de error y límites antes de validar en campo.
+
+## Páginas principales
+- [Inicio](https://muestral.co/): Propuesta de valor, demo ilustrativa, cómo funciona, cómo se construye y modalidades de trabajo (Full Service hoy, Self-Service en lista de espera).
+- [Validación con datos reales](https://muestral.co/validacion/): Reporte técnico auditable sobre DANE Encuesta Multipropósito 2025 (58.914 hogares / 2,93M hogares expandidos), contrastado contra Camacol 2025, Asobancaria y La Galería (error medio 4,7–5,5 pp en perfil mezclado de compradores; 4 de 5 localidades top; brechas abiertas y pruebas de capa de voz LLM).
+- [Cobertura Colombia y Calibración DANE](https://muestral.co/cobertura-colombia/): Estado de calibración actual (Bogotá y 21 municipios de Cundinamarca) y hoja de ruta a principales ciudades de Colombia por estratos 1–6.
+- [Precios y modalidades](https://muestral.co/precios/): Estudios acompañados Full Service (cotización según alcance) y plataforma Self-Service en lista de espera.
+- [Estimador de ahorro](https://muestral.co/herramientas/): Calculadora interactiva de tiempos y flujo híbrido frente a estudios tradicionales en Colombia.
+
+## Industrias prioritarias en Colombia
+- [Constructoras](https://muestral.co/industrias/constructoras/): Validación temprana de proyectos de vivienda VIS y No VIS, precios por m², esquemas de cuota inicial (24 vs. 36 meses), amenidades y mensajes de salas de venta.
+- [Agencias de publicidad y marketing](https://muestral.co/industrias/agencias-de-publicidad-y-marketing/): Pre-test rápido de conceptos creativos, comerciales, copys y claims por ciudad y estrato antes de pauta o pitches.
+
+## Recursos, Comparativas y Glosario
+- [Estudios abiertos](https://muestral.co/estudios/): Reportes y benchmarks públicos de Muestral sobre consumidores y demanda en Colombia.
+- [Comparativas](https://muestral.co/comparativas/):
+  - [Audiencias sintéticas vs. encuestas tradicionales](https://muestral.co/comparativas/audiencias-sinteticas-vs-encuestas-tradicionales/)
+  - [Muestral vs. ChatGPT para estudios de mercado](https://muestral.co/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/)
+- [Glosario de audiencias sintéticas](https://muestral.co/glosario/): Definiciones técnicas y metodológicas sobre investigación sintética, sesgo de complacencia, calibración muestral y diseño backward.
+- [Blog del laboratorio](https://muestral.co/blog/): Guías prácticas y artículos metodológicos para equipos de estrategia, producto, constructoras y agencias en Colombia.
+- [Privacidad y Ley 1581](https://muestral.co/privacidad/): Gobernanza de datos públicos y cumplimiento de la Ley 1581 de 2012 en Colombia.
+
+## Contacto
+- Sitio web: https://muestral.co
+- Correo: hola@muestral.co
+- Ubicación: Bogotá, Colombia

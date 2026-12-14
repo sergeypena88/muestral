@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt)
+);
+---
+
+<BaseLayout
+  title="Blog del laboratorio: Audiencias sintéticas e investigación en Colombia | Muestral"
+  description="Artículos metodológicos, guías prácticas y análisis sobre audiencias sintéticas, sesgos de IA, pre-test publicitario y validación inmobiliaria en Colombia."
+  canonicalPath="/blog/"
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Blog</span>
+      </nav>
+      <div class="kicker">Blog del laboratorio · Colombia</div>
+      <h1>Guías prácticas sobre audiencias sintéticas y rigor muestral.</h1>
+      <p class="intro">
+        Escribimos sobre qué funciona, dónde fallan los modelos de lenguaje y cómo combinar señales
+        sintéticas con validación real en campo para tomar mejores decisiones comerciales en
+        Colombia.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      {posts.map((post) => (
+        <a href={`/blog/${post.id}/`} class="card card-lg post-card">
+          <div class="post-meta">
+            <span class="pill pill-brand">{post.data.category}</span>
+            <span class="mono post-date">{post.data.publishedAt} · {post.data.readingTime}</span>
+          </div>
+          <h2 style="font-size: clamp(22px, 2.5vw, 30px); margin-top: 12px;">
+            {post.data.title}
+          </h2>
+          <p class="sub" style="margin-top: 10px;">{post.data.description}</p>
+          <span class="text-link" style="margin-top: 14px;">Leer artículo →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .post-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.16s ease, transform 0.14s ease;
+  }
+
+  .post-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .post-date {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+</style>

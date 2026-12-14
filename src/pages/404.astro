@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada | Muestral"
+  description="La ruta que buscas no existe en Muestral. Explora nuestro inicio, validación con datos reales, industrias en Colombia o recursos."
+>
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="kicker">Error 404</div>
+      <h1>No encontramos esta página.</h1>
+      <p class="lead" style="margin-top: 14px;">
+        Puedes volver al inicio o revisar directamente nuestra validación abierta y verticales en
+        Colombia.
+      </p>
+      <div style="margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="/" class="btn btn-primary">Volver al inicio</a>
+        <a href="/validacion/" class="btn btn-secondary">Ver validación real</a>
+        <a href="/glosario/" class="btn btn-secondary">Ir al glosario</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

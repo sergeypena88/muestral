@@ -1,0 +1,19 @@
+# Muestral (muestral.co) — Colombia
+# Permitimos explícitamente motores de búsqueda clásicos y buscadores de IA (GEO/AEO)
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://muestral.co/sitemap-index.xml

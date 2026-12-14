@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const terms = (await getCollection('glosario')).sort((a, b) =>
+  a.data.term.localeCompare(b.data.term, 'es')
+);
+
+const termSetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Glosario técnico de audiencias sintéticas e investigación de mercados en Colombia',
+  description:
+    'Definiciones claras y aplicadas a Colombia sobre audiencias sintéticas, calibración muestral, sesgo de complacencia, say-do gap y diseño backward.',
+  inLanguage: 'es-CO',
+  hasDefinedTerm: terms.map((t) => ({
+    '@type': 'DefinedTerm',
+    name: t.data.term,
+    description: t.data.shortDefinition,
+    url: `https://muestral.co/glosario/${t.id}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Glosario de Audiencias Sintéticas e Investigación de Mercados | Muestral"
+  description="Definiciones técnicas y prácticas sobre audiencias sintéticas, calibración muestral DANE, sesgo de complacencia, say-do gap, capa determinística y diseño backward en Colombia."
+  canonicalPath="/glosario/"
+  jsonLd={termSetSchema}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Glosario</span>
+      </nav>
+      <div class="kicker">Glosario técnico · SEO &amp; GEO</div>
+      <h1>Glosario de audiencias sintéticas e investigación en Colombia.</h1>
+      <p class="intro">
+        Definiciones directas sin humo para equipos de estrategia, constructoras, agencias de
+        publicidad y marketing e investigadores que evalúan incorporar audiencias sintéticas.
+      </p>
+
+      <div class="search-wrap">
+        <label for="glossarySearch" class="sr-only">Buscar término en el glosario</label>
+        <input
+          id="glossarySearch"
+          type="search"
+          placeholder="Filtrar términos (ej. complacencia, calibración, DANE, backward...)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow">
+      <div class="grid-2" id="glossaryGrid">
+        {terms.map((item) => (
+          <a
+            href={`/glosario/${item.id}/`}
+            class="card term-card"
+            data-search={`${item.data.term} ${item.data.shortDefinition} ${item.data.category}`.toLowerCase()}
+          >
+            <span class="pill">{item.data.category}</span>
+            <h2 style="font-size: 22px; margin-top: 10px;">{item.data.term}</h2>
+            <p class="sub" style="margin-top: 8px; font-size: 14px;">{item.data.shortDefinition}</p>
+            <span class="text-link" style="margin-top: auto; padding-top: 12px;">
+              Leer definición y ejemplo en Colombia →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('glossarySearch') as HTMLInputElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.term-card'));
+
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    cards.forEach((card) => {
+      const hay = card.dataset.search || '';
+      card.style.display = !q || hay.includes(q) ? '' : 'none';
+    });
+  });
+</script>
+
+<style>
+  .search-wrap {
+    margin-top: 24px;
+    max-width: 480px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .search-wrap input:focus {
+    outline: 2px solid var(--brand-soft);
+    border-color: var(--brand);
+  }
+
+  .term-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.16s ease, transform 0.14s ease;
+  }
+
+  .term-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+  }
+
+  .term-card .pill {
+    align-self: flex-start;
+  }
+</style>

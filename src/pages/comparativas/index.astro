@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Comparativas de investigación de mercados con IA en Colombia | Muestral"
+  description="Comparativas honestas y con tablas metodológicas: audiencias sintéticas vs. encuestas tradicionales y Muestral vs. ChatGPT para estudios de mercado en Colombia."
+  canonicalPath="/comparativas/"
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Comparativas</span>
+      </nav>
+      <div class="kicker">Guías de decisión · BOFU</div>
+      <h1>Comparativas honestas para elegir el método adecuado.</h1>
+      <p class="intro">
+        Cuándo usar audiencias sintéticas, cuándo necesitas trabajo de campo tradicional y por qué
+        preguntarle directamente a un chatbot no reemplaza un diseño muestral calibrado.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow grid-2">
+      <a href="/comparativas/audiencias-sinteticas-vs-encuestas-tradicionales/" class="card card-lg comp-card">
+        <span class="pill pill-brand">Metodología</span>
+        <h2 style="font-size: 24px; margin-top: 12px;">
+          Audiencias sintéticas vs. encuestas tradicionales
+        </h2>
+        <p class="sub" style="margin-top: 10px;">
+          Tiempos, costos, sesgos, cuándo funcionan como filtro previo y cuándo es obligatorio
+          validar con personas reales en Colombia.
+        </p>
+        <span class="text-link" style="margin-top: 16px;">Ver tabla comparativa →</span>
+      </a>
+
+      <a href="/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/" class="card card-lg comp-card">
+        <span class="pill pill-ok">Calibración vs. Prompting</span>
+        <h2 style="font-size: 24px; margin-top: 12px;">
+          Muestral vs. ChatGPT para estudios de mercado
+        </h2>
+        <p class="sub" style="margin-top: 10px;">
+          Diferencias entre simular personas con un prompt genérico y separar una capa
+          determinística DANE de una capa de voz auditada.
+        </p>
+        <span class="text-link" style="margin-top: 16px;">Ver tabla comparativa →</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .comp-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.16s ease, transform 0.14s ease;
+  }
+
+  .comp-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+  }
+
+  .comp-card .pill {
+    align-self: flex-start;
+  }
+</style>

@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Cómo usan Muestral las agencias de publicidad y marketing en Colombia?',
+    answer:
+      'Principalmente en tres momentos: (1) para llegar a pitches con evidencia rápida de qué territorio creativo resuena mejor, (2) para pre-testear comerciales, guiones, copys y claims antes de producir o pautar en Meta/TikTok/TV, y (3) para detectar objeciones y matices por estrato y ciudad en Colombia.',
+  },
+  {
+    question: '¿Cómo evitan que las personas sintéticas aprueben todos los anuncios?',
+    answer:
+      'Los modelos de lenguaje genéricos tienden a la complacencia. En Muestral no pedimos calificaciones sueltas de 1 a 5: forzamos comparación A/B entre alternativas, anclamos restricciones reales del hogar y clasificamos respuestas abiertas en posturas (positiva, condicional, escepticismo) para que emerjan objeciones reales.',
+  },
+  {
+    question: '¿Cuánto tarda un estudio para un pitch o campaña?',
+    answer:
+      'En modalidad Full Service entregamos señales claras en días (desde el diseño backward del estímulo hasta el entregable ejecutivo con rangos, verbatims por segmento y recomendación de prueba en campo si la campaña requiere validación final).',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Audiencias sintéticas para agencias de publicidad y marketing en Colombia',
+  provider: { '@type': 'Organization', name: 'Muestral' },
+  areaServed: { '@type': 'Country', name: 'Colombia' },
+  audience: { '@type': 'BusinessAudience', name: 'Agencias de publicidad y marketing' },
+};
+---
+
+<BaseLayout
+  title="Audiencias sintéticas para Agencias de Publicidad y Marketing en Colombia | Muestral"
+  description="Pre-testea campañas, comerciales, copys y territorios creativos con audiencias sintéticas calibradas a Colombia. Evidencia en días para pitches y optimización antes de pautar."
+  canonicalPath="/industrias/agencias-de-publicidad-y-marketing/"
+  jsonLd={schema}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/#industrias">Industrias</a>
+        <span>/</span>
+        <span>Agencias de publicidad y marketing</span>
+      </nav>
+      <div class="kicker">Industria prioritaria · Colombia</div>
+      <h1>Pre-testea campañas, copys y pitches con contexto colombiano en días.</h1>
+      <p class="intro">
+        Filtra territorios creativos, detecta objeciones por estrato y ciudad y defiende tus ideas
+        frente a clientes con señales claras antes de invertir presupuesto en producción o pauta.
+      </p>
+      <div class="hero-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-open-modal="full-service"
+          data-modal-industry="Agencias de publicidad y marketing"
+        >
+          Solicitar estudio para una campaña
+        </button>
+        <a href="/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/" class="btn btn-secondary">
+          Por qué no basta con ChatGPT →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap stack">
+      <AnswerBox
+        label="Resumen para equipos de planeación, cuentas y creatividad"
+        summary="Muestral ayuda a las agencias de publicidad y marketing en Colombia a evaluar rutas creativas, titulares, claims y guiones en días usando audiencias sintéticas ancladas en datos socioeconómicos reales. Funciona como filtro previo de alta velocidad para pitches y pre-test publicitario, declarando siempre qué hallazgos conviene confirmar con humanos."
+      />
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="kicker kicker-amber">01 · Pitches</div>
+          <h3>Evidencia en tiempos de licitación</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Cuando un pitch cierra en 5 días no alcanzas a reclutar un focus group tradicional.
+            Prueba 3 a 5 territorios estratégicos y presenta objeciones reales por segmento.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">02 · Pre-test creativo</div>
+          <h3>Screening de copys y comerciales</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Identifica qué promesa suena creíble y cuál activa escepticismo o confusión en estratos
+            2, 3, 4 o 5 antes de rodar o prender pauta en Meta, TikTok y TV.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">03 · Segmentación</div>
+          <h3>Matices por ciudad y estrato</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Contrasta si una misma propuesta de valor o promo funciona igual en hogares con
+            restricción de presupuesto vs. segmentos de mayor ingreso.
+          </p>
+        </article>
+      </div>
+
+      <!-- COMPARATIVE TABLE FOR AGENCIES -->
+      <section class="card card-lg">
+        <h2>Cómo encaja Muestral en el flujo de una agencia en Colombia</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Comparación operativa entre intuición interna, preguntar a ChatGPT, Muestral y campo
+          tradicional.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Enfoque</th>
+                <th>Velocidad</th>
+                <th>Rigor / Anti-sesgo</th>
+                <th>Mejor momento de uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ChatGPT / LLM genérico</strong></td>
+                <td class="mono">Minutos</td>
+                <td class="err-warn">Bajo (sesgo de complacencia)</td>
+                <td>Lluvia de ideas interna, nunca sustento ante cliente</td>
+              </tr>
+              <tr>
+                <td><strong>Muestral (Audiencias sintéticas)</strong></td>
+                <td class="mono err-ok">Días</td>
+                <td class="err-ok">Alto en filtrado (datos reales + A/B)</td>
+                <td>Pitches, pre-test de copys/conceptos, descarte temprano</td>
+              </tr>
+              <tr>
+                <td><strong>Focus group / Panel humano</strong></td>
+                <td class="mono">2 – 5 semanas</td>
+                <td class="err-ok">Máximo (consumidor real)</td>
+                <td>Validación final de campañas masivas y tracking de marca</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HONEST LIMITS -->
+      <section class="card card-lg limits-card">
+        <h2>Transparencia ante tus clientes: qué SÍ y qué NO prometer</h2>
+        <ul class="bullets">
+          <li>
+            <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Úsalo como tamiz exploratorio:</strong> filtra 6 rutas a las 2 mejores, afina mensajes y anticípate a preguntas incómodas del consumidor colombiano.</span>
+          </li>
+          <li>
+            <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>No lo vendas como encuesta probabilística real:</strong> en el entregable siempre separamos qué es sintético y sugerimos la validación mínima en campo para decisiones de pauta masiva.</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes de agencias" items={faqs} />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

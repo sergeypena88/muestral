@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Qué decisiones inmobiliarias puede probar una constructora con Muestral?',
+    answer:
+      'Esquemas de cuota inicial (24 vs. 36 meses), sensibilidad al precio por m² en VIS y No VIS, trade-offs entre área y amenidades, objeciones frente a obra gris vs. obra blanca, gastos de escrituración y mensajes para salas de venta y campañas digitales.',
+  },
+  {
+    question: '¿Cómo calcula Muestral si un hogar realmente puede pagar la vivienda?',
+    answer:
+      'Antes de simular respuestas abiertas con IA, nuestra capa determinística calcula capacidad de pago real con microdatos de la Encuesta Multipropósito del DANE (ingresos del hogar, arriendo actual, formalidad laboral, afiliación a caja de compensación y tasas vigentes). Así eliminamos el optimismo artificial de los LLMs genéricos.',
+  },
+  {
+    question: '¿Sirve para proyectos fuera de Bogotá y Cundinamarca?',
+    answer:
+      'Hoy nuestra validación publicada contra Camacol y Asobancaria cubre Bogotá y 21 municipios de Cundinamarca (error medio 4,7–5,5 pp). Para proyectos en Medellín, Cali, Barranquilla u otras ciudades principales calibramos la muestra previamente con fuentes oficiales locales y declaramos el alcance exacto antes de correr el estudio.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Audiencias sintéticas y estudios de demanda para constructoras en Colombia',
+  provider: { '@type': 'Organization', name: 'Muestral' },
+  areaServed: { '@type': 'Country', name: 'Colombia' },
+  audience: { '@type': 'BusinessAudience', name: 'Constructoras y desarrolladores inmobiliarios' },
+};
+---
+
+<BaseLayout
+  title="Audiencias sintéticas para Constructoras en Colombia | Muestral"
+  description="Valida proyectos de vivienda VIS y No VIS en Colombia antes de salir a sala de ventas: precios por m², cuota inicial (24 vs. 36 meses), amenidades y objeciones sobre datos reales DANE × Camacol."
+  canonicalPath="/industrias/constructoras/"
+  jsonLd={schema}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/#industrias">Industrias</a>
+        <span>/</span>
+        <span>Constructoras</span>
+      </nav>
+      <div class="kicker">Industria prioritaria · Colombia</div>
+      <h1>Valida demanda, precio y cuota inicial antes de abrir sala de ventas.</h1>
+      <p class="intro">
+        Estudios de demanda y audiencias sintéticas calibradas sobre microdatos oficiales del DANE
+        para constructoras y desarrolladores inmobiliarios en Colombia (VIS y No VIS).
+      </p>
+      <div class="hero-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-open-modal="full-service"
+          data-modal-industry="Constructoras"
+        >
+          Solicitar propuesta para un proyecto
+        </button>
+        <a href="/validacion/" class="btn btn-secondary">Ver validación DANE × Camacol →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap stack">
+      <AnswerBox
+        label="Resumen para equipos comerciales y de estructuración"
+        summary="Muestral permite a las constructoras en Colombia contrastar esquemas de oferta inmobiliaria (precio por m², plazo de cuota inicial, área vs. zonas comunes y mensajes de venta) en días, combinando un embudo determinístico de capacidad real de pago sobre 58.914 hogares del DANE con respuestas abiertas por localidad y estrato."
+      />
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="kicker kicker-amber">01 · Estructuración</div>
+          <h3>Precio por m² y cuota inicial</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Mide qué destraba realmente la absorción: ampliar plazo de cuota inicial (24 vs. 36
+            meses), ajustar área privada o incluir acabados en obra blanca.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">02 · Producto</div>
+          <h3>Tipologías y amenidades</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Identifica qué atributos justifican un sobrecosto por estrato (parqueadero, coworking,
+            balcón, transporte) y cuáles solo encarecen la cuota sin mover intención.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">03 · Comercialización</div>
+          <h3>Objeciones de sala de ventas</h3>
+          <p class="sub" style="margin-top: 8px;">
+            Detecta dudas críticas (gastos de escrituración, subsidios de caja, entrega en obra gris,
+            desistimiento) antes de pautar campañas digitales o abrir sala.
+          </p>
+        </article>
+      </div>
+
+      <!-- EVIDENCE STRIP -->
+      <section class="card card-lg card-highlight">
+        <div class="ev-grid">
+          <div>
+            <div class="pill pill-ok">Evidencia auditada en vivienda (Bogotá)</div>
+            <h2 style="margin-top: 14px;">Anclado en 58.914 hogares del DANE EM 2025.</h2>
+            <p class="sub" style="margin-top: 12px;">
+              Nuestra primera validación abierta se construyó precisamente sobre la categoría de
+              vivienda en Bogotá y 21 municipios de Cundinamarca, contrastando el motor financiero y
+              el perfil de compradores contra <strong>Camacol 2025</strong>,
+              <strong>Asobancaria</strong> y <strong>La Galería</strong>.
+            </p>
+            <div style="margin-top: 18px;">
+              <a href="/validacion/" class="text-link">Revisar tablas completas y brechas abiertas →</a>
+            </div>
+          </div>
+
+          <div class="ev-metrics">
+            <div class="ev-stat">
+              <div class="ev-num">4,7 – 5,5 pp</div>
+              <div class="ev-lbl">Error medio en perfil mezclado de compradores reales</div>
+            </div>
+            <div class="ev-stat">
+              <div class="ev-num">4 de 5</div>
+              <div class="ev-lbl">Localidades top de búsqueda acertadas vs. Camacol B&amp;C 2025</div>
+            </div>
+            <div class="ev-stat">
+              <div class="ev-num">2,93 M</div>
+              <div class="ev-lbl">Hogares expandidos en Bogotá y 21 municipios vecinos</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HONEST LIMITS -->
+      <section class="card card-lg limits-card">
+        <h2>Qué SÍ resuelve en preventa — y qué sigue siendo trabajo de campo</h2>
+        <div class="grid-2" style="margin-top: 18px;">
+          <div>
+            <h3>Úsalo para (SÍ)</h3>
+            <ul class="bullets">
+              <li>
+                <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Descartar configuraciones de precio/área inviables antes de estructurar.</span>
+              </li>
+              <li>
+                <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Pre-testear campañas de captación de leads y argumentos de sala de ventas.</span>
+              </li>
+              <li>
+                <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Priorizar hipótesis y localidades antes de invertir en encuestas presenciales.</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>No lo uses para (NO)</h3>
+            <ul class="bullets">
+              <li>
+                <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Reemplazar una factibilidad financiera bancaria ni comprometer separaciones reales.</span>
+              </li>
+              <li>
+                <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Evaluar percepción física de acabados, luz natural o ruido en lote sin visita real.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes de constructoras" items={faqs} />
+</BaseLayout>
+
+<style>
+  .hero-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ev-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .ev-metrics {
+    display: grid;
+    gap: 16px;
+  }
+
+  .ev-stat {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .ev-num {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--brand);
+    line-height: 1.1;
+  }
+
+  .ev-lbl {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 820px) {
+    .ev-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

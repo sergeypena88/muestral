@@ -1,0 +1,301 @@
+<dialog id="proposalModal" class="modal" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="kicker" id="modalKicker">Estudio acompañado · Colombia</div>
+        <h2 id="modalTitle">Solicitar una propuesta</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar ventana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="modal-sub" id="modalSub">
+      Cuéntanos qué decisión necesitas evaluar y te respondemos con alcance, tiempos, muestra recomendada y límites claros.
+    </p>
+
+    <form id="proposalForm" class="modal-form">
+      <input type="hidden" name="modalidad" id="modalModeInput" value="Full Service" />
+
+      <div class="field-row">
+        <label class="field">
+          <span>Nombre y apellido</span>
+          <input type="text" name="nombre" required placeholder="Ej. Catalina Rojas" />
+        </label>
+        <label class="field">
+          <span>Correo corporativo</span>
+          <input type="email" name="email" required placeholder="nombre@empresa.com" />
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Empresa</span>
+          <input type="text" name="empresa" required placeholder="Constructora / Agencia / Marca" />
+        </label>
+        <label class="field">
+          <span>Industria</span>
+          <select name="industria" id="modalIndustrySelect">
+            <option value="Constructoras">Constructoras / Inmobiliario</option>
+            <option value="Agencias de publicidad y marketing">Agencias de publicidad y marketing</option>
+            <option value="Consumo masivo (CPG)">Consumo masivo (CPG)</option>
+            <option value="Banca y Fintech">Banca y Fintech</option>
+            <option value="Retail y Ecommerce">Retail y Ecommerce</option>
+            <option value="Otra">Otra industria</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>¿Qué decisión quieres probar primero?</span>
+        <textarea
+          name="decision"
+          rows="3"
+          required
+          placeholder="Ej. Evaluar esquema de cuota inicial (24 vs. 36 meses) en Bogotá, o pre-testear 3 conceptos de campaña antes de pautar."
+        ></textarea>
+      </label>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary btn-full" id="modalSubmitBtn">
+          Enviar solicitud
+        </button>
+        <p class="modal-note">
+          Al enviar aceptas el tratamiento de datos de contacto conforme a nuestra
+          <a href="/privacidad/">política de privacidad (Ley 1581)</a>. También puedes escribir directo a
+          <a href="mailto:hola@muestral.co">hola@muestral.co</a>.
+        </p>
+      </div>
+    </form>
+
+    <div id="modalSuccess" class="modal-success" hidden>
+      <div class="pill pill-ok">Solicitud lista</div>
+      <h3>Gracias. Ya preparamos tu resumen.</h3>
+      <p>
+        En esta maqueta estática aún no hay backend conectado; puedes enviarlo en un clic a
+        <code>hola@muestral.co</code> o conectar este formulario a un endpoint de Cloudflare Pages Functions.
+      </p>
+      <div class="success-actions">
+        <a id="mailtoFallback" href="mailto:hola@muestral.co" class="btn btn-primary">
+          Abrir correo prellenado →
+        </a>
+        <button type="button" class="btn btn-secondary" id="resetModalBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('proposalModal') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('closeModalBtn');
+  const resetBtn = document.getElementById('resetModalBtn');
+  const form = document.getElementById('proposalForm') as HTMLFormElement | null;
+  const successBox = document.getElementById('modalSuccess');
+  const kicker = document.getElementById('modalKicker');
+  const title = document.getElementById('modalTitle');
+  const sub = document.getElementById('modalSub');
+  const modeInput = document.getElementById('modalModeInput') as HTMLInputElement | null;
+  const industrySelect = document.getElementById('modalIndustrySelect') as HTMLSelectElement | null;
+  const submitBtn = document.getElementById('modalSubmitBtn');
+  const mailtoFallback = document.getElementById('mailtoFallback') as HTMLAnchorElement | null;
+
+  function openModal(mode: string, industry?: string) {
+    if (!dialog || !form || !successBox) return;
+    form.hidden = false;
+    successBox.hidden = true;
+
+    const isSelf = mode === 'self-service';
+    if (modeInput) modeInput.value = isSelf ? 'Self-Service (Lista de espera)' : 'Full Service';
+    if (kicker) kicker.textContent = isSelf ? 'Próximamente · Lista de espera' : 'Estudio acompañado · Colombia';
+    if (title) title.textContent = isSelf ? 'Unirme a la lista de espera Self-Service' : 'Solicitar una propuesta';
+    if (sub) {
+      sub.textContent = isSelf
+        ? 'Te damos acceso prioritario apenas abramos la plataforma de autoservicio para equipos en Colombia.'
+        : 'Cuéntanos qué decisión necesitas evaluar y te respondemos con alcance, tiempos, muestra recomendada y límites claros.';
+    }
+    if (submitBtn) submitBtn.textContent = isSelf ? 'Registrarme en la lista de espera' : 'Enviar solicitud';
+    if (industry && industrySelect) {
+      industrySelect.value = industry;
+    }
+
+    dialog.showModal();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const mode = trigger.dataset.openModal || 'full-service';
+      const industry = trigger.dataset.modalIndustry;
+      openModal(mode, industry);
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  resetBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form || !successBox) return;
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`[Muestral] ${data.get('modalidad')} — ${data.get('empresa')}`);
+    const body = encodeURIComponent(
+      `Modalidad: ${data.get('modalidad')}\nNombre: ${data.get('nombre')}\nCorreo: ${data.get('email')}\nEmpresa: ${data.get('empresa')}\nIndustria: ${data.get('industria')}\n\nDecisión a evaluar:\n${data.get('decision')}`
+    );
+    if (mailtoFallback) {
+      mailtoFallback.href = `mailto:hola@muestral.co?subject=${subject}&body=${body}`;
+    }
+    form.hidden = true;
+    successBox.hidden = false;
+  });
+</script>
+
+<style>
+  dialog.modal {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 560px;
+    width: calc(100% - 32px);
+    margin: auto;
+  }
+
+  dialog.modal::backdrop {
+    background: rgba(17, 24, 39, 0.54);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 28px 60px -24px rgba(17, 24, 39, 0.35);
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .modal-head h2 {
+    font-size: 26px;
+  }
+
+  .modal-close {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .modal-close:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .modal-sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .modal-form {
+    margin-top: 20px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .field span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    background: #ffffff;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 2px solid var(--brand-soft);
+    border-color: var(--brand);
+  }
+
+  .modal-actions {
+    margin-top: 6px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .modal-note {
+    font-size: 12px;
+    color: var(--subtle);
+    line-height: 1.5;
+  }
+
+  .modal-note a {
+    color: var(--brand);
+  }
+
+  .modal-success {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+
+  .modal-success p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .success-actions {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .field-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .modal-card {
+      padding: 22px;
+    }
+  }
+</style>

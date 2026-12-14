@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+
+export async function getStaticPaths() {
+  const terms = await getCollection('glosario');
+  return terms.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allTerms: terms },
+  }));
+}
+
+const { entry, allTerms } = Astro.props;
+const { Content } = await render(entry);
+
+const relatedEntries = allTerms.filter((t) => entry.data.relatedTerms.includes(t.id));
+
+const termSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: entry.data.term,
+  description: entry.data.shortDefinition,
+  inDefinedTermSet: 'https://muestral.co/glosario/',
+};
+---
+
+<BaseLayout
+  title={`${entry.data.term}: qué es y ejemplo en Colombia | Glosario Muestral`}
+  description={entry.data.shortDefinition}
+  canonicalPath={`/glosario/${entry.id}/`}
+  ogType="article"
+  jsonLd={termSchema}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/glosario/">Glosario</a>
+        <span>/</span>
+        <span>{entry.data.term}</span>
+      </nav>
+      <div class="kicker">Definición técnica · {entry.data.category}</div>
+      <h1>{entry.data.term}</h1>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox label="Definición directa" summary={entry.data.shortDefinition} />
+
+      <article class="card card-lg prose">
+        <Content />
+      </article>
+
+      <aside class="card card-lg limits-card">
+        <div class="kicker kicker-amber">Ejemplo aplicado en Colombia</div>
+        <p class="sub" style="color: var(--ink);">{entry.data.colombiaExample}</p>
+      </aside>
+
+      {relatedEntries.length > 0 && (
+        <section class="card">
+          <div class="kicker">Términos relacionados</div>
+          <div class="pill-row">
+            {relatedEntries.map((rel) => (
+              <a href={`/glosario/${rel.id}/`} class="pill pill-brand" style="text-decoration: none;">
+                {rel.data.term} →
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div>
+        <a href="/glosario/" class="btn btn-secondary btn-sm">← Ver todo el glosario</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

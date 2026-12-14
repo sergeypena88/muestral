@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AnswerBox from '../components/AnswerBox.astro';
+---
+
+<BaseLayout
+  title="Cobertura Colombia y Calibración DANE (Estratos 1–6) | Muestral"
+  description="Cómo calibra Muestral sus audiencias sintéticas en Colombia usando microdatos oficiales del DANE: validación activa en Bogotá y 21 municipios de Cundinamarca y expansión regional."
+  canonicalPath="/cobertura-colombia/"
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Cobertura Colombia</span>
+      </nav>
+      <div class="kicker">Calibración local · Colombia</div>
+      <h1>Audiencias ancladas en la demografía real de Colombia.</h1>
+      <p class="intro">
+        Las plataformas globales modelan consumidores genéricos de EE. UU. o Europa. En Muestral
+        construimos la población desde microdatos oficiales de Colombia y declaramos con claridad qué
+        ciudades están validadas hoy y cuáles están en calibración.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Estado actual de cobertura en Colombia"
+        summary="Hoy Muestral cuenta con validación publicada sobre 58.914 hogares (2,93 millones de hogares expandidos) en Bogotá y 21 municipios de Cundinamarca con base en la Encuesta Multipropósito 2025 del DANE, estratos 1 a 6. Para proyectos en Medellín, Cali, Barranquilla y otras ciudades principales configuramos calibración previa sobre fuentes oficiales y declaramos explícitamente el nivel de contraste disponible."
+      />
+
+      <section class="card card-lg">
+        <h2>Matriz de cobertura y estado de validación</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Transparencia total sobre dónde ya existe benchmark publicado contra ventas/encuestas y
+          dónde aplicamos calibración a medida.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Región / Ciudad</th>
+                <th>Base de datos</th>
+                <th>Variables clave</th>
+                <th class="num">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bogotá D.C. y 21 municipios de Cundinamarca</strong></td>
+                <td>DANE EM 2025 (58.914 hogares)</td>
+                <td>Localidad, estrato 1–6, ingreso, arriendo, tenencia, formalidad</td>
+                <td class="num err-ok">Validado (vivienda)</td>
+              </tr>
+              <tr>
+                <td><strong>Medellín y Valle de Aburrá</strong></td>
+                <td>Fuentes DANE + calibración proyecto</td>
+                <td>Comuna/estrato, ingresos, composición del hogar</td>
+                <td class="num">Calibración a medida</td>
+              </tr>
+              <tr>
+                <td><strong>Cali y área metropolitana</strong></td>
+                <td>Fuentes DANE + calibración proyecto</td>
+                <td>Estrato 1–6, tenencia, ocupación y gasto</td>
+                <td class="num">Calibración a medida</td>
+              </tr>
+              <tr>
+                <td><strong>Barranquilla y Costa Caribe</strong></td>
+                <td>Fuentes DANE + calibración proyecto</td>
+                <td>Estrato 1–6, ingresos, contexto regional</td>
+                <td class="num">Calibración a medida</td>
+              </tr>
+              <tr>
+                <td><strong>Bucaramanga y ciudades intermedias</strong></td>
+                <td>Fuentes DANE + calibración proyecto</td>
+                <td>Perfil socioeconómico y restricciones locales</td>
+                <td class="num">Calibración a medida</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card-lg limits-card">
+        <h2>Principio de calibración honesta</h2>
+        <p class="sub" style="margin-top: 10px;">
+          Nunca prometemos precisión uniforme en todo el país sin contraste previo. Si tu constructora
+          o agencia necesita correr un estudio fuera de Bogotá y Cundinamarca, en la propuesta
+          declaramos desde el inicio qué capas se calculan con microdatos oficiales y qué supuestos
+          conviene contrastar en campo.
+        </p>
+        <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="/validacion/" class="btn btn-secondary btn-sm">Ver reporte EM 2025 →</a>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="full-service">
+            Consultar cobertura para tu estudio
+          </button>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

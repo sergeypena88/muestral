@@ -1,0 +1,297 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+---
+
+<BaseLayout
+  title="Herramientas gratuitas: Estimador de estudio tradicional vs. audiencias sintéticas | Muestral"
+  description="Calcula cuánto tiempo y presupuesto de campo puedes ahorrar en Colombia filtrando alternativas primero con audiencias sintéticas antes de validar en campo."
+  canonicalPath="/herramientas/"
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Herramientas</span>
+      </nav>
+      <div class="kicker">Herramienta interactiva · Colombia</div>
+      <h1>Estimador: estudio tradicional vs. flujo híbrido con Muestral.</h1>
+      <p class="intro">
+        Ajusta el tipo de decisión, las alternativas que quieres probar y la cobertura en Colombia
+        para estimar los tiempos típicos y cómo combinar pre-test sintético con validación en campo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Cómo leer este estimador"
+        summary="Esta herramienta ofrece rangos orientativos de tiempos y reducción de iteraciones en campo en Colombia. No sustituye una cotización formal: te ayuda a dimensionar cuánto tiempo ganas al descartar opciones débiles en días antes de contratar reclutamiento humano."
+      />
+
+      <section class="card card-lg card-highlight" id="savingsCalc">
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="kicker">1. Configura tu decisión</div>
+
+            <label class="c-field">
+              <span>Industria / tipo de estudio</span>
+              <select id="calcIndustry">
+                <option value="constructora">Constructoras (VIS / No VIS, cuota inicial, precio/m²)</option>
+                <option value="agencia">Agencias de publicidad y marketing (pre-test / pitch)</option>
+                <option value="consumo">Consumo masivo / Retail (concepto o empaque)</option>
+              </select>
+            </label>
+
+            <label class="c-field">
+              <div class="c-label-row">
+                <span>Alternativas / rutas a probar</span>
+                <strong class="mono" id="altVal">4 alternativas</strong>
+              </div>
+              <input type="range" id="calcAlts" min="2" max="8" value="4" />
+            </label>
+
+            <label class="c-field">
+              <div class="c-label-row">
+                <span>Segmentos / ciudades en Colombia</span>
+                <strong class="mono" id="segVal">3 segmentos</strong>
+              </div>
+              <input type="range" id="calcSegs" min="1" max="6" value="3" />
+            </label>
+
+            <label class="c-field">
+              <span>¿Requiere confirmación final en campo humano?</span>
+              <select id="calcField">
+                <option value="hibrido">Sí — Flujo híbrido (filtrar con Muestral + validar finalista)</option>
+                <option value="exploratorio">No por ahora — Solo filtro exploratorio / pitch rápido</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="calc-output">
+            <div class="kicker">2. Comparativa estimada</div>
+
+            <div class="out-row">
+              <div class="out-box">
+                <div class="out-lbl">Campo tradicional (todas las opciones)</div>
+                <div class="out-val mono" id="outTradWeeks">4 – 6 semanas</div>
+                <div class="out-note" id="outTradNote">Reclutamiento amplio para 4 alternativas</div>
+              </div>
+
+              <div class="out-box out-box-brand">
+                <div class="out-lbl">Con Muestral (señal temprana)</div>
+                <div class="out-val mono" id="outMuestralDays">3 – 5 días</div>
+                <div class="out-note" id="outMuestralNote">Filtra 4 opciones a las 1–2 ganadoras</div>
+              </div>
+            </div>
+
+            <div class="out-summary">
+              <div class="pill pill-ok" id="outBadge">Ahorro estimado en tiempo inicial: ~80%</div>
+              <p id="outRec">
+                Recomendación: corre un torneo de oferta A/B + encuesta abierta en Muestral sobre
+                microdatos DANE para descartar las 2 alternativas más débiles y lleva solo el ganador
+                a sala de ventas o prueba corta en campo.
+              </p>
+            </div>
+
+            <div style="margin-top: 16px;">
+              <button type="button" class="btn btn-primary btn-full" id="calcCta" data-open-modal="full-service">
+                Pedir propuesta para este alcance
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const indEl = document.getElementById('calcIndustry') as HTMLSelectElement | null;
+  const altsEl = document.getElementById('calcAlts') as HTMLInputElement | null;
+  const segsEl = document.getElementById('calcSegs') as HTMLInputElement | null;
+  const fieldEl = document.getElementById('calcField') as HTMLSelectElement | null;
+
+  const altVal = document.getElementById('altVal');
+  const segVal = document.getElementById('segVal');
+  const outTradWeeks = document.getElementById('outTradWeeks');
+  const outTradNote = document.getElementById('outTradNote');
+  const outMuestralDays = document.getElementById('outMuestralDays');
+  const outMuestralNote = document.getElementById('outMuestralNote');
+  const outBadge = document.getElementById('outBadge');
+  const outRec = document.getElementById('outRec');
+  const calcCta = document.getElementById('calcCta') as HTMLButtonElement | null;
+
+  function updateCalc() {
+    if (!indEl || !altsEl || !segsEl || !fieldEl) return;
+    const ind = indEl.value;
+    const alts = Number(altsEl.value);
+    const segs = Number(segsEl.value);
+    const mode = fieldEl.value;
+
+    if (altVal) altVal.textContent = `${alts} alternativas`;
+    if (segVal) segVal.textContent = segs === 1 ? '1 segmento' : `${segs} segmentos`;
+
+    const tradMin = Math.max(2, Math.round(2 + (alts + segs) * 0.35));
+    const tradMax = tradMin + 2;
+    const mMin = segs >= 4 ? 4 : 3;
+    const mMax = mMin + 2;
+
+    if (outTradWeeks) outTradWeeks.textContent = `${tradMin} – ${tradMax} semanas`;
+    if (outTradNote) outTradNote.textContent = `Diseño, reclutamiento y campo para ${alts} opciones × ${segs} seg.`;
+    if (outMuestralDays) outMuestralDays.textContent = `${mMin} – ${mMax} días`;
+    if (outMuestralNote) outMuestralNote.textContent = `Descarta opciones débiles y entrega rangos auditables`;
+
+    const pct = Math.min(88, Math.max(70, Math.round((1 - mMax / (tradMax * 7)) * 100)));
+    if (outBadge) outBadge.textContent = `Ahorro estimado hasta primera señal: ~${pct}%`;
+
+    const indLabel =
+      ind === 'constructora'
+        ? 'Constructoras'
+        : ind === 'agencia'
+        ? 'Agencias de publicidad y marketing'
+        : 'Consumo masivo (CPG)';
+
+    if (calcCta) calcCta.dataset.modalIndustry = indLabel;
+
+    if (outRec) {
+      if (ind === 'constructora') {
+        outRec.textContent =
+          mode === 'hibrido'
+            ? `Recomendación para constructoras: evalúa las ${alts} configuraciones de precio/plazo sobre la capa determinística DANE en ${mMin}–${mMax} días para descartar las inviables y confirmar únicamente las 1–2 finalistas en campo.`
+            : `Recomendación para constructoras: usa un torneo A/B de oferta + encuesta abierta por estrato para estructurar el proyecto antes de abrir sala de ventas.`;
+      } else if (ind === 'agencia') {
+        outRec.textContent =
+          mode === 'hibrido'
+            ? `Recomendación para agencias: filtra las ${alts} rutas creativas en ${mMin}–${mMax} días para eliminar claims con escepticismo y llevar solo las 2 mejores a pre-test humano antes de pauta masiva.`
+            : `Recomendación para agencias: corre un screening rápido de las ${alts} piezas por estrato y ciudad para llegar al pitch con objeciones y verbatims documentados.`;
+      } else {
+        outRec.textContent = `Recomendación: combina comparación A/B y preguntas abiertas en Muestral sobre ${segs} segmentos para depurar las ${alts} alternativas antes de invertir en un panel humano amplio.`;
+      }
+    }
+  }
+
+  [indEl, altsEl, segsEl, fieldEl].forEach((el) => el?.addEventListener('input', updateCalc));
+  updateCalc();
+</script>
+
+<style>
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .calc-inputs {
+    display: grid;
+    gap: 18px;
+  }
+
+  .c-field {
+    display: grid;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .c-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .c-label-row strong {
+    color: var(--brand);
+    font-size: 13px;
+  }
+
+  .c-field select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    background: #ffffff;
+  }
+
+  .c-field input[type='range'] {
+    accent-color: var(--brand);
+    cursor: pointer;
+  }
+
+  .out-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .out-box {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .out-box-brand {
+    background: var(--brand-soft);
+    border-color: #c5dde2;
+  }
+
+  .out-lbl {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .out-val {
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .out-box-brand .out-val {
+    color: var(--brand);
+  }
+
+  .out-note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+    line-height: 1.45;
+  }
+
+  .out-summary {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--warm);
+    border: 1px solid #e6dfd1;
+    border-radius: 14px;
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  .out-summary p {
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.58;
+  }
+
+  @media (max-width: 820px) {
+    .calc-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 500px) {
+    .out-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

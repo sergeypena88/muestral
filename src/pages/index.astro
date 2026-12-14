@@ -1,0 +1,581 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroDemo from '../components/HeroDemo.astro';
+import PersonaShowcase from '../components/PersonaShowcase.astro';
+import FaqSection from '../components/FaqSection.astro';
+
+const homeFaqs = [
+  {
+    question: '¿Las audiencias sintéticas reemplazan el trabajo de campo con personas reales?',
+    answer:
+      'No. En Muestral las audiencias sintéticas funcionan como capa de filtrado y contraste temprano: permiten descartar conceptos débiles, comparar esquemas de precio o detectar objeciones en días antes de comprometer presupuesto en campo. Las decisiones finales de alta inversión y pruebas sensoriales siempre se validan con consumidores reales.',
+  },
+  {
+    question: '¿En qué se diferencia Muestral de preguntarle directamente a ChatGPT?',
+    answer:
+      'Un LLM genérico responde desde promedios globales de internet y sufre sesgo de complacencia (dice que casi cualquier idea es buena). Muestral separa la capa determinística —construida sobre microdatos oficiales del DANE en Colombia, ingresos, arriendo y restricciones reales del hogar— de la capa de voz simulada, y reporta resultados en rangos con margen de error declarado.',
+  },
+  {
+    question: '¿Qué cobertura geográfica y de datos tiene Muestral hoy en Colombia?',
+    answer:
+      'Nuestra validación publicada cubre Bogotá y 21 municipios de Cundinamarca sobre la Encuesta Multipropósito 2025 del DANE (58.914 hogares / 2,93 millones de hogares expandidos), contrastada contra Camacol y Asobancaria. Para otras ciudades y categorías en Colombia calibramos previamente la muestra y declaramos explícitamente el nivel de validación vigente.',
+  },
+  {
+    question: '¿Cómo puedo empezar a trabajar con Muestral hoy?',
+    answer:
+      'Actualmente operamos bajo la modalidad Full Service (estudios acompañados diseñados desde la decisión comercial hacia atrás) para asegurar rigor metodológico. Paralelamente puedes unirte a la lista de espera de nuestra plataforma Self-Service para equipos de producto, constructoras y agencias.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Estudios con audiencias sintéticas en Colombia',
+  provider: { '@type': 'Organization', name: 'Muestral' },
+  areaServed: { '@type': 'Country', name: 'Colombia' },
+  serviceType: 'Investigación de mercados con audiencias sintéticas y modelado de demanda real',
+};
+---
+
+<BaseLayout
+  title="Muestral — Antes de decidir, prueba con audiencias sintéticas en Colombia"
+  description="Prueba conceptos, precios y mensajes con audiencias sintéticas ancladas en datos reales de Colombia (DANE). Señales claras en días para decidir qué merece inversión en campo."
+  canonicalPath="/"
+  jsonLd={serviceSchema}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">Investigación de mercado · Colombia</div>
+        <h1>
+          Antes de decidir, prueba con <span class="accent">audiencias sintéticas.</span>
+        </h1>
+        <p class="hero-sub">
+          Prueba conceptos, precios y mensajes con audiencias sintéticas ancladas en datos reales de
+          Colombia. Señales claras en días para decidir qué merece inversión en campo.
+        </p>
+
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-primary" data-open-modal="full-service">
+            Solicitar propuesta
+          </button>
+          <a class="btn btn-secondary" href="/validacion/">
+            Ver validación real →
+          </a>
+        </div>
+
+        <div class="pill-row hero-pills" aria-label="Enfoque de Muestral">
+          <span class="pill">Focus groups</span>
+          <span class="pill">Encuestas abiertas</span>
+          <span class="pill">Estudios de demanda</span>
+        </div>
+
+        <p class="hero-method">
+          Cada estudio se diseña desde la decisión hacia atrás y declara explícitamente qué es
+          calculado, qué es sintético y qué conviene confirmar en campo.
+        </p>
+      </div>
+
+      <HeroDemo />
+    </div>
+  </section>
+
+  <!-- 4-PRINCIPLE TRUST BAND -->
+  <section class="trust-band" aria-label="Cómo trabaja Muestral">
+    <div class="wrap grid-4">
+      <div class="trust-item">
+        <div class="kicker">01 · Definir</div>
+        <h3>Desde la decisión hacia atrás</h3>
+        <p>Partimos de las alternativas reales en juego y definimos qué dato cambiaría tu decisión.</p>
+      </div>
+      <div class="trust-item">
+        <div class="kicker">02 · Calcular</div>
+        <h3>Capacidad real de pago</h3>
+        <p>Calculamos restricciones económicas desde microdatos oficiales antes de simular opiniones.</p>
+      </div>
+      <div class="trust-item">
+        <div class="kicker">03 · Contrastar</div>
+        <h3>Pruebas A/B y segmentos</h3>
+        <p>Comparamos ofertas, precios y mensajes por localidad, estrato y composición del hogar.</p>
+      </div>
+      <div class="trust-item">
+        <div class="kicker">04 · Auditar</div>
+        <h3>Fuentes y límites abiertos</h3>
+        <p>Reportamos rangos de error, brechas abiertas y la prueba mínima recomendada en campo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA + PERSONA SHOWCASE -->
+  <PersonaShowcase />
+
+  <!-- INDUSTRIAS PRIORITARIAS EN COLOMBIA (NEW SEO/COMMERCIAL BRIDGE) -->
+  <section class="section section-tint" id="industrias">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Industrias prioritarias · Colombia</div>
+        <h2>Diseñado para decisiones de alto impacto en Colombia.</h2>
+        <p class="lead">
+          Hoy concentramos nuestra calibración y casos de uso en dos sectores donde validar antes de
+          invertir ahorra semanas y millones en pauta o preventa.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-lg industry-card">
+          <div class="ind-head">
+            <span class="pill pill-ok">Validación publicada DANE × Camacol</span>
+            <span class="mono ind-tag">/industrias/constructoras/</span>
+          </div>
+          <h3>Constructoras y proyectos inmobiliarios</h3>
+          <p class="sub">
+            Evalúa proyectos VIS y No VIS antes de salir a sala de ventas: elasticidad de precio por
+            m², plazo de cuota inicial (24 vs. 36 meses), tipologías, amenidades y objeciones por
+            localidad y estrato en Colombia.
+          </p>
+          <ul class="bullets">
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Base real:</strong> 58.914 hogares DANE EM 2025 contrastados con Camacol y Asobancaria.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Entregable:</strong> torneo de oferta, embudo financiero y objeciones por estrato.</span>
+            </li>
+          </ul>
+          <div class="card-foot">
+            <a href="/industrias/constructoras/" class="text-link">
+              Ver solución para constructoras →
+            </a>
+          </div>
+        </article>
+
+        <article class="card card-lg industry-card">
+          <div class="ind-head">
+            <span class="pill pill-brand">Pre-test creativo y pitches</span>
+            <span class="mono ind-tag">/industrias/agencias-de-publicidad-y-marketing/</span>
+          </div>
+          <h3>Agencias de publicidad y marketing</h3>
+          <p class="sub">
+            Pre-testea conceptos creativos, guiones, comerciales, *copys* y *claims* en días antes de
+            producir o pautar. Llega a tus *pitches* y comités con objeciones segmentadas por estrato
+            y ciudad en Colombia.
+          </p>
+          <ul class="bullets">
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Velocidad de pitch:</strong> compara 3 a 6 rutas creativas sin esperar semanas de reclutamiento.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Anti-complacencia:</strong> respuestas abiertas que destapan escepticismo real frente a promesas.</span>
+            </li>
+          </ul>
+          <div class="card-foot">
+            <a href="/industrias/agencias-de-publicidad-y-marketing/" class="text-link">
+              Ver solución para agencias →
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="other-industries">
+        <span class="mono other-label">Próximas verticales en calibración Colombia:</span>
+        <div class="pill-row">
+          <span class="pill">Consumo masivo (CPG)</span>
+          <span class="pill">Banca y Fintech</span>
+          <span class="pill">Retail y Ecommerce</span>
+          <a href="/cobertura-colombia/" class="pill pill-brand" style="text-decoration: none;">
+            Ver cobertura Colombia (DANE) →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO SE CONSTRUYE (Fixed heading hierarchy h2 -> h3 + kicker) -->
+  <section class="section section-warm" id="como-se-construye">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Arquitectura metodológica</div>
+        <h2>Cómo se construye</h2>
+        <p class="lead">
+          Separamos explícitamente el cálculo económico determinístico de la capa de conversación con
+          modelos de lenguaje para evitar alucinaciones de mercado.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="kicker kicker-amber">01 · Microdatos</div>
+          <h3>Paneles con contexto local</h3>
+          <p class="sub" style="margin-top: 10px;">
+            Partimos de microdatos públicos de Colombia para construir perfiles sintéticos con
+            combinaciones realistas de ingreso, tenencia, localidad y composición del hogar. Siempre
+            declaramos que son perfiles sintéticos, no participantes reales.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">02 · Restricciones</div>
+          <h3>Sin optimismo ni precios inventados</h3>
+          <p class="sub" style="margin-top: 10px;">
+            La capacidad de pago se calcula primero en código determinístico con tasas, salario
+            mínimo y restricciones reales del hogar. Así evitamos que un modelo diga "sí compro" a un
+            precio que el hogar no puede sostener.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="kicker kicker-amber">03 · Clasificación</div>
+          <h3>Respuestas abiertas, no puntajes arbitrarios</h3>
+          <p class="sub" style="margin-top: 10px;">
+            En lugar de pedir escalas artificiales de 1 a 5 propensas a sesgo positivo, generamos
+            razonamiento abierto y lo clasificamos de forma independiente en posturas y objeciones
+            auditables.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVIDENCIA / VALIDACIÓN -->
+  <section class="section" id="validacion">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Evidencia</div>
+        <h2>Dónde se ha contrastado.</h2>
+        <p class="lead">
+          El detalle técnico, las tablas por segmento y los límites completos están abiertos en
+          nuestra página de validación.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-lg">
+          <div class="pill pill-ok">4,7 – 5,5 pp error medio</div>
+          <h3 style="margin-top: 14px;">Demanda y capacidad de pago (Bogotá)</h3>
+          <p class="sub" style="margin-top: 10px;">
+            Contrastado contra la <strong>Encuesta Multipropósito 2025 del DANE</strong> (58.914
+            hogares) y estudios publicados de compradores y demanda en Bogotá (<strong>Camacol</strong>
+            y <strong>Asobancaria</strong>): error medio de ~5 puntos porcentuales en perfil mezclado
+            y 4 de 5 localidades top acertadas. Cubre únicamente categoría vivienda.
+          </p>
+          <div class="card-foot">
+            <a href="/validacion/" class="text-link">Ver la validación vigente →</a>
+          </div>
+        </article>
+
+        <article class="card card-lg">
+          <div class="pill pill-warn">Pilotos n = 20 · Límites abiertos</div>
+          <h3 style="margin-top: 14px;">Respuestas abiertas en pilotos</h3>
+          <p class="sub" style="margin-top: 10px;">
+            Evaluamos texto libre frente a preguntas y etiquetas reales: el clasificador independiente
+            alcanzó 90% de acierto en piloto 1 (74% en control), descartamos embeddings SSR (67% vs.
+            7% real) y documentamos sensibilidad al prompt en preguntas amplias de opinión.
+          </p>
+          <div class="card-foot">
+            <a href="/validacion/#capa-voz" class="text-link">Ver pruebas y límites →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESDE EL LABORATORIO (SEO/GEO INTERNAL LINKING BRIDGE) -->
+  <section class="section section-sm section-tint">
+    <div class="wrap">
+      <div class="lab-head">
+        <div>
+          <div class="kicker">Desde el laboratorio · Recursos abiertos</div>
+          <h2>Investigación, comparativas y glosario para decidir mejor.</h2>
+        </div>
+        <a href="/blog/" class="btn btn-secondary btn-sm">Ver todos los recursos →</a>
+      </div>
+
+      <div class="grid-3">
+        <a href="/estudios/" class="card resource-card">
+          <span class="pill pill-ok">Estudio abierto</span>
+          <h3>Benchmark vivienda Bogotá (DANE EM 2025 × Camacol)</h3>
+          <p class="sub">
+            2,93 millones de hogares expandidos, embudo financiero y brechas abiertas documentadas en
+            tablas HTML auditables.
+          </p>
+          <span class="text-link">Explorar estudios →</span>
+        </a>
+
+        <a href="/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/" class="card resource-card">
+          <span class="pill pill-brand">Comparativa</span>
+          <h3>Muestral vs. ChatGPT para estudios de mercado en Colombia</h3>
+          <p class="sub">
+            Por qué preguntar a un LLM genérico produce sesgo de complacencia y cuándo necesitas
+            calibración determinística.
+          </p>
+          <span class="text-link">Leer comparativa →</span>
+        </a>
+
+        <a href="/glosario/" class="card resource-card">
+          <span class="pill">Glosario técnico</span>
+          <h3>Glosario de audiencias sintéticas e investigación en Colombia</h3>
+          <p class="sub">
+            Definiciones directas de sesgo de complacencia, calibración muestral, say-do gap, capa
+            determinística y diseño backward.
+          </p>
+          <span class="text-link">Consultar glosario →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALIDADES -->
+  <section class="section" id="modalidades">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Investigación a tu medida</div>
+        <h2>Empieza con un estudio acompañado o únete a la lista de autoservicio.</h2>
+        <p class="lead">
+          Hoy operamos mediante estudios acompañados para asegurar rigor metodológico en cada
+          decisión; la plataforma de acceso directo está en preparación.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-lg card-highlight tier-card">
+          <div class="tier-head">
+            <span class="mono tier-label">FULL SERVICE</span>
+            <span class="pill pill-ok">Disponible hoy</span>
+          </div>
+          <h3>Diseñamos y corremos el estudio contigo.</h3>
+          <p class="sub">
+            Trabajamos directamente sobre tu decisión comercial, configuramos la audiencia en Colombia
+            y entregamos un informe con rangos, hallazgos y límites claros.
+          </p>
+          <ul class="bullets">
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Diseño Backward:</strong> definimos alternativas y qué dato cambia tu decisión.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Paneles sobre datos reales de Bogotá y principales ciudades de Colombia.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Entregable ejecutivo + sesión de trabajo con tu equipo y prueba sugerida en campo.</span>
+            </li>
+          </ul>
+          <div class="tier-cta">
+            <button type="button" class="btn btn-primary btn-full" data-open-modal="full-service">
+              Solicitar una propuesta
+            </button>
+          </div>
+        </article>
+
+        <article class="card card-lg tier-card">
+          <div class="tier-head">
+            <span class="mono tier-label">SELF-SERVICE</span>
+            <span class="pill">Próximamente · Lista de espera</span>
+          </div>
+          <h3>Acceso directo para que tu equipo corra estudios.</h3>
+          <p class="sub">
+            Estamos empaquetando el motor en una plataforma de autoservicio con controles automáticos
+            de sesgo para equipos de producto, mercadeo, constructoras y agencias.
+          </p>
+          <ul class="bullets">
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Audiencias modeladas con el contexto colombiano y estratos 1–6.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Pruebas estructuradas A/B, encuestas abiertas y exportación ejecutiva.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Acceso prioritario para los primeros equipos registrados en Colombia.</span>
+            </li>
+          </ul>
+          <div class="tier-cta">
+            <button type="button" class="btn btn-secondary btn-full" data-open-modal="self-service">
+              Unirme a la lista de espera →
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (Structured Schema FAQPage) -->
+  <FaqSection items={homeFaqs} />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 58px 0 72px;
+    background: linear-gradient(180deg, #ffffff 0%, var(--warm) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-sub {
+    margin-top: 20px;
+    font-size: var(--t-lg);
+    color: var(--muted);
+    max-width: 52ch;
+    line-height: 1.58;
+  }
+
+  .hero-ctas {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-pills {
+    margin-top: 24px;
+  }
+
+  .hero-method {
+    margin-top: 18px;
+    font-size: 13.5px;
+    color: var(--subtle);
+    max-width: 54ch;
+    line-height: 1.55;
+  }
+
+  .trust-band {
+    padding: 44px 0;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .trust-item h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .trust-item p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .industry-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ind-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ind-tag {
+    font-size: 11px;
+    color: var(--subtle);
+  }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 18px;
+  }
+
+  .other-industries {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .other-label {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  .lab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .lab-head h2 {
+    font-size: clamp(26px, 2.8vw, 34px);
+  }
+
+  .resource-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.16s ease, transform 0.14s ease;
+  }
+
+  .resource-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+  }
+
+  .resource-card .pill {
+    align-self: flex-start;
+  }
+
+  .resource-card .text-link {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .tier-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tier-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tier-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--subtle);
+  }
+
+  .tier-cta {
+    margin-top: auto;
+    padding-top: 22px;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .hero {
+      padding: 40px 0 54px;
+    }
+  }
+</style>

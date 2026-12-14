@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Cuándo conviene usar audiencias sintéticas en lugar de una encuesta tradicional?',
+    answer:
+      'En etapas tempranas de exploración: cuando necesitas comparar 4 a 8 conceptos, probar combinaciones de precio/plazo o depurar un cuestionario en días antes de gastar semanas y presupuesto alto en reclutamiento humano.',
+  },
+  {
+    question: '¿Cuándo es obligatorio hacer trabajo de campo tradicional?',
+    answer:
+      'Para validación final de decisiones de alta inversión, estimaciones regulatorias o electorales, pruebas sensoriales físicas (sabor, olor, textura) y mediciones de tracking de marca con margen estadístico probabilístico.',
+  },
+];
+---
+
+<BaseLayout
+  title="Audiencias sintéticas vs. encuestas tradicionales en Colombia | Muestral"
+  description="Comparativa clara entre audiencias sintéticas y encuestas tradicionales en Colombia: tiempos, costos, precisión, límites y cómo combinarlas en un flujo híbrido."
+  canonicalPath="/comparativas/audiencias-sinteticas-vs-encuestas-tradicionales/"
+  ogType="article"
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/comparativas/">Comparativas</a>
+        <span>/</span>
+        <span>Audiencias sintéticas vs. encuestas tradicionales</span>
+      </nav>
+      <div class="kicker">Comparativa metodológica · Colombia</div>
+      <h1>Audiencias sintéticas vs. encuestas tradicionales</h1>
+      <p class="intro">
+        No compiten por reemplazar el trabajo de campo: resuelven momentos distintos del proceso de
+        decisión. Aquí está la comparación honesta en tiempos, sesgos y casos de uso.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Veredicto rápido"
+        summary="Las audiencias sintéticas calibradas con datos oficiales son superiores para iterar rápido (días en lugar de semanas), descartar malas alternativas y detectar objeciones iniciales a bajo costo. Las encuestas y focus groups tradicionales siguen siendo insustituibles para confirmación final de ventas, tracking probabilístico y pruebas sensoriales. El enfoque más robusto en Colombia es híbrido: filtrar primero con sintéticos y confirmar lo crítico en campo."
+      />
+
+      <section class="card card-lg">
+        <h2>Tabla comparativa lado a lado</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Audiencias sintéticas (Muestral)</th>
+                <th>Encuesta / Focus group tradicional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tiempo de respuesta</strong></td>
+                <td class="err-ok">Días (iteración rápida)</td>
+                <td>2 a 6 semanas (diseño, reclutamiento y campo)</td>
+              </tr>
+              <tr>
+                <td><strong>Base de datos</strong></td>
+                <td>Microdatos oficiales (DANE) + capa de voz auditada</td>
+                <td>Participantes humanos reclutados por cuotas</td>
+              </tr>
+              <tr>
+                <td><strong>Cantidad de alternativas</strong></td>
+                <td class="err-ok">Permite torneos de 3 a 8 opciones sin fatiga</td>
+                <td>Limitado por fatiga del encuestado y costo por muestra</td>
+              </tr>
+              <tr>
+                <td><strong>Riesgo principal</strong></td>
+                <td class="err-warn">Sesgo de prompt si no se controla; no mide experiencia física</td>
+                <td class="err-warn">Costo alto, demora, fraude de paneles o sesgo de deseabilidad</td>
+              </tr>
+              <tr>
+                <td><strong>Mejor uso</strong></td>
+                <td>Pre-test de conceptos, precios, cuota inicial, copys y pitches</td>
+                <td>Confirmación pre-lanzamiento, pruebas sensoriales, tracking</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card-lg limits-card">
+        <h2>Cómo las combinamos en Muestral (flujo híbrido)</h2>
+        <p class="sub" style="margin-top: 10px;">
+          En cada estudio Full Service entregamos dos cosas: (1) la señal en rangos para descartar
+          alternativas débiles hoy, y (2) la <strong>prueba mínima recomendada en campo</strong> para
+          que solo inviertas reclutamiento humano en las 1 o 2 opciones ganadoras.
+        </p>
+        <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="/validacion/" class="btn btn-secondary btn-sm">Ver nuestra validación DANE →</a>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="full-service">
+            Solicitar propuesta
+          </button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

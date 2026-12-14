@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AnswerBox from '../components/AnswerBox.astro';
+import FaqSection from '../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Cómo se define el valor de un estudio Full Service en Muestral?',
+    answer:
+      'Depende de tres variables concretas: la complejidad de la decisión (número de alternativas o estímulos a contrastar), la cobertura geográfica en Colombia (Bogotá y Cundinamarca con validación vigente vs. calibración a medida en otras ciudades) y si se requiere capa determinística de capacidad de pago además de entrevistas/encuestas abiertas sintéticas.',
+  },
+  {
+    question: '¿Cuánto ahorra un pre-test con Muestral frente a un estudio tradicional en Colombia?',
+    answer:
+      'Un estudio cualitativo o cuantitativo tradicional en Colombia suele tomar entre 2 y 6 semanas y requerir inversión alta en reclutamiento de participantes. Muestral entrega señales en rangos en días para filtrar primero las opciones débiles y concentrar tu presupuesto de campo únicamente en la alternativa finalista.',
+  },
+  {
+    question: '¿Cuándo estará disponible el plan Self-Service con suscripción mensual?',
+    answer:
+      'Actualmente estamos empaquetando el motor con controles automáticos de sesgo para equipos de constructoras, agencias de publicidad y marketing y producto. Quienes se registran en la lista de espera reciben acceso prioritario y condiciones preferenciales de lanzamiento.',
+  },
+];
+---
+
+<BaseLayout
+  title="Precios y modalidades de estudio en Colombia | Muestral"
+  description="Conoce las modalidades de Muestral en Colombia: estudios acompañados Full Service (cotización según alcance y decisión) y lista de espera Self-Service, con comparativa de entregables y tiempos."
+  canonicalPath="/precios/"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <span>Precios y modalidades</span>
+      </nav>
+      <div class="kicker">Modalidades y alcance · Colombia</div>
+      <h1>Empieza con un estudio acompañado y paga solo por la decisión que necesitas validar.</h1>
+      <p class="intro">
+        Hoy operamos mediante estudios acompañados (<em>Full Service</em>) cotizados según alcance y
+        cobertura en Colombia para garantizar rigor metodológico. La plataforma <em>Self-Service</em>
+        por suscripción está en preparación.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap stack">
+      <AnswerBox
+        label="Cómo cotizamos en Muestral"
+        summary="En la etapa actual de Muestral, cada estudio Full Service se cotiza a medida según el número de alternativas a contrastar, el nivel de modelado determinístico sobre microdatos del DANE y las ciudades requeridas en Colombia. Entregamos propuesta cerrada con alcance, cronograma en días y límites declarados antes de iniciar."
+      />
+
+      <!-- TIER CARDS -->
+      <div class="grid-2">
+        <article class="card card-lg card-highlight tier-card">
+          <div class="tier-head">
+            <span class="mono tier-label">FULL SERVICE · POR ESTUDIO</span>
+            <span class="pill pill-ok">Disponible hoy</span>
+          </div>
+          <div class="price-display">Cotización según alcance</div>
+          <p class="sub">
+            Ideal para <strong>constructoras</strong> (proyectos VIS/No VIS, cuota inicial, precios
+            por m²) y <strong>agencias de publicidad y marketing</strong> (pitches y pre-test de
+            campañas en días).
+          </p>
+
+          <ul class="bullets">
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Diseño Backward</strong> con el equipo de metodología de Muestral.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Configuración de muestra local en Bogotá y principales ciudades de Colombia.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Torneo de alternativas A/B, encuestas abiertas y clasificación independiente de objeciones.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Entregable ejecutivo en rangos + sesión de trabajo + diseño de prueba mínima en campo.</span>
+            </li>
+          </ul>
+
+          <div class="tier-cta">
+            <button type="button" class="btn btn-primary btn-full" data-open-modal="full-service">
+              Solicitar propuesta cerrada
+            </button>
+          </div>
+        </article>
+
+        <article class="card card-lg tier-card">
+          <div class="tier-head">
+            <span class="mono tier-label">SELF-SERVICE · PLATAFORMA</span>
+            <span class="pill">Próximamente · Lista de espera</span>
+          </div>
+          <div class="price-display price-muted">Planes mensuales en COP</div>
+          <p class="sub">
+            Pensado para equipos que necesitan correr pre-tests recurrentes cada semana (agencias,
+            equipos de mercadeo, producto e innovación en Colombia).
+          </p>
+
+          <ul class="bullets">
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Acceso directo a audiencias calibradas al contexto colombiano (estratos 1–6).</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Controles automáticos anti-sesgo de complacencia y tope de selección múltiple.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Exportación ejecutiva en HTML, PDF y CSV para presentaciones a clientes o comités.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Acceso prioritario y tarifa fundadora para los primeros equipos registrados.</span>
+            </li>
+          </ul>
+
+          <div class="tier-cta">
+            <button type="button" class="btn btn-secondary btn-full" data-open-modal="self-service">
+              Unirme a la lista de espera →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- SCOPE COMPARISON TABLE -->
+      <section class="card card-lg">
+        <h2>Qué incluye cada formato de estudio</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Comparación transparente de entregables, tiempos y nivel de acompañamiento.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Entregable / Capacidad</th>
+                <th>Full Service (Hoy)</th>
+                <th>Self-Service (Próximamente)</th>
+                <th>Campo tradicional (Referencia)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tiempo a primera señal</strong></td>
+                <td class="err-ok">Días</td>
+                <td class="err-ok">Horas / 1 día</td>
+                <td>2 a 6 semanas</td>
+              </tr>
+              <tr>
+                <td><strong>Diseño Backward acompañado</strong></td>
+                <td class="err-ok">Incluido</td>
+                <td>Plantillas guiadas</td>
+                <td>Incluido (consultora)</td>
+              </tr>
+              <tr>
+                <td><strong>Capa determinística (capacidad de pago DANE)</strong></td>
+                <td class="err-ok">Incluida (vivienda / a medida)</td>
+                <td>Módulos precalibrados</td>
+                <td>No aplica (autorreporte)</td>
+              </tr>
+              <tr>
+                <td><strong>Declaración de rangos y brechas abiertas</strong></td>
+                <td class="err-ok">Estándar obligatorio</td>
+                <td class="err-ok">Estándar obligatorio</td>
+                <td>Margen muestral clásico</td>
+              </tr>
+              <tr>
+                <td><strong>Prueba sugerida en campo humano</strong></td>
+                <td class="err-ok">Incluida en entregable</td>
+                <td>Guía recomendada</td>
+                <td>Es el estudio en campo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BRIDGE TO CALCULATOR -->
+      <section class="card card-lg limits-card calc-banner">
+        <div>
+          <div class="kicker kicker-amber">Herramienta gratuita · Colombia</div>
+          <h3>¿Quieres estimar el tiempo y ahorro frente a un estudio tradicional?</h3>
+          <p class="sub" style="margin-top: 6px;">
+            Usa nuestro estimador interactivo para comparar cronograma, número de alternativas y
+            flujo híbrido recomendado para tu proyecto o campaña.
+          </p>
+        </div>
+        <a href="/herramientas/" class="btn btn-primary">Abrir estimador de ahorro →</a>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes sobre precios y alcance" items={faqs} />
+</BaseLayout>
+
+<style>
+  .tier-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tier-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tier-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--subtle);
+  }
+
+  .price-display {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+    color: var(--brand);
+    line-height: 1.15;
+    margin-top: 4px;
+  }
+
+  .price-muted {
+    color: var(--ink);
+  }
+
+  .tier-cta {
+    margin-top: auto;
+    padding-top: 22px;
+  }
+
+  .calc-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+</style>

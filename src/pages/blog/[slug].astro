@@ -1,0 +1,101 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishedAt,
+  inLanguage: 'es-CO',
+  author: {
+    '@type': 'Organization',
+    name: post.data.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Muestral',
+  },
+};
+---
+
+<BaseLayout
+  title={`${post.data.title} | Blog Muestral`}
+  description={post.data.description}
+  canonicalPath={`/blog/${post.id}/`}
+  ogType="article"
+  jsonLd={articleSchema}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/blog/">Blog</a>
+        <span>/</span>
+        <span>{post.data.category}</span>
+      </nav>
+      <div class="kicker">{post.data.category} · {post.data.readingTime}</div>
+      <h1>{post.data.title}</h1>
+      <p class="intro">{post.data.description}</p>
+      <div class="meta-bar">
+        <span>Autor: {post.data.author}</span>
+        <span>Publicado: {post.data.publishedAt}</span>
+        <span>Mercado: Colombia</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox label="Resumen ejecutivo · Answer-First" summary={post.data.summary} />
+
+      <article class="card card-lg prose">
+        <Content />
+      </article>
+
+      {post.data.sources.length > 0 && (
+        <aside class="card limits-card">
+          <h3>Fuentes y referencia metodológica</h3>
+          <ul class="bullets">
+            {post.data.sources.map((src) => (
+              <li>
+                <svg class="ico-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>{src}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      <div class="article-nav">
+        <a href="/blog/" class="btn btn-secondary btn-sm">← Volver al blog</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="full-service">
+          Solicitar propuesta
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>
