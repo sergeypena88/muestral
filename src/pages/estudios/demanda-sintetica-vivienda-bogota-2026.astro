@@ -1,0 +1,582 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+
+const paperSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    headline:
+      'Demanda sintética con restricción de bolsillo y error medido: validación empírica en vivienda nueva de Bogotá con microdatos DANE (EM 2025) y oferta real de Zonario',
+    description:
+      'Documento Técnico #1 de Muestral × Zonario. Cruce de 58.914 hogares reales del DANE (EM 2025), 421 proyectos activos en 30 UPL urbanas, motor financiero determinista y ablación de 810 respuestas de voz LLM con error medido.',
+    datePublished: '2026-12-14',
+    inLanguage: 'es-CO',
+    author: [
+      { '@type': 'Organization', name: 'Muestral', url: 'https://muestral.co' },
+      { '@type': 'Organization', name: 'Zonario', url: 'https://www.zonario.co' },
+    ],
+    publisher: { '@type': 'Organization', name: 'Muestral', url: 'https://muestral.co' },
+    encoding: {
+      '@type': 'MediaObject',
+      contentUrl: 'https://muestral.co/papers/muestral-paper-01-vivienda-bogota-2026.pdf',
+      encodingFormat: 'application/pdf',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Cruce territorial de demanda solvente EM 2025 y oferta de vivienda nueva por UPL en Bogotá (2026)',
+    description:
+      'Indicadores por las 30 UPL urbanas de Bogotá: hogares, arriendo, demanda solvente (45 escenarios), oferta activa deduplicada, expulsión por precio y sensibilidad regulatoria.',
+    spatialCoverage: 'Bogotá D.C., Colombia (30 UPL urbanas)',
+    temporalCoverage: '2025/2026',
+    creator: { '@type': 'Organization', name: 'Muestral' },
+  },
+];
+
+const pdfUrl = '/papers/muestral-paper-01-vivienda-bogota-2026.pdf';
+---
+
+<BaseLayout
+  title="Paper Técnico #1: Demanda sintética con restricción de bolsillo y error medido (Bogotá 2026) | Muestral"
+  description="Estudio abierto Muestral × Zonario: 58.914 hogares DANE EM 2025, 421 proyectos reales en 30 UPL urbanas, prueba territorial ρ = +0,569 vs. −0,352, ablación de voz LLM y límites explícitos."
+  canonicalPath="/estudios/demanda-sintetica-vivienda-bogota-2026/"
+  ogType="article"
+  jsonLd={paperSchema}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/estudios/">Estudios abiertos</a>
+        <span>/</span>
+        <span>Paper Técnico #1</span>
+      </nav>
+      <div class="kicker">Documento Técnico #1 · Muestral × Zonario · Diciembre 2026</div>
+      <h1>Demanda sintética con restricción de bolsillo y error medido</h1>
+      <p class="intro">
+        Validación empírica en vivienda nueva de Bogotá con microdatos oficiales del DANE (EM 2025),
+        motor financiero determinista, censo activo de 421 proyectos reales de
+        <a href="https://www.zonario.co" target="_blank" rel="noopener">Zonario</a> y 810 respuestas
+        auditadas de capa de voz LLM. Primera vertical probada en mercado real de una arquitectura
+        aplicable a cualquier industria con restricciones presupuestales.
+      </p>
+      <div class="paper-actions">
+        <a href={pdfUrl} download class="btn btn-primary btn-sm">
+          Descargar Paper completo (PDF) ↓
+        </a>
+        <a href={pdfUrl} target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+          Abrir PDF en pestaña nueva ↗
+        </a>
+        <a href="/validacion/" class="btn btn-secondary btn-sm">
+          Ver tablero de validación →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Resumen ejecutivo citable (1 minuto)"
+        summary="En las 30 UPL urbanas de Bogotá, la oferta real de vivienda nueva (412 proyectos georreferenciados en Zonario) correlaciona negativamente con la intención bruta de compra (ρ = −0,352, p = 0,057), pero positivamente con la demanda solvente calculada por Muestral sobre la EM 2025 (ρ = +0,569, p = 0,001). Además, 62,3% de quienes planean comprar no alcanza el proyecto más barato de su propia UPL sin subsidio (65,5% incluyendo Lucero y Tibabuyes sin oferta), en 95% de los proyectos la cuota supera el arriendo (1,84×) y bajar el tope VIS de 150 a 135 SMMLV recortaría −51,3% la demanda de los 49 proyectos afectados. En la capa de voz (750 respuestas sin errores en Gemini 3.1 Pro, contexto neutro v9), el MAE frente a Camacol 2025 cae a 17,5–19,3 pp con 3/3 aciertos Top-3 en atributos del proyecto y constructora."
+      />
+
+      <!-- KPI HERO -->
+      <section class="card card-lg card-highlight">
+        <div class="kpi-head">
+          <span class="pill pill-ok">✓ PUBLICADO · CORTE NOVIEMBRE 2026</span>
+          <span class="mono meta-note">58.914 hogares EM 2025 · 421 proyectos Zonario · 810 llamadas LLM</span>
+        </div>
+
+        <div class="kpi-grid" style="margin-top: 18px;">
+          <div class="kpi-box">
+            <div class="kpi-label">Oferta vs. demanda solvente (30 UPL)</div>
+            <div class="kpi-val mono">ρ = +0,569</div>
+            <div class="kpi-sub">vs. −0,352 sin filtro financiero</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Expulsados de su propia UPL</div>
+            <div class="kpi-val mono">65,5%</div>
+            <div class="kpi-sub">62,3% en las 28 UPL con oferta</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Choque tope VIS 150 → 135</div>
+            <div class="kpi-val mono">−51,3%</div>
+            <div class="kpi-sub">49 proy. VIS (+$25,1M cuota inicial)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Voz v9 vs. Camacol (150×3)</div>
+            <div class="kpi-val mono">17,9–19,3 pp</div>
+            <div class="kpi-sub">3/3 Top-3 proyecto y constructora</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 1: ARQUITECTURA DE 3 CAPAS -->
+      <section class="card card-lg" id="arquitectura">
+        <h2>1. Separación estricta en tres capas: dato, cálculo y voz</h2>
+        <p class="sub" style="margin-top: 10px;">
+          En la EM 2025 del DANE, <strong>22,6%</strong> de los hogares de Bogotá (~663.142) declara
+          que planea comprar vivienda en los próximos 2 años, pero las ventas reales en Bogotá y
+          municipios rondan las <strong>49.000 unidades al año</strong> (La Galería Inmobiliaria).
+          Pedirle a un LLM que simule compradores sin restricción financiera sobreestima la demanda
+          en más de un orden de magnitud y arrastra políticas públicas pasadas. Por eso Muestral
+          separa siempre tres capas auditables:
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Capa</th>
+                <th>Qué aporta</th>
+                <th>Fuente / mecanismo</th>
+                <th>Qué NO hace</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Población (Dato DANE)</strong></td>
+                <td>Ingreso, estrato, UPL oficial, tenencia, arriendo pagado, composición, formalidad e intención.</td>
+                <td>Microdatos DANE EM 2025 (58.914 hogares; 2,93 M expandidos con <code>FEX_CAL</code>). Imputación <em>hot-deck</em> en 5 sorteos para el 19,3% con ingreso parcial o faltante.</td>
+                <td>No inventa biografías ni atributos ausentes; lo que no existe queda como <code>desconocido</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Motor financiero (Cálculo)</strong></td>
+                <td>Crédito máximo VIS/No VIS, cuota máxima legal (40%), precio máximo, subsidio y flujo de cuota inicial mensual.</td>
+                <td>Código determinista parametrizado externamente (SMMLV 2026 = $1.750.905; tasas nov. 2026: 15,12% VIS y 15,75% No VIS EA a 20 años; 45 escenarios × sorteos).</td>
+                <td><strong>Nunca delega dinero a un LLM.</strong> Reporta rangos entre escenarios, nunca un número puntual.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Voz sintética (LLM)</strong></td>
+                <td>Elección A / B / ninguna, objeciones y razones en lenguaje natural a partir de la ficha y cuotas calculadas.</td>
+                <td>Réplicas independientes (3 corridas) con salida estructurada y clasificador separado sobre hechos neutros vigentes.</td>
+                <td>No reemplaza encuestas de opinión macro sin calibración ni estima volúmenes de mercado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: VALIDACIÓN DETERMINISTA -->
+      <section class="card card-lg" id="validacion-determinista">
+        <h2>2. Auditoría de la capa determinista: aciertos y brechas abiertas</h2>
+        <p class="sub" style="margin-top: 10px;">
+          El catálogo vivo de Zonario (corte 16 nov. 2026) se auditó desde 430 registros crudos en
+          Bogotá: se excluyeron 7 inactivos, 1 fila QA y 1 sin precio, quedando <strong>421 proyectos
+          activos con precio</strong> (<strong>412</strong> asignados mediante punto-en-polígono a
+          las 33 UPL oficiales; <strong>224</strong> con plazo positivo de cuota inicial, mediana 23
+          meses; <strong>417</strong> con arriendo de mercado estimado).
+        </p>
+        <p class="sub" style="margin-top: 10px;">
+          Antes de cruzar con Zonario, el motor sobre EM 2025 replica el embudo independiente de
+          Camacol 2025 en <strong>0,97×</strong> (98.000 vs. 101.355 hogares, tras calibrar a 49.000
+          ventas/año e incorporar el 35% de compradores provenientes de hogares en formación) y el
+          perfil mezclado de compradores reales (Asobancaria–Camacol 2025) con un MAE de
+          <strong>4,7–5,5 pp</strong>:
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dimensión del perfil comprador</th>
+                <th class="num">Solo hogares EM</th>
+                <th class="num">Mezclado (+35% form.)</th>
+                <th class="num">Benchmark 2025</th>
+                <th class="num">Error (mezclado)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vive en arriendo antes de comprar</td>
+                <td class="num">66,5–69,3%</td>
+                <td class="num"><strong>43,2–45,0%</strong></td>
+                <td class="num">45,0%</td>
+                <td class="num err-ok">−1,8 a 0,0 pp</td>
+              </tr>
+              <tr>
+                <td>Menor de 35 años</td>
+                <td class="num">22,7–25,0%</td>
+                <td class="num"><strong>43,5–45,0%</strong></td>
+                <td class="num">45,0%</td>
+                <td class="num err-ok">−1,5 a 0,0 pp</td>
+              </tr>
+              <tr>
+                <td>Trabajador independiente</td>
+                <td class="num">25,8–27,2%</td>
+                <td class="num"><strong>21,7–22,6%</strong></td>
+                <td class="num">20,0%</td>
+                <td class="num err-ok">+1,7 a +2,6 pp</td>
+              </tr>
+              <tr>
+                <td>Asalariado con contrato</td>
+                <td class="num">56,9–58,0%</td>
+                <td class="num"><strong>65,4–66,2%</strong></td>
+                <td class="num">74,0%</td>
+                <td class="num err-warn">−8,6 a −7,8 pp</td>
+              </tr>
+              <tr>
+                <td>Jefa / titular mujer (brecha abierta: jefe ≠ titular)</td>
+                <td class="num">41,1–42,3%</td>
+                <td class="num"><strong>41,3–42,1%</strong></td>
+                <td class="num">57,0%</td>
+                <td class="num err-warn">−15,7 a −14,9 pp</td>
+              </tr>
+              <tr>
+                <td>Compra para vivir (brecha abierta: inversionistas)</td>
+                <td class="num">88,5–89,8%</td>
+                <td class="num">—</td>
+                <td class="num">76,5%</td>
+                <td class="num err-warn">+12,0 a +13,3 pp</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: PRUEBA TERRITORIAL 30 UPL -->
+      <section class="card card-lg" id="prueba-territorial">
+        <h2>3. Prueba empírica en el mercado real: las 30 UPL urbanas × Zonario</h2>
+        <p class="sub" style="margin-top: 10px;">
+          Si el bolsillo no importara, la oferta nueva debería seguir dónde viven más hogares que
+          dicen querer comprar. En Bogotá ocurre exactamente lo opuesto: los 412 proyectos activos de
+          Zonario correlacionan <strong>negativamente</strong> con la intención bruta
+          (<strong>ρ = −0,352</strong>, <em>p</em> = 0,057) y con el porcentaje de arriendo
+          (<strong>ρ = −0,664</strong>, <em>p</em> = 0,0001), pero <strong>positivamente</strong> con
+          la <strong>demanda solvente calculada por Muestral (ρ = +0,569, <em>p</em> = 0,001)</strong>.
+        </p>
+
+        <figure class="paper-figure">
+          <img
+            src="/estudios/vivienda-bogota-2026/fig1_paradoja_upl.png"
+            alt="Gráfica de dispersión en las 30 UPL urbanas de Bogotá comparando oferta de Zonario frente a intención bruta (ρ = -0,352) y frente a demanda solvente de Muestral (ρ = +0,569)"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Figura 1.</strong> Contraste territorial en las 30 UPL urbanas de Bogotá. Cinco
+            UPL (Usaquén, Salitre, Chapinero, Centro Histórico y Britalia) concentran 37,6% de los
+            proyectos pese a reunir solo 16,3% de los hogares; Lucero y Tibabuyes registran cero
+            proyectos activos.
+          </figcaption>
+        </figure>
+
+        <figure class="paper-figure">
+          <img
+            src="/estudios/vivienda-bogota-2026/fig2_expulsion_upl.png"
+            alt="Ranking de expulsión territorial por precio en las 30 UPL urbanas de Bogotá"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Figura 2.</strong> Expulsión territorial por precio: 62,3% de quienes planean
+            comprar en Bogotá no alcanza siquiera el proyecto más barato de su propia UPL sin
+            subsidio (50,9% con subsidio; 65,5% sumando Lucero y Tibabuyes sin oferta).
+          </figcaption>
+        </figure>
+
+        <figure class="paper-figure">
+          <img
+            src="/estudios/vivienda-bogota-2026/fig3_arriendo_vs_cuota_y_tope135.png"
+            alt="Ratio entre cuota hipotecaria mínima y arriendo actual por UPL y simulación del choque del tope VIS 150 a 135 SMMLV"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Figura 3.</strong> En 95,0% de los proyectos la cuota hipotecaria supera el
+            arriendo de mercado (mediana 1,84×). En el panel B, un recorte del tope VIS de 150 a 135
+            SMMLV afecta 49 proyectos VIS activos (33,6%), eleva +50% su cuota inicial legal
+            (+$25,1 M) y reduce −51,3% la demanda direccionable con subsidio y flujo de caja.
+          </figcaption>
+        </figure>
+
+        <div class="callout-negative">
+          <div class="kicker" style="margin-bottom: 6px;">Validación negativa publicada con transparencia</div>
+          <p class="sub" style="margin: 0;">
+            Al cruzar <strong>66 proyectos</strong> con búsquedas de marca en Google Keyword Planner
+            (ene–ago 2026) y tráfico orgánico de fichas en Search Console de Zonario, la correlación
+            con el mercado direccionable de Muestral es <strong>débil y no significativa</strong>
+            (Google: <strong>ρ = +0,150</strong>, <em>p</em> = 0,254, <em>n</em> = 60; impresiones
+            Zonario: <strong>ρ = +0,082</strong>; clics: <strong>ρ = −0,045</strong>). Las búsquedas
+            por nombre propio de un proyecto reflejan pauta publicitaria, tamaño del desarrollo y
+            antigüedad del lanzamiento, no el tamaño estructural del mercado direccionable.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: ABLACIÓN DE LA CAPA DE VOZ -->
+      <section class="card card-lg" id="ablacion-voz">
+        <h2>4. Capa de voz sintética: ablación científica (810 llamadas, 0 errores)</h2>
+        <p class="sub" style="margin-top: 10px;">
+          Para auditar exactamente cuándo aporta valor un LLM y dónde falla, corrimos una secuencia
+          controlada vía Vertex AI sobre fichas reales de la EM 2025, evaluada a ciegas contra
+          Camacol 2025:
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Experimento</th>
+                <th>Modelo</th>
+                <th class="num">Muestra</th>
+                <th class="num">MAE Camacol (34 ítems)</th>
+                <th class="num">Mi Casa Ya (real: 16,3%)</th>
+                <th class="num">Buen momento (mar. 25: 50%)</th>
+                <th class="num">Top-3 proy. / const.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Piloto v7 (sin contexto 2026)</td>
+                <td>Gemini 3 Flash</td>
+                <td class="num">20 × 1</td>
+                <td class="num err-warn">26,0 pp</td>
+                <td class="num err-warn">100,0%</td>
+                <td class="num">80,0%</td>
+                <td class="num">2/3 · 3/3</td>
+              </tr>
+              <tr>
+                <td>Piloto v7 (sin contexto 2026)</td>
+                <td>Gemini 3.1 Pro</td>
+                <td class="num">20 × 1</td>
+                <td class="num">21,3 pp</td>
+                <td class="num err-warn">93,3%</td>
+                <td class="num">90,0%</td>
+                <td class="num">3/3 · 2/3</td>
+              </tr>
+              <tr>
+                <td>Piloto v8 (contexto con adjetivos)</td>
+                <td>Gemini 3.1 Pro</td>
+                <td class="num">20 × 1</td>
+                <td class="num">23,0 pp</td>
+                <td class="num err-ok">15,8%</td>
+                <td class="num err-warn">5,0%</td>
+                <td class="num">3/3 · 3/3</td>
+              </tr>
+              <tr>
+                <td><strong>Corrida v9 · Par habitable</strong> (ctx neutro)</td>
+                <td>Gemini 3.1 Pro</td>
+                <td class="num"><strong>150 × 3</strong></td>
+                <td class="num err-ok"><strong>17,9–19,3 pp</strong></td>
+                <td class="num">2,3–5,2%</td>
+                <td class="num">22,7–28,7%</td>
+                <td class="num err-ok"><strong>3/3 · 3/3</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Corrida v9 · Par extremo</strong> (ctx neutro)</td>
+                <td>Gemini 3.1 Pro</td>
+                <td class="num"><strong>100 × 3</strong></td>
+                <td class="num err-ok"><strong>17,5–19,1 pp</strong></td>
+                <td class="num">0,0–6,9%</td>
+                <td class="num">22,0–31,0%</td>
+                <td class="num err-ok"><strong>3/3 · 3/3</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="paper-figure">
+          <img
+            src="/estudios/vivienda-bogota-2026/fig4_ablacion_voz.png"
+            alt="Ablación de la capa de voz v7, v8 y v9 y réplica a ciegas de atributos del proyecto frente a Camacol 2025"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Figura 4.</strong> Sin contexto vigente (v7), los LLMs alucinan 93–100% de uso
+            de <em>Mi Casa Ya</em>. Incluir adjetivos evaluativos (v8) colapsa <em>buen momento</em>
+            a 5% (<em>prompt steering</em>). Redactar hechos neutros (v9) recupera varianza, baja el
+            MAE a 17,5–19,3 pp y acierta 3/3 Top-3 en atributos del proyecto (MAE 11,5–13,2 pp;
+            zonas verdes 19,3–23,3% vs. 21,4% real).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 5: EXPERIMENTOS A/B ZONARIO -->
+      <section class="card card-lg" id="experimentos-zonario">
+        <h2>5. Experimentos A/B con oferta real de Zonario (309 evaluaciones)</h2>
+        <p class="sub" style="margin-top: 10px;">
+          Mostramos dos pares reales activos de Zonario (anonimizados) únicamente a hogares con
+          capacidad financiera verificada en 3 réplicas independientes con <em>Gemini 3.1 Pro</em>:
+          <strong>Par 1 extremo</strong> (Usme 57,4 m² a 5,45 km de TransMilenio vs. Teusaquillo
+          19,5 m² a 230 m, ~$194,5 M; <em>n</em> = 141) y <strong>Par 2 habitable</strong> (Edén
+          45 m² a 940 m de TransMilenio y 24 meses de plazo vs. Puente Aranda 36 m² a 240 m y 15
+          meses de plazo, ~$228–236 M; <em>n</em> = 168).
+        </p>
+
+        <figure class="paper-figure">
+          <img
+            src="/estudios/vivienda-bogota-2026/fig5_pares_reales_zonario.png"
+            alt="Resultados de los dos pares reales A/B de Zonario y desglose por tamaño de hogar"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Figura 5.</strong> Al pasar de polarización extrema a oferta habitable bajo
+            1 km de TransMilenio, la objeción de transporte cae de 87,2% a 0,0–1,8% y la preferencia
+            activa se cuadriplica (hasta 26,8%, y 35,6% en hogares de 3 personas). En contraste,
+            36 m² con 15 meses de plazo cae a 0,0% en hogares con hijos o de 4+ personas.
+          </figcaption>
+        </figure>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <blockquote class="quote-card">
+            <p>
+              «Escogería la opción A porque tiene 45 metros cuadrados y da 24 meses para pagar la
+              inicial. La B es demasiado pequeña, 36 metros es muy poco espacio, aunque esté mejor
+              ubicada.»
+            </p>
+            <footer>Gemelo EM 2025 · Elige Opción A (Edén 45 m²)</footer>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>
+              «Escogería la opción B en Puente Aranda a pesar de ser más pequeño. Para arrendar, una
+              ubicación tan central y cerca a TransMilenio es un gran atractivo.»
+            </p>
+            <footer>Gemelo EM 2025 (motivo inversión) · Elige Opción B (Puente Aranda 36 m²)</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: LÍMITES EXPLÍCITOS -->
+      <section class="card card-lg limits-card" id="limites">
+        <h2>6. Qué NO se puede concluir todavía (límites explícitos)</h2>
+        <ul class="bullets" style="margin-top: 12px;">
+          <li>
+            <strong>Proyectos listados ≠ unidades disponibles:</strong> Zonario mide proyectos
+            activos deduplicados, no el inventario remanente de apartamentos ni velocidad mensual de
+            ventas por torre.
+          </li>
+          <li>
+            <strong>Sin saldo de ahorro líquido observado:</strong> la EM 2025 pregunta si el hogar
+            planea usar ahorros o subsidios, no el monto disponible en cuentas o cesantías.
+          </li>
+          <li>
+            <strong>Hogares en formación fuera de la voz:</strong> el 35% de compradores que vive
+            hoy con su familia entra en la calibración determinista, pero aún no forma parte de las
+            fichas entrevistadas por la capa de voz.
+          </li>
+          <li>
+            <strong>Cobertura Bogotá:</strong> las cifras corresponden a las 30 UPL urbanas de
+            Bogotá; extender a otras ciudades de Colombia exige recalibración local.
+          </li>
+          <li>
+            <strong>Opinión macro ≠ encuesta de opinión:</strong> como probó la ablación
+            <code>v7 → v8 → v9</code>, las preguntas coyunturales son sensibles al texto del
+            contexto y no sustituyen una encuesta probabilística de opinión pública.
+          </li>
+          <li>
+            <strong>Sin contraste comercial <em>fake door</em> todavía:</strong> falta validar las
+            tasas de preferencia A/B contra clics o separaciones reales en sala de ventas para los
+            mismos proyectos.
+          </li>
+        </ul>
+      </section>
+
+      <!-- CTA FINAL -->
+      <div class="paper-footer-nav">
+        <a href="/estudios/" class="btn btn-secondary btn-sm">← Todos los estudios</a>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href={pdfUrl} download class="btn btn-secondary btn-sm">Descargar PDF ↓</a>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="full-service">
+            Replicar este método en tu industria
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .kpi-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .meta-note {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .kpi-box {
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--surface, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--ink, #0f172a);
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--subtle);
+    margin-top: 3px;
+  }
+  .paper-figure {
+    margin: 22px 0 8px;
+  }
+  .paper-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border, #e2e8f0);
+    background: #fff;
+  }
+  .paper-figure figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--subtle);
+  }
+  .callout-negative {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    border-left: 3px solid #c85a32;
+    background: #fff7ed;
+  }
+  .quote-card {
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: var(--surface, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .quote-card p {
+    margin: 0 0 10px;
+    font-style: italic;
+  }
+  .quote-card footer {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .paper-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+  }
+</style>

@@ -34,29 +34,51 @@ import AnswerBox from '../../components/AnswerBox.astro';
 
       <article class="card card-lg card-highlight">
         <div class="study-meta">
+          <span class="pill pill-ok">Publicado · Paper Técnico #1 (Dic. 2026)</span>
+          <span class="mono" style="font-size: 12px; color: var(--subtle);">Muestral × Zonario · 30 UPL · 58.914 hogares EM 2025</span>
+        </div>
+        <h2 style="margin-top: 14px;">Demanda sintética con restricción de bolsillo y error medido (Bogotá 2026)</h2>
+        <p class="sub" style="margin-top: 10px;">
+          Cruce de microdatos DANE (EM 2025), motor financiero determinista, censo activo de 421
+          proyectos reales de Zonario en 30 UPL urbanas y ablación controlada de 810 respuestas LLM:
+          prueba territorial (ρ = +0,569 vs. −0,352 sin filtro financiero), expulsión por precio
+          (65,5%), choque del tope VIS 150 → 135 SMMLV (−51,3%) y límites explícitos.
+        </p>
+        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/estudios/demanda-sintetica-vivienda-bogota-2026/" class="btn btn-primary btn-sm">
+            Leer Paper #1 en HTML →
+          </a>
+          <a href="/papers/muestral-paper-01-vivienda-bogota-2026.pdf" download class="btn btn-secondary btn-sm">
+            Descargar PDF completo ↓
+          </a>
+        </div>
+      </article>
+
+      <article class="card card-lg">
+        <div class="study-meta">
           <span class="pill pill-ok">Publicado · Benchmark base</span>
           <span class="mono" style="font-size: 12px; color: var(--subtle);">Backtesting Colombia · Vivienda</span>
         </div>
-        <h2 style="margin-top: 14px;">Validación de demanda de vivienda en Bogotá y región</h2>
+        <h2 style="margin-top: 14px;">Tablero de validación de demanda de vivienda en Bogotá y región</h2>
         <p class="sub" style="margin-top: 10px;">
           Evaluación sobre población calibrada con estadísticas oficiales contrastando embudo
-          financiero, zonas top de búsqueda y pruebas piloto de capa de voz LLM con brechas abiertas
+          financiero, zonas top de búsqueda y pruebas de capa de voz LLM con brechas abiertas
           documentadas.
         </p>
         <div style="margin-top: 18px;">
-          <a href="/validacion/" class="btn btn-primary btn-sm">Leer estudio y tablas completas →</a>
+          <a href="/validacion/" class="btn btn-secondary btn-sm">Ver tablero de validación →</a>
         </div>
       </article>
 
       <div class="grid-2">
         <article class="card">
-          <span class="pill pill-brand">En preparación · Constructoras</span>
+          <span class="pill pill-brand">En preparación · Consumo y Retail</span>
           <h3 style="margin-top: 12px;">
-            Sensibilidad a cuota inicial (24 vs. 36 meses) en vivienda VIS y No VIS en Colombia
+            Sensibilidad a precio y sustitución en canasta de consumo masivo por estrato en Colombia
           </h3>
           <p class="sub" style="margin-top: 8px;">
-            Estudio abierto sobre fricciones financieras y objeciones por localidad y estrato con
-            tablas HTML y resumen descargable.
+            Segunda vertical sectorial con restricción de presupuesto familiar DANE y validación
+            contra referencias de mercado.
           </p>
         </article>
 

@@ -21,7 +21,8 @@
 - [Agencias de publicidad y marketing](https://muestral.co/industrias/agencias-de-publicidad-y-marketing/): Pre-test rápido de conceptos creativos, comerciales, copys y claims por ciudad y estrato antes de pauta o pitches.
 
 ## Recursos, Comparativas y Glosario
-- [Estudios abiertos](https://muestral.co/estudios/): Reportes y benchmarks públicos de Muestral sobre consumidores y demanda en Colombia.
+- [Estudios abiertos](https://muestral.co/estudios/): Reportes y benchmarks públicos de Muestral sobre consumidores y demanda en Colombia:
+  - [Paper Técnico #1: Demanda sintética con restricción de bolsillo y error medido (Bogotá 2026, Muestral × Zonario)](https://muestral.co/estudios/demanda-sintetica-vivienda-bogota-2026/): Cruce de 58.914 hogares DANE EM 2025, 421 proyectos reales en 30 UPL urbanas (ρ = +0,569 vs. −0,352 sin filtro financiero), expulsión territorial (65,5%), choque tope VIS 150 → 135 SMMLV (−51,3%) y ablación de 810 respuestas LLM (MAE 17,5–19,3 pp, 3/3 Top-3). [PDF descargable](https://muestral.co/papers/muestral-paper-01-vivienda-bogota-2026.pdf).
 - [Comparativas](https://muestral.co/comparativas/):
   - [Mejores plataformas de audiencias sintéticas en Colombia (2026)](https://muestral.co/comparativas/mejores-plataformas-audiencias-sinteticas-colombia/)
   - [Audiencias sintéticas vs. encuestas tradicionales](https://muestral.co/comparativas/audiencias-sinteticas-vs-encuestas-tradicionales/)
