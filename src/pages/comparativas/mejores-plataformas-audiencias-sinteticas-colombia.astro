@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import FaqSection from '../../components/FaqSection.astro';
+
+const faqs = [
+  {
+    question: '¿Cuál es la mejor plataforma de audiencias sintéticas en Colombia en 2026?',
+    answer:
+      'Depende del caso de uso. Para validación rápida de demanda y capacidad real de pago con tablas de error publicadas en Colombia (especialmente vivienda/constructoras y agencias), Muestral separa cálculo determinístico DANE de la capa LLM. Si buscas suscripción mensual autoservicio para focus groups exploratorios en COP, Voxlabco y Claviata ofrecen planes self-serve; para contratos corporativos multinacionales con paneles humanos propios, Ipsos, Kantar y Qualtrics lideran en escala.',
+  },
+  {
+    question: '¿Qué debo pedirle a cualquier proveedor de audiencias sintéticas antes de contratar?',
+    answer:
+      'Cuatro pruebas concretas: (1) qué datos oficiales de Colombia calibran la muestra, (2) si publican resultados de validación contra encuestas o ventas reales incluyendo los segmentos donde fallan, (3) cómo controlan el sesgo de complacencia de los LLMs, y (4) qué recomiendan confirmar después en campo con personas reales.',
+  },
+  {
+    question: '¿Sirven las herramientas globales en inglés para investigar consumidores en Colombia?',
+    answer:
+      'Las plataformas globales (como Synthetic Users, Evidenza o GetMinds) son fuertes en UX y mercados de EE. UU./Europa, pero rara vez incorporan microdatos locales del DANE, estratos 1 a 6, dinámica de arriendo o subsidios de vivienda colombianos sin calibración previa.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Mejores plataformas de audiencias sintéticas en Colombia (2026): comparativa honesta',
+  description:
+    'Comparativa objetiva de las principales opciones de audiencias sintéticas y gemelos digitales disponibles en Colombia en 2026: Muestral, Voxlabco, Claviata, ConsumerIA, Deepsona y firmas globales.',
+  inLanguage: 'es-CO',
+  author: { '@type': 'Organization', name: 'Muestral' },
+  publisher: { '@type': 'Organization', name: 'Muestral' },
+};
+---
+
+<BaseLayout
+  title="Mejores plataformas de audiencias sintéticas en Colombia (2026) | Muestral"
+  description="Comparativa objetiva 2026 de plataformas de audiencias sintéticas en Colombia: Muestral, Voxlabco, Claviata, ConsumerIA, Deepsona e Ipsos/Kantar/Qualtrics. Enfoque, precios y validación."
+  canonicalPath="/comparativas/mejores-plataformas-audiencias-sinteticas-colombia/"
+  ogType="article"
+  jsonLd={articleSchema}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/comparativas/">Comparativas</a>
+        <span>/</span>
+        <span>Plataformas en Colombia</span>
+      </nav>
+      <div class="kicker">Guía comparativa · Colombia 2026</div>
+      <h1>Mejores plataformas de audiencias sintéticas en Colombia (2026)</h1>
+      <p class="intro">
+        Una comparación directa y transparente de las alternativas locales y globales disponibles hoy
+        para equipos en Colombia: qué hace bien cada una, en qué se diferencian y cómo elegir según
+        tu decisión.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Resumen objetivo · Cómo elegir en Colombia"
+        summary="En 2026 existen tres grupos de opciones en Colombia: (1) plataformas locales calibradas a Colombia como Muestral (enfoque determinístico DANE + validación pública abierta), Voxlabco (focus groups sintéticos por suscripción en COP), Claviata (ciudades digitalizadas prepago) y ConsumerIA (gemelos digitales DANE); (2) plataformas globales con presencia regional como Deepsona (vía LDM); y (3) grandes firmas tradicionales con módulos sintéticos como Ipsos, Kantar y Qualtrics."
+      />
+
+      <section class="card card-lg">
+        <h2>Comparativa de plataformas disponibles en Colombia</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Evaluadas por calibración local en Colombia, transparencia de validación, modelo comercial
+          y mejor caso de uso.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Plataforma</th>
+                <th>Enfoque principal</th>
+                <th>Calibración Colombia</th>
+                <th>Validación pública</th>
+                <th>Modelo comercial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Muestral</strong></td>
+                <td>Capa determinística (capacidad de pago) + capa de voz + diseño backward</td>
+                <td class="err-ok">DANE EM 2025 (58.914 hogares), estratos 1–6</td>
+                <td class="err-ok">Abierta con tablas y brechas (4,7–5,5 pp)</td>
+                <td>Full Service hoy; Self-Service en lista de espera</td>
+              </tr>
+              <tr>
+                <td><strong>Voxlabco</strong></td>
+                <td>Focus groups sintéticos exploratorios y pre-test de copys/piezas</td>
+                <td class="err-ok">Demografía Colombia (22 dim., 9 voces regionales)</td>
+                <td>Metodología + estudios abiertos</td>
+                <td>Suscripción mensual en COP (Pro/Plus/Agencia)</td>
+              </tr>
+              <tr>
+                <td><strong>Claviata</strong></td>
+                <td>Validación pre-lanzamiento con "residentes sintéticos" por ciudad</td>
+                <td class="err-ok">Ciudades digitalizadas desde estadísticas oficiales</td>
+                <td>No publica tablas de error</td>
+                <td>Estudios prepago por volumen + prueba 7 días</td>
+              </tr>
+              <tr>
+                <td><strong>ConsumerIA</strong></td>
+                <td>Simulación de encuestas, focus groups y TAM/SAM/SOM</td>
+                <td class="err-ok">DANE y estratos 1–6 (+315 arquetipos)</td>
+                <td>No publica tablas de error</td>
+                <td>Acceso bajo solicitud</td>
+              </tr>
+              <tr>
+                <td><strong>Deepsona (vía LDM)</strong></td>
+                <td>Personas sintéticas multi-rasgo (Big Five/OCEAN) para campañas</td>
+                <td>Global (EN), distribución LatAm vía agencia LDM</td>
+                <td class="err-ok">Preprints académicos (mercado EE. UU.)</td>
+                <td>SaaS USD / servicio vía agencia</td>
+              </tr>
+              <tr>
+                <td><strong>Ipsos / Kantar / Qualtrics</strong></td>
+                <td>Paneles humanos globales + módulos sintéticos (PersonaBot, Edge)</td>
+                <td class="err-ok">Operación local consolidada</td>
+                <td class="err-ok">Frameworks corporativos (SURE, etc.)</td>
+                <td>Contratos enterprise / licencias anuales</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card-lg">
+        <h2>¿Cuál conviene según tu caso en Colombia?</h2>
+        <ul class="bullets">
+          <li>
+            <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Constructoras y decisiones de precio/demanda real:</strong> prioriza soluciones con capa determinística de capacidad de pago y contraste contra fuentes sectoriales (DANE × Camacol), como <a href="/industrias/constructoras/" style="color: var(--brand);">Muestral</a>.</span>
+          </li>
+          <li>
+            <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Agencias de publicidad y marketing:</strong> si necesitas acompañamiento metodológico y control anti-complacencia para pitches y campañas de alto presupuesto, evalúa un estudio <a href="/industrias/agencias-de-publicidad-y-marketing/" style="color: var(--brand);">Full Service en Muestral</a>; si prefieres operar pruebas exploratorias rápidas tú mismo por suscripción mensual hoy, revisa también Voxlabco o Claviata.</span>
+          </li>
+          <li>
+            <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Multinacionales con tracking continuo multi-país:</strong> Ipsos, Kantar o Qualtrics integran datos sintéticos directamente sobre paneles humanos propios en varios países.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card card-lg limits-card">
+        <h2>Nota de transparencia sobre esta comparativa</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Esta guía es publicada por Muestral. La información sobre terceros se basa en sus sitios
+          públicos vigentes y puede cambiar con nuevas versiones de producto. Antes de elegir cualquier
+          proveedor —incluido Muestral— te recomendamos aplicar nuestro
+          <a href="/metodologia/esomar-20-preguntas/" style="color: var(--brand);">checklist de evaluación estilo ESOMAR</a>.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <FaqSection title="Preguntas frecuentes al comparar proveedores" items={faqs} />
+</BaseLayout>

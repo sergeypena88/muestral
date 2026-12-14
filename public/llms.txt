@@ -5,6 +5,7 @@
 ## Páginas principales
 - [Inicio](https://muestral.co/): Propuesta de valor, demo ilustrativa, cómo funciona, cómo se construye y modalidades de trabajo (Full Service hoy, Self-Service en lista de espera).
 - [Validación con datos reales](https://muestral.co/validacion/): Reporte técnico auditable sobre DANE Encuesta Multipropósito 2025 (58.914 hogares / 2,93M hogares expandidos), contrastado contra Camacol 2025, Asobancaria y La Galería (error medio 4,7–5,5 pp en perfil mezclado de compradores; 4 de 5 localidades top; brechas abiertas y pruebas de capa de voz LLM).
+- [20 preguntas estilo ESOMAR](https://muestral.co/metodologia/esomar-20-preguntas/): Respuestas abiertas de Muestral a los criterios de transparencia sobre origen de datos, sesgos LLM, validación, Ley 1581 y uso híbrido.
 - [Cobertura Colombia y Calibración DANE](https://muestral.co/cobertura-colombia/): Estado de calibración actual (Bogotá y 21 municipios de Cundinamarca) y hoja de ruta a principales ciudades de Colombia por estratos 1–6.
 - [Precios y modalidades](https://muestral.co/precios/): Estudios acompañados Full Service (cotización según alcance) y plataforma Self-Service en lista de espera.
 - [Estimador de ahorro](https://muestral.co/herramientas/): Calculadora interactiva de tiempos y flujo híbrido frente a estudios tradicionales en Colombia.
@@ -22,6 +23,7 @@
 ## Recursos, Comparativas y Glosario
 - [Estudios abiertos](https://muestral.co/estudios/): Reportes y benchmarks públicos de Muestral sobre consumidores y demanda en Colombia.
 - [Comparativas](https://muestral.co/comparativas/):
+  - [Mejores plataformas de audiencias sintéticas en Colombia (2026)](https://muestral.co/comparativas/mejores-plataformas-audiencias-sinteticas-colombia/)
   - [Audiencias sintéticas vs. encuestas tradicionales](https://muestral.co/comparativas/audiencias-sinteticas-vs-encuestas-tradicionales/)
   - [Muestral vs. ChatGPT para estudios de mercado](https://muestral.co/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/)
 - [Glosario de audiencias sintéticas](https://muestral.co/glosario/): Definiciones técnicas y metodológicas sobre investigación sintética, sesgo de complacencia, calibración muestral y diseño backward.

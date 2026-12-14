@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+
+const blocks = [
+  {
+    kicker: 'Bloque 1 · Origen de datos y calibración',
+    title: '¿De dónde salen los perfiles sintéticos?',
+    questions: [
+      {
+        q: '1–4. ¿Qué datos reales respaldan a la población, qué tan recientes son y cómo cubren Colombia?',
+        a: 'Muestral parte de microdatos oficiales en solo lectura —actualmente la Encuesta Multipropósito 2025 del DANE (58.914 hogares / 2,93M hogares expandidos en Bogotá y 21 municipios de Cundinamarca, estratos 1–6). Cuando un estudio requiere otras ciudades o categorías, declaramos de antemano si requiere calibración previa.',
+      },
+    ],
+  },
+  {
+    kicker: 'Bloque 2 · Arquitectura y control de sesgos',
+    title: '¿Cómo evitan alucinaciones y sesgo de complacencia?',
+    questions: [
+      {
+        q: '5–8. ¿Usan un LLM genérico directo o separan restricciones económicas y lenguaje? ¿Cómo controlan el sesgo positivo?',
+        a: 'Separamos la capa determinística (capacidad de pago, tasas, salario mínimo y restricciones reales del hogar en archivos YAML versionados) de la capa de voz LLM. Evitamos escalas arbitrarias de 1–5, forzamos elección A/B, aplicamos tope de 3 opciones en selección múltiple y clasificamos texto libre de forma independiente.',
+      },
+    ],
+  },
+  {
+    kicker: 'Bloque 3 · Validación empírica y reproducibilidad',
+    title: '¿Dónde se ha medido el error frente a humanos o ventas?',
+    questions: [
+      {
+        q: '9–13. ¿Publican tasas de error, casos donde el modelo falla y reproducibilidad de corridas?',
+        a: 'Sí. En /validacion/ publicamos nuestro contraste contra Camacol 2025, Asobancaria y La Galería (error medio 4,7–5,5 pp; 4 de 5 localidades top) junto con brechas abiertas (−15 pp jefas mujeres, −21 pp menores de 35 sin formación) y pruebas descartadas (embeddings SSR: 67% vs. 7% real). Reportamos rangos sobre 5 sorteos con semilla fija (seed=2026).',
+      },
+    ],
+  },
+  {
+    kicker: 'Bloque 4 · Privacidad, ética y Ley 1581',
+    title: '¿Cómo protegen datos personales y confidencialidad de clientes?',
+    questions: [
+      {
+        q: '14–17. ¿Contienen los perfiles datos de personas identificables? ¿Usan estímulos de clientes para entrenar modelos?',
+        a: 'No. Los perfiles se generan únicamente desde microdatos estadísticos públicos anonimizados (no representan personas naturales identificables). Los estímulos, precios y piezas de clientes son confidenciales, no entrenan modelos públicos y los datos de contacto cumplen la Ley 1581 de 2012 en Colombia.',
+      },
+    ],
+  },
+  {
+    kicker: 'Bloque 5 · Uso responsable y límites declarados',
+    title: '¿Cuándo recomiendan NO usar audiencias sintéticas?',
+    questions: [
+      {
+        q: '18–20. ¿Declaran explícitamente qué es sintético y cuándo debe validarse con humanos?',
+        a: 'Siempre. Cada entregable separa qué es calculado, qué es sintético y cuál es la prueba mínima sugerida en campo. Declaramos que los estudios sintéticos no reemplazan pruebas sensoriales físicas ni la confirmación final de ventas o campañas de alta inversión.',
+      },
+    ],
+  },
+];
+
+const techSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Checklist de evaluación (20 preguntas estilo ESOMAR) para audiencias sintéticas en Colombia',
+  description:
+    'Respuestas transparentes de Muestral a los 20 criterios esenciales de evaluación de datos y audiencias sintéticas (calibración, sesgos, validación, Ley 1581 y uso híbrido).',
+  inLanguage: 'es-CO',
+  author: { '@type': 'Organization', name: 'Muestral' },
+};
+---
+
+<BaseLayout
+  title="20 preguntas estilo ESOMAR para evaluar audiencias sintéticas | Muestral"
+  description="Cómo auditar a cualquier proveedor de audiencias sintéticas en Colombia: respuestas abiertas de Muestral sobre origen de datos DANE, sesgos LLM, validación, Ley 1581 y límites."
+  canonicalPath="/metodologia/esomar-20-preguntas/"
+  ogType="article"
+  jsonLd={techSchema}
+>
+  <section class="page-hero">
+    <div class="wrap-narrow">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/validacion/">Validación y metodología</a>
+        <span>/</span>
+        <span>20 preguntas estilo ESOMAR</span>
+      </nav>
+      <div class="kicker">Estándar de transparencia · E-E-A-T</div>
+      <h1>20 preguntas clave para auditar audiencias sintéticas (enfoque ESOMAR)</h1>
+      <p class="intro">
+        Antes de confiar una decisión comercial a una plataforma de audiencias sintéticas en
+        Colombia, haz estas 20 preguntas. Aquí dejamos las respuestas abiertas de Muestral sin letra
+        pequeña.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-sm">
+    <div class="wrap-narrow stack">
+      <AnswerBox
+        label="Para gerentes de insights, constructoras y agencias"
+        summary="Siguiendo los principios internacionales de transparencia en investigación con IA (marco ESOMAR), un proveedor serio de audiencias sintéticas debe responder abiertamente cinco bloques: (1) origen de datos y calibración local, (2) control de sesgos LLM, (3) validación empírica con brechas abiertas, (4) privacidad y confidencialidad (Ley 1581), y (5) límites frente al trabajo de campo humano."
+      />
+
+      {blocks.map((block) => (
+        <section class="card card-lg">
+          <div class="kicker">{block.kicker}</div>
+          <h2>{block.title}</h2>
+          {block.questions.map((item) => (
+            <div style="margin-top: 16px;">
+              <h3>{item.q}</h3>
+              <p class="sub" style="margin-top: 8px;">{item.a}</p>
+            </div>
+          ))}
+        </section>
+      ))}
+
+      <section class="card card-lg limits-card">
+        <h2>Audita nuestras cifras directamente</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Todas las métricas citadas arriba están documentadas con sus tablas completas en
+          <a href="/validacion/" style="color: var(--brand);">/validacion/</a> y nuestra política de
+          datos en <a href="/privacidad/" style="color: var(--brand);">/privacidad/</a>.
+        </p>
+        <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="/validacion/" class="btn btn-primary btn-sm">Ir al reporte de validación →</a>
+          <a href="/comparativas/mejores-plataformas-audiencias-sinteticas-colombia/" class="btn btn-secondary btn-sm">
+            Ver comparativa de plataformas
+          </a>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
