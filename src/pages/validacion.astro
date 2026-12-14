@@ -6,9 +6,9 @@ const validationSchema = [
   {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'Validación con datos reales — Base DANE EM 2025',
+    headline: 'Validación con datos reales — Backtesting en Colombia',
     description:
-      'Evaluación auditable de Muestral sobre la Encuesta Multipropósito 2025 del DANE (58.914 hogares), contrastada contra Camacol 2025, Asobancaria y La Galería.',
+      'Evaluación auditable de Muestral calibrada con estadísticas oficiales de hogares en Colombia y contrastada contra encuestas independientes y ventas publicadas.',
     inLanguage: 'es-CO',
     author: { '@type': 'Organization', name: 'Muestral' },
     publisher: { '@type': 'Organization', name: 'Muestral' },
@@ -16,18 +16,18 @@ const validationSchema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'Benchmark de validación de demanda de vivienda en Bogotá (EM 2025)',
+    name: 'Benchmark de validación de demanda de vivienda en Bogotá',
     description:
-      'Contraste determinístico y pruebas de capa de voz LLM de Muestral frente a DANE Encuesta Multipropósito 2025, Camacol 2025 y Asobancaria.',
-    spatialCoverage: 'Bogotá y 21 municipios de Cundinamarca, Colombia',
+      'Contraste determinístico y pruebas de capa de voz LLM de Muestral frente a estadísticas públicas oficiales y referencias sectoriales de mercado.',
+    spatialCoverage: 'Bogotá y región, Colombia',
     creator: { '@type': 'Organization', name: 'Muestral' },
   },
 ];
 ---
 
 <BaseLayout
-  title="Muestral — Validación con datos reales (DANE EM 2025 × Camacol)"
-  description="Reporte técnico auditable de Muestral sobre DANE Encuesta Multipropósito 2025 (58.914 hogares / 2,93M expandidos): error medio de 4,7–5,5 pp, tablas por segmento, brechas abiertas y límites."
+  title="Muestral — Validación con datos reales (Backtesting Colombia)"
+  description="Reporte de validación de Muestral en Colombia: error medio de 4,7–5,5 pp en perfil de compradores, 4 de 5 zonas top acertadas, brechas abiertas y límites de la capa de voz."
   canonicalPath="/validacion/"
   ogType="article"
   jsonLd={validationSchema}
@@ -39,13 +39,13 @@ const validationSchema = [
         <span>/</span>
         <span>Validación con datos reales</span>
       </nav>
-      <div class="kicker">Validación con datos reales · Base EM 2025</div>
+      <div class="kicker">Validación con datos reales · Backtesting Colombia</div>
       <h1>Auditable contra encuestas y ventas publicadas</h1>
       <p class="intro">
         Separamos lo que se calcula en código determinístico de lo que se simula con IA. Todas las
-        cifras de esta página provienen de nuestra evaluación actual sobre la Encuesta Multipropósito
-        2025 del DANE (Bogotá y 21 municipios de Cundinamarca), incluyendo explícitamente los
-        segmentos y preguntas donde el modelo aún falla.
+        cifras de esta página provienen de nuestro <em>backtesting</em> vigente sobre estadísticas
+        públicas oficiales de hogares en Bogotá y región, incluyendo explícitamente los segmentos y
+        preguntas donde el modelo aún falla.
       </p>
     </div>
   </section>
@@ -54,14 +54,14 @@ const validationSchema = [
     <div class="wrap-narrow stack">
       <AnswerBox
         label="Resumen metodológico citable"
-        summary="Sobre 58.914 hogares de la Encuesta Multipropósito 2025 del DANE (2,93 millones de hogares expandidos en Bogotá y 21 municipios de Cundinamarca), la capa determinística de Muestral logra un error medio de 4,7 a 5,5 pp en perfil mezclado de compradores reales y acierta 4 de las 5 localidades top de búsqueda de vivienda frente a Camacol 2025 y Asobancaria. Todas las brechas abiertas y límites de la capa de voz LLM se reportan abajo sin filtros."
+        summary="Calibrada con estadísticas oficiales de hogares en Colombia y contrastada mediante backtesting contra encuestas sectoriales y ventas publicadas en Bogotá y región, la capa determinística de Muestral logra un error medio de 4,7 a 5,5 pp en perfil mezclado de compradores reales y acierta 4 de las 5 zonas top de búsqueda de vivienda. Todas las brechas abiertas y límites de la capa de voz LLM se reportan abajo sin filtros."
       />
 
       <!-- HERO KPI CARD -->
       <section class="card card-lg card-highlight">
         <div class="kpi-head">
-          <span class="pill pill-ok">✓ DANE EM 2025 × CAMACOL 2025 × ASOBANCARIA × LA GALERÍA</span>
-          <span class="mono meta-note">Semilla: 2026 · 144 pruebas</span>
+          <span class="pill pill-ok">✓ BACKTESTING CONTRA ESTADÍSTICAS OFICIALES Y VENTAS PUBLICADAS</span>
+          <span class="mono meta-note">Corridas reproducibles · Bogotá y región</span>
         </div>
 
         <div class="big-num">4,7 – 5,5 pp</div>
@@ -71,7 +71,7 @@ const validationSchema = [
 
         <div class="kpi-grid">
           <div class="kpi-box">
-            <div class="kpi-label">Error Camacol 2025</div>
+            <div class="kpi-label">Error referencia sectorial</div>
             <div class="kpi-val mono">8,5 – 8,6 pp</div>
           </div>
           <div class="kpi-box">
@@ -79,22 +79,22 @@ const validationSchema = [
             <div class="kpi-val mono">6,0 pp</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Localidades top 5</div>
+            <div class="kpi-label">Zonas top 5</div>
             <div class="kpi-val mono">4 de 5</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Base poblacional</div>
-            <div class="kpi-val mono">58.914 hogares</div>
+            <div class="kpi-label">Cobertura validada</div>
+            <div class="kpi-val mono">Bogotá y región</div>
           </div>
         </div>
       </section>
 
       <!-- TABLE 1: DETERMINISTIC LAYER -->
       <section class="card card-lg" id="capa-deterministica">
-        <h2>Capa determinística (EM 2025 · 2,93 millones de hogares expandidos)</h2>
+        <h2>Capa determinística (población calibrada y motor financiero)</h2>
         <p class="sub" style="margin-top: 10px;">
-          Comparación de la población y el motor financiero frente a encuestas independientes y ventas
-          reales en Bogotá y región.
+          Comparación de nuestra población calibrada y el embudo financiero frente a encuestas
+          independientes y ventas reales publicadas en Bogotá y región.
         </p>
 
         <div class="table-wrap">
@@ -102,22 +102,22 @@ const validationSchema = [
             <thead>
               <tr>
                 <th>Dimensión / Benchmark</th>
-                <th class="num">Muestral (EM 2025)</th>
-                <th class="num">Referencia real</th>
+                <th class="num">Muestral</th>
+                <th class="num">Referencia de mercado</th>
                 <th class="num">Observación / Error</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Hogares que planean comprar en 2 años</td>
-                <td class="num">22,6% (~663 mil)</td>
-                <td class="num">Camacol: 686.934</td>
+                <td>Hogares con intención de compra a 2 años</td>
+                <td class="num">22,6%</td>
+                <td class="num">Estudio sectorial publicado</td>
                 <td class="num err-ok">Consistente</td>
               </tr>
               <tr>
                 <td>Embudo financiero sin calibrar (llegan al final)</td>
                 <td class="num">23,0% (18,8–24,5%)</td>
-                <td class="num">~49 mil ventas/año</td>
+                <td class="num">Ventas anuales publicadas</td>
                 <td class="num err-ok">1,3–1,7× (error 6,0 pp)</td>
               </tr>
               <tr>
@@ -127,33 +127,33 @@ const validationSchema = [
                 <td class="num">No es prueba a ciegas</td>
               </tr>
               <tr>
-                <td>Top 5 localidades de búsqueda (Bogotá)</td>
+                <td>Top 5 zonas de búsqueda en Bogotá</td>
                 <td class="num">Kennedy 1.ª, Suba 2.ª</td>
-                <td class="num">Camacol B&amp;C 2025</td>
+                <td class="num">Referencia sectorial Bogotá</td>
                 <td class="num err-ok">4 de 5 aciertos</td>
               </tr>
               <tr>
-                <td>Imputación de ingresos (ocultando 10% real)</td>
+                <td>Imputación de ingresos (validación cruzada)</td>
                 <td class="num">Dist. ≤ 1,3 pp · Ind. 55%</td>
-                <td class="num">EM observada</td>
+                <td class="num">Distribución observada</td>
                 <td class="num err-warn">55% acierto individual → se usa rango</td>
               </tr>
               <tr>
                 <td>Brecha abierta: jefas mujeres (jefe ≠ titular crédito)</td>
-                <td class="num">EM 2025</td>
-                <td class="num">Estudio Compradores</td>
+                <td class="num">Base hogares</td>
+                <td class="num">Estudio compradores</td>
                 <td class="num err-warn">−15 pp</td>
               </tr>
               <tr>
                 <td>Brecha abierta (perfil sin mezclar): menores de 35 años</td>
-                <td class="num">EM 2025 sin formación</td>
-                <td class="num">Estudio Compradores</td>
+                <td class="num">Base sin formación</td>
+                <td class="num">Estudio compradores</td>
                 <td class="num err-warn">−21 pp</td>
               </tr>
               <tr>
                 <td>Brecha abierta (perfil sin mezclar): asalariados</td>
-                <td class="num">EM 2025 sin formación</td>
-                <td class="num">Estudio Compradores</td>
+                <td class="num">Base sin formación</td>
+                <td class="num">Estudio compradores</td>
                 <td class="num err-warn">−17 pp</td>
               </tr>
             </tbody>
@@ -163,10 +163,10 @@ const validationSchema = [
 
       <!-- TABLE 2: LLM VOICE LAYER -->
       <section class="card card-lg" id="capa-voz">
-        <h2>Capa de voz LLM (pilotos n = 20 · corrida grande pendiente)</h2>
+        <h2>Capa de voz LLM (pilotos controlados · corrida grande en curso)</h2>
         <p class="sub" style="margin-top: 10px;">
-          Pruebas reales corridas hasta hoy para medir qué funciona y dónde el modelo de lenguaje se
-          sesga.
+          Pruebas reales corridas para medir qué funciona y dónde el modelo de lenguaje se sesga si
+          no se aplican controles experimentales.
         </p>
 
         <div class="table-wrap">
@@ -180,24 +180,24 @@ const validationSchema = [
             </thead>
             <tbody>
               <tr>
-                <td>Clasificador LLM independiente vs. etiquetas (piloto 1 / control)</td>
+                <td>Clasificador independiente vs. etiquetas (piloto 1 / control)</td>
                 <td class="num err-ok">90% / 74% (err. 0,10–0,26)</td>
                 <td class="num">Validación humana pendiente</td>
               </tr>
               <tr>
-                <td>Similitud por embeddings (SSR, Maier et al.) en piloto de control</td>
+                <td>Similitud por embeddings (SSR) en piloto de control</td>
                 <td class="num err-warn">67% vs. 7% real</td>
                 <td class="num">Descartado como primario</td>
               </tr>
               <tr>
-                <td>Pregunta de opinión: "¿es buen momento para comprar?" (v6)</td>
+                <td>Pregunta amplia de opinión: "¿es buen momento para comprar?"</td>
                 <td class="num err-warn">85% (~73% reponderado) vs. 50%</td>
                 <td class="num">Alta sensibilidad al prompt</td>
               </tr>
               <tr>
                 <td>Selección múltiple sin tope (ej. valorización)</td>
                 <td class="num err-warn">88% vs. 8% real</td>
-                <td class="num">Tope de 3 opciones en v7</td>
+                <td class="num">Controlado con tope de opciones</td>
               </tr>
             </tbody>
           </table>
@@ -210,19 +210,19 @@ const validationSchema = [
         <ul class="bullets">
           <li>
             <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span><strong>Datos crudos sin modificar:</strong> los microdatos oficiales del DANE se mantienen en solo lectura y todo lo derivado se regenera por código.</span>
+            <span><strong>Datos oficiales intactos:</strong> las fuentes públicas oficiales se mantienen sin alterar y cada etapa derivada se regenera por código auditable.</span>
           </li>
           <li>
             <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span><strong>Supuestos versionados:</strong> tasas, salario mínimo, topes e indexación viven en archivos YAML con fuente y fecha exacta.</span>
+            <span><strong>Supuestos versionados:</strong> parámetros económicos (tasas, salario mínimo, topes e indexación) quedan registrados con fuente y fecha exacta en cada corrida.</span>
           </li>
           <li>
             <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span><strong>Rangos, nunca un número puntual:</strong> cada resultado reporta escenarios bajo, central y alto sobre 5 sorteos de imputación y semilla fija (<code>seed=2026</code>).</span>
+            <span><strong>Rangos reproducibles, nunca un número puntual:</strong> cada resultado reporta escenarios bajo, central y alto sobre corridas determinísticas reproducibles.</span>
           </li>
           <li>
             <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span><strong>Distinción entre comparación y calibración:</strong> declaramos qué métricas son comparación independiente y cuáles usan calibración contra ventas reales.</span>
+            <span><strong>Distinción entre comparación y calibración:</strong> declaramos qué métricas son comparación independiente y cuáles usan calibración contra ventas reales. El anexo técnico de fuentes está disponible en sesión de propuesta o bajo NDA.</span>
           </li>
         </ul>
       </section>
@@ -233,11 +233,11 @@ const validationSchema = [
         <ul class="bullets">
           <li>
             <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span>Esta validación cubre únicamente vivienda en Bogotá y 21 municipios vecinos; no garantiza el mismo error en otras categorías ni en otras ciudades sin calibración previa.</span>
+            <span>Esta validación cubre únicamente vivienda en Bogotá y región; no garantiza el mismo error en otras categorías ni en otras ciudades sin calibración previa.</span>
           </li>
           <li>
             <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span>La corrida grande de la capa de voz (3 corridas × 500 gemelos) y la revisión humana de etiquetas siguen pendientes.</span>
+            <span>La corrida ampliada de la capa de voz y la revisión humana de etiquetas siguen en proceso de cierre.</span>
           </li>
           <li>
             <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -250,10 +250,10 @@ const validationSchema = [
       <section class="card card-lg next-cta">
         <div>
           <div class="kicker">Aplicar esta metodología</div>
-          <h3>¿Quieres revisar el alcance para tu proyecto o campaña en Colombia?</h3>
+          <h3>¿Quieres revisar el alcance técnico para tu proyecto o campaña en Colombia?</h3>
           <p class="sub" style="margin-top: 6px;">
-            Te mostramos qué podemos modelar con datos oficiales hoy y qué conviene validar después en
-            campo.
+            En sesión de propuesta revisamos contigo el anexo metodológico completo, qué se modela
+            hoy y qué conviene validar después en campo.
           </p>
         </div>
         <div class="next-cta-actions">

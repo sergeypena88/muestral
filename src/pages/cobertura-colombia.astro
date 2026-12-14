@@ -29,7 +29,7 @@ import AnswerBox from '../components/AnswerBox.astro';
     <div class="wrap-narrow stack">
       <AnswerBox
         label="Estado actual de cobertura en Colombia"
-        summary="Hoy Muestral cuenta con validación publicada sobre 58.914 hogares (2,93 millones de hogares expandidos) en Bogotá y 21 municipios de Cundinamarca con base en la Encuesta Multipropósito 2025 del DANE, estratos 1 a 6. Para proyectos en Medellín, Cali, Barranquilla y otras ciudades principales configuramos calibración previa sobre fuentes oficiales y declaramos explícitamente el nivel de contraste disponible."
+        summary="Hoy Muestral cuenta con validación publicada mediante backtesting en Bogotá y municipios vecinos sobre estadísticas públicas oficiales de hogares en Colombia (estratos 1 a 6). Para proyectos en Medellín, Cali, Barranquilla y otras ciudades principales configuramos calibración previa sobre fuentes oficiales locales y declaramos explícitamente el nivel de contraste disponible."
       />
 
       <section class="card card-lg">
@@ -51,8 +51,8 @@ import AnswerBox from '../components/AnswerBox.astro';
             </thead>
             <tbody>
               <tr>
-                <td><strong>Bogotá D.C. y 21 municipios de Cundinamarca</strong></td>
-                <td>DANE EM 2025 (58.914 hogares)</td>
+                <td><strong>Bogotá D.C. y región</strong></td>
+                <td>Estadísticas oficiales de hogares (DANE)</td>
                 <td>Localidad, estrato 1–6, ingreso, arriendo, tenencia, formalidad</td>
                 <td class="num err-ok">Validado (vivienda)</td>
               </tr>
@@ -94,7 +94,7 @@ import AnswerBox from '../components/AnswerBox.astro';
           conviene contrastar en campo.
         </p>
         <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="/validacion/" class="btn btn-secondary btn-sm">Ver reporte EM 2025 →</a>
+          <a href="/validacion/" class="btn btn-secondary btn-sm">Ver reporte de validación →</a>
           <button type="button" class="btn btn-primary btn-sm" data-open-modal="full-service">
             Consultar cobertura para tu estudio
           </button>

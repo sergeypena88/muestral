@@ -61,7 +61,7 @@ const schema = {
     <div class="wrap stack">
       <AnswerBox
         label="La ventaja determinística de Muestral en pricing"
-        summary="A diferencia de encuestas sintéticas basadas solo en prompts, Muestral separa el cálculo de capacidad de pago (ingresos del hogar, arriendo actual, salario mínimo, tasas e indexación en código determinístico sobre DANE EM 2025) de la simulación de preferencia y objeciones, reduciendo la brecha entre lo que un consumidor dice y lo que realmente puede sostener."
+        summary="A diferencia de encuestas sintéticas basadas solo en prompts, Muestral separa el cálculo de capacidad de pago (ingresos del hogar, arriendo actual, salario mínimo, tasas e indexación en código determinístico sobre estadísticas oficiales de Colombia) de la simulación de preferencia y objeciones, reduciendo la brecha entre lo que un consumidor dice y lo que realmente puede sostener."
       />
 
       <div class="grid-3">
@@ -87,8 +87,8 @@ const schema = {
           <div class="kicker kicker-amber">03 · Rangos auditables</div>
           <h3>Escenarios bajo, central y alto</h3>
           <p class="sub" style="margin-top: 8px;">
-            Reportamos siempre rangos sobre 5 sorteos de imputación y semilla fija
-            (<code>seed=2026</code>), nunca un número mágico puntual sin margen de error.
+            Reportamos siempre rangos sobre corridas determinísticas reproducibles (escenario bajo,
+            central y alto), nunca un número mágico puntual sin margen de error.
           </p>
         </article>
       </div>

@@ -46,7 +46,7 @@ const faqs = [
     <div class="wrap-narrow stack">
       <AnswerBox
         label="Veredicto rápido"
-        summary="ChatGPT sin calibración sirve para lluvia de ideas rápida, pero falla como herramienta de decisión porque inventa presupuestos, sufre sesgo de complacencia y no refleja la distribución demográfica real de Colombia. Muestral ancla cada perfil en microdatos oficiales del DANE (58.914 hogares en EM 2025), calcula capacidad de pago antes de preguntar y reporta rangos con error auditado."
+        summary="ChatGPT sin calibración sirve para lluvia de ideas rápida, pero falla como herramienta de decisión porque inventa presupuestos, sufre sesgo de complacencia y no refleja la distribución demográfica real de Colombia. Muestral ancla cada perfil en estadísticas públicas oficiales de hogares en Colombia, calcula capacidad de pago antes de preguntar y reporta rangos con error auditado."
       />
 
       <section class="card card-lg">
@@ -79,12 +79,12 @@ const faqs = [
               <tr>
                 <td><strong>Reproducibilidad y auditoría</strong></td>
                 <td>Cambia en cada chat; sin semilla ni error medido</td>
-                <td class="err-ok">Semilla fija (<code>seed=2026</code>), 5 sorteos y rangos auditables</td>
+                <td class="err-ok">Corridas determinísticas reproducibles y rangos auditables</td>
               </tr>
               <tr>
                 <td><strong>Contraste contra realidad</strong></td>
                 <td>Ninguno</td>
-                <td class="err-ok">Contrastado contra Camacol, Asobancaria y La Galería</td>
+                <td class="err-ok">Backtesting contra encuestas sectoriales y ventas publicadas</td>
               </tr>
             </tbody>
           </table>

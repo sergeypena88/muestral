@@ -2,7 +2,7 @@
 term: "Paridad sintético-humana"
 shortDefinition: "Medida empírica de qué tan cerca replican las audiencias sintéticas los resultados, rankings o distribuciones de respuesta obtenidos en un estudio equivalente con participantes humanos reales."
 category: "Metodología"
-colombiaExample: "En la validación pública de Muestral en Bogotá, contrastamos la capa determinística contra DANE EM 2025 y Camacol (error medio 4,7–5,5 pp y 4 de 5 localidades top), reportando también los segmentos donde la paridad aún muestra brechas."
+colombiaExample: "En la validación pública de Muestral en Bogotá, contrastamos la capa determinística mediante backtesting contra referencias oficiales y sectoriales (error medio 4,7–5,5 pp y 4 de 5 zonas top), reportando también los segmentos donde la paridad aún muestra brechas."
 relatedTerms:
   - "calibracion-muestral"
   - "silicon-sampling"

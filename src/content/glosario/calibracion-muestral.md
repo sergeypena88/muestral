@@ -2,7 +2,7 @@
 term: "Calibración muestral"
 shortDefinition: "Proceso estadístico de ajustar y contrastar una población sintética contra fuentes oficiales y benchmarks reales (censos, encuestas multipropósito o ventas publicadas) para medir su error y corregir desviaciones."
 category: "Metodología"
-colombiaExample: "Muestral contrasta su población de Bogotá y 21 municipios contra la Encuesta Multipropósito 2025 del DANE (58.914 hogares) y estudios de Camacol y Asobancaria, distinguiendo explícitamente qué métricas son comparación independiente y cuáles usan factores calibrados a ventas."
+colombiaExample: "Muestral contrasta su población de Bogotá y región contra estadísticas oficiales de hogares y estudios sectoriales publicados, distinguiendo explícitamente qué métricas son comparación independiente y cuáles usan factores calibrados a ventas."
 relatedTerms:
   - "audiencia-sintetica"
   - "capa-deterministica-vs-voz"

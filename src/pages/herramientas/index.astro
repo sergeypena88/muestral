@@ -90,9 +90,9 @@ import AnswerBox from '../../components/AnswerBox.astro';
             <div class="out-summary">
               <div class="pill pill-ok" id="outBadge">Ahorro estimado en tiempo inicial: ~80%</div>
               <p id="outRec">
-                Recomendación: corre un torneo de oferta A/B + encuesta abierta en Muestral sobre
-                microdatos DANE para descartar las 2 alternativas más débiles y lleva solo el ganador
-                a sala de ventas o prueba corta en campo.
+                Recomendación: corre una simulación de escenarios A/B + encuesta abierta en Muestral
+                sobre estadísticas oficiales de Colombia para descartar las 2 alternativas más
+                débiles y lleva solo el ganador a sala de ventas o prueba corta en campo.
               </p>
             </div>
 
@@ -161,7 +161,7 @@ import AnswerBox from '../../components/AnswerBox.astro';
         outRec.textContent =
           mode === 'hibrido'
             ? `Recomendación para constructoras: evalúa las ${alts} configuraciones de precio/plazo sobre la capa determinística DANE en ${mMin}–${mMax} días para descartar las inviables y confirmar únicamente las 1–2 finalistas en campo.`
-            : `Recomendación para constructoras: usa un torneo A/B de oferta + encuesta abierta por estrato para estructurar el proyecto antes de abrir sala de ventas.`;
+            : `Recomendación para constructoras: usa una simulación de escenarios A/B + encuesta abierta por estrato para estructurar el proyecto antes de abrir sala de ventas.`;
       } else if (ind === 'agencia') {
         outRec.textContent =
           mode === 'hibrido'

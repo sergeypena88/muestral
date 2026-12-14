@@ -7,7 +7,7 @@ publishedAt: "2026-12-12"
 readingTime: "5 min"
 author: "Equipo de Metodología · Muestral"
 sources:
-  - "Reporte técnico Muestral EM 2025 (muestral.co/validacion/)."
+  - "Reporte técnico de validación de Muestral (muestral.co/validacion/)."
   - "Soluciones sectoriales para Constructoras y Agencias de publicidad y marketing."
 ---
 
@@ -29,7 +29,7 @@ Revisa el detalle completo en nuestra vertical de [Constructoras](/industrias/co
 
 En licitaciones (*pitches*) y pre-tests de campaña, el cuello de botella casi siempre es el tiempo:
 
-- **Torneo de claims y titulares:** en lugar de preguntar *"¿te gusta este anuncio del 1 al 5?"* (donde casi toda IA dice 4 o 5), enfrentamos 3 a 5 alternativas en elección forzada y analizamos las objeciones en texto libre.
+- **Simulación de escenarios de claims y titulares:** en lugar de preguntar *"¿te gusta este anuncio del 1 al 5?"* (donde casi toda IA dice 4 o 5), enfrentamos 3 a 5 alternativas en elección forzada y analizamos las objeciones en texto libre.
 - **Detección de escepticismo local:** palabras como *"garantizado"* o promesas genéricas suelen disparar desconfianza en consumidores colombianos, mientras la claridad directa en precio y condiciones gana credibilidad.
 
 Explora el flujo completo en nuestra vertical de [Agencias de publicidad y marketing](/industrias/agencias-de-publicidad-y-marketing/).

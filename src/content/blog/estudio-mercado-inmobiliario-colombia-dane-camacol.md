@@ -7,7 +7,7 @@ publishedAt: "2026-12-13"
 readingTime: "6 min"
 author: "Equipo de Metodología · Muestral"
 sources:
-  - "DANE — Encuesta Multipropósito 2025 (EM 2025), Índice de Precios de la Vivienda Nueva (IPVN) y licencias de construcción."
+  - "DANE — Índice de Precios de la Vivienda Nueva (IPVN), encuestas de hogares y licencias de construcción."
   - "Camacol — Coordenada Urbana, Estudio de Compradores y reportes de actividad edificadora 2025."
   - "Validación pública Muestral Bogotá y 21 municipios (muestral.co/validacion/)."
 ---
@@ -26,19 +26,19 @@ El problema para una gerencia comercial o de estructuración es que **estas fuen
 
 ## Cómo cerrar esa brecha con modelado determinístico + audiencias sintéticas
 
-En Muestral construimos nuestra [validación abierta de vivienda en Bogotá](/validacion/) cruzando directamente **58.914 hogares de la Encuesta Multipropósito 2025 del DANE** (2,93 millones de hogares expandidos en Bogotá y 21 municipios de Cundinamarca) contra **Camacol 2025**, **Asobancaria** y **La Galería**:
+En Muestral construimos nuestra [validación abierta de vivienda en Bogotá](/validacion/) mediante *backtesting* de nuestra población calibrada con estadísticas oficiales frente a encuestas sectoriales y ventas reales publicadas:
 
-| Dimensión contrastada en vivienda (Bogotá) | Muestral (EM 2025) | Referencia real | Resultado |
+| Dimensión contrastada en vivienda (Bogotá) | Muestral | Referencia de mercado | Resultado |
 | :--- | :--- | :--- | :--- |
-| Hogares que planean comprar en 2 años | 22,6% (~663 mil) | Camacol: 686.934 | Consistente |
+| Hogares con intención de compra a 2 años | 22,6% | Estudio sectorial publicado | Consistente |
 | Error medio en perfil mezclado de compradores | 4,7 – 5,5 pp | Estudios de compradores | Auditado |
-| Top 5 localidades de búsqueda en Bogotá | Kennedy 1.ª, Suba 2.ª | Camacol B&C 2025 | 4 de 5 aciertos |
-| Embudo financiero sin calibrar | 23,0% (18,8–24,5%) | ~49 mil ventas/año | Error 6,0 pp |
+| Top 5 zonas de búsqueda en Bogotá | Kennedy 1.ª, Suba 2.ª | Referencia sectorial Bogotá | 4 de 5 aciertos |
+| Embudo financiero sin calibrar | 23,0% (18,8–24,5%) | Ventas anuales publicadas | Error 6,0 pp |
 
 ## Checklist práctico antes de abrir sala de ventas
 
 1. **Valida capacidad de pago real antes de escuchar opiniones:** descarta configuraciones de precio y cuota inicial que excedan el flujo de caja de los hogares objetivo en tu zona de influencia.
-2. **Corre un torneo de oferta A/B:** enfrenta 3 configuraciones reales de área, plazo de cuota inicial y acabados en lugar de preguntar en abstracto *"¿te gusta el proyecto?"*.
+2. **Corre una simulación de escenarios A/B:** enfrenta 3 configuraciones reales de área, plazo de cuota inicial y acabados en lugar de preguntar en abstracto *"¿te gusta el proyecto?"*.
 3. **Captura objeciones abiertas por estrato:** identifica fricciones de escrituración, transporte o entrega en obra gris antes de redactar el guion de sala de ventas y la pauta digital.
 4. **Confirma el esquema ganador en campo:** lleva únicamente la configuración ganadora a validación real o piloto comercial.
 

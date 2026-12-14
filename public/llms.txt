@@ -4,16 +4,16 @@
 
 ## Páginas principales
 - [Inicio](https://muestral.co/): Propuesta de valor, demo ilustrativa, cómo funciona, cómo se construye y modalidades de trabajo (Full Service hoy, Self-Service en lista de espera).
-- [Validación con datos reales](https://muestral.co/validacion/): Reporte técnico auditable sobre DANE Encuesta Multipropósito 2025 (58.914 hogares / 2,93M hogares expandidos), contrastado contra Camacol 2025, Asobancaria y La Galería (error medio 4,7–5,5 pp en perfil mezclado de compradores; 4 de 5 localidades top; brechas abiertas y pruebas de capa de voz LLM).
+- [Validación con datos reales](https://muestral.co/validacion/): Reporte de backtesting en Bogotá y región calibrado sobre estadísticas oficiales de hogares y contrastado contra encuestas sectoriales y ventas publicadas (error medio 4,7–5,5 pp en perfil mezclado de compradores; 4 de 5 zonas top; brechas abiertas y pruebas de capa de voz LLM).
 - [20 preguntas estilo ESOMAR](https://muestral.co/metodologia/esomar-20-preguntas/): Respuestas abiertas de Muestral a los criterios de transparencia sobre origen de datos, sesgos LLM, validación, Ley 1581 y uso híbrido.
-- [Cobertura Colombia y Calibración DANE](https://muestral.co/cobertura-colombia/): Estado de calibración actual (Bogotá y 21 municipios de Cundinamarca) y hoja de ruta a principales ciudades de Colombia por estratos 1–6.
+- [Cobertura Colombia y Calibración DANE](https://muestral.co/cobertura-colombia/): Estado de calibración actual (Bogotá y región) y hoja de ruta a principales ciudades de Colombia por estratos 1–6.
 - [Precios y modalidades](https://muestral.co/precios/): Estudios acompañados Full Service (cotización según alcance) y plataforma Self-Service en lista de espera.
 - [Estimador de ahorro](https://muestral.co/herramientas/): Calculadora interactiva de tiempos y flujo híbrido frente a estudios tradicionales en Colombia.
 
 ## Soluciones y casos de uso
 - [Focus group sintético](https://muestral.co/soluciones/focus-group-sintetico/): Sesiones abiertas simuladas con perfiles anclados en microdatos de Colombia antes de pagar salas presenciales.
 - [Pre-test publicitario](https://muestral.co/casos-de-uso/pre-test-publicitario/): Evaluación rápida de campañas, comerciales, copys y claims por estrato antes de producir o pautar.
-- [Test de concepto](https://muestral.co/casos-de-uso/test-de-concepto/): Torneos A/B estructurados bajo Diseño Backward para descartar conceptos débiles en días.
+- [Test de concepto](https://muestral.co/casos-de-uso/test-de-concepto/): Simulación de escenarios A/B bajo Diseño Backward para descartar conceptos débiles en días.
 - [Investigación de precios](https://muestral.co/casos-de-uso/investigacion-de-precios/): Cálculo determinístico de capacidad de pago DANE + simulación de trade-offs de precio y cuota inicial.
 
 ## Industrias prioritarias en Colombia

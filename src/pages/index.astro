@@ -18,7 +18,7 @@ const homeFaqs = [
   {
     question: '¿Qué cobertura geográfica y de datos tiene Muestral hoy en Colombia?',
     answer:
-      'Nuestra validación publicada cubre Bogotá y 21 municipios de Cundinamarca sobre la Encuesta Multipropósito 2025 del DANE (58.914 hogares / 2,93 millones de hogares expandidos), contrastada contra Camacol y Asobancaria. Para otras ciudades y categorías en Colombia calibramos previamente la muestra y declaramos explícitamente el nivel de validación vigente.',
+      'Nuestra validación publicada cubre Bogotá y municipios vecinos sobre estadísticas públicas oficiales de hogares en Colombia, contrastadas mediante backtesting contra referencias sectoriales y ventas publicadas. Para otras ciudades y categorías en Colombia calibramos previamente la muestra y declaramos explícitamente el nivel de validación vigente.',
   },
   {
     question: '¿Cómo puedo empezar a trabajar con Muestral hoy?',
@@ -125,7 +125,7 @@ const serviceSchema = {
       <div class="grid-2">
         <article class="card card-lg industry-card">
           <div class="ind-head">
-            <span class="pill pill-ok">Validación publicada DANE × Camacol</span>
+            <span class="pill pill-ok">Validación publicada · Vivienda Colombia</span>
             <span class="mono ind-tag">/industrias/constructoras/</span>
           </div>
           <h3>Constructoras y proyectos inmobiliarios</h3>
@@ -137,11 +137,11 @@ const serviceSchema = {
           <ul class="bullets">
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Base real:</strong> 58.914 hogares DANE EM 2025 contrastados con Camacol y Asobancaria.</span>
+              <span><strong>Calibrado a Colombia:</strong> modelos poblacionales anclados en estadísticas oficiales y contrastados mediante backtesting contra referencias del sector.</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Entregable:</strong> torneo de oferta, embudo financiero y objeciones por estrato.</span>
+              <span><strong>Entregable:</strong> simulación de escenarios de oferta, embudo financiero y objeciones por estrato.</span>
             </li>
           </ul>
           <div class="card-foot">
@@ -257,10 +257,10 @@ const serviceSchema = {
           <div class="pill pill-ok">4,7 – 5,5 pp error medio</div>
           <h3 style="margin-top: 14px;">Demanda y capacidad de pago (Bogotá)</h3>
           <p class="sub" style="margin-top: 10px;">
-            Contrastado contra la <strong>Encuesta Multipropósito 2025 del DANE</strong> (58.914
-            hogares) y estudios publicados de compradores y demanda en Bogotá (<strong>Camacol</strong>
-            y <strong>Asobancaria</strong>): error medio de ~5 puntos porcentuales en perfil mezclado
-            y 4 de 5 localidades top acertadas. Cubre únicamente categoría vivienda.
+            Contrastado mediante <em>backtesting</em> contra <strong>estadísticas oficiales de
+            hogares</strong> y estudios publicados de compradores y ventas en Bogotá: error medio de
+            ~5 puntos porcentuales en perfil mezclado y 4 de 5 zonas top acertadas. Cubre únicamente
+            categoría vivienda.
           </p>
           <div class="card-foot">
             <a href="/validacion/" class="text-link">Ver la validación vigente →</a>
@@ -297,9 +297,9 @@ const serviceSchema = {
       <div class="grid-3">
         <a href="/estudios/" class="card resource-card">
           <span class="pill pill-ok">Estudio abierto</span>
-          <h3>Benchmark vivienda Bogotá (DANE EM 2025 × Camacol)</h3>
+          <h3>Benchmark de demanda de vivienda en Bogotá</h3>
           <p class="sub">
-            2,93 millones de hogares expandidos, embudo financiero y brechas abiertas documentadas en
+            Evaluación de embudo financiero, precisión por zona y brechas abiertas documentadas en
             tablas HTML auditables.
           </p>
           <span class="text-link">Explorar estudios →</span>

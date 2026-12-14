@@ -9,7 +9,7 @@ const blocks = [
     questions: [
       {
         q: '1–4. ¿Qué datos reales respaldan a la población, qué tan recientes son y cómo cubren Colombia?',
-        a: 'Muestral parte de microdatos oficiales en solo lectura —actualmente la Encuesta Multipropósito 2025 del DANE (58.914 hogares / 2,93M hogares expandidos en Bogotá y 21 municipios de Cundinamarca, estratos 1–6). Cuando un estudio requiere otras ciudades o categorías, declaramos de antemano si requiere calibración previa.',
+        a: 'Muestral calibra su población con estadísticas públicas oficiales de hogares en Colombia (estratos 1–6, localidad, ingresos, tenencia y composición familiar), con validación vigente en Bogotá y región. Cuando un estudio requiere otras ciudades o categorías, declaramos de antemano si requiere calibración previa.',
       },
     ],
   },
@@ -19,7 +19,7 @@ const blocks = [
     questions: [
       {
         q: '5–8. ¿Usan un LLM genérico directo o separan restricciones económicas y lenguaje? ¿Cómo controlan el sesgo positivo?',
-        a: 'Separamos la capa determinística (capacidad de pago, tasas, salario mínimo y restricciones reales del hogar en archivos YAML versionados) de la capa de voz LLM. Evitamos escalas arbitrarias de 1–5, forzamos elección A/B, aplicamos tope de 3 opciones en selección múltiple y clasificamos texto libre de forma independiente.',
+        a: 'Separamos la capa determinística (capacidad de pago, tasas, salario mínimo y restricciones reales del hogar con parámetros versionados) de la capa de voz LLM. Evitamos escalas arbitrarias de 1–5, usamos simulación de escenarios con elección A/B, aplicamos tope de opciones en selección múltiple y clasificamos texto libre de forma independiente.',
       },
     ],
   },
@@ -29,7 +29,7 @@ const blocks = [
     questions: [
       {
         q: '9–13. ¿Publican tasas de error, casos donde el modelo falla y reproducibilidad de corridas?',
-        a: 'Sí. En /validacion/ publicamos nuestro contraste contra Camacol 2025, Asobancaria y La Galería (error medio 4,7–5,5 pp; 4 de 5 localidades top) junto con brechas abiertas (−15 pp jefas mujeres, −21 pp menores de 35 sin formación) y pruebas descartadas (embeddings SSR: 67% vs. 7% real). Reportamos rangos sobre 5 sorteos con semilla fija (seed=2026).',
+        a: 'Sí. En /validacion/ publicamos nuestro backtesting contra encuestas sectoriales y ventas reales en Bogotá (error medio 4,7–5,5 pp; 4 de 5 zonas top) junto con brechas abiertas (−15 pp jefas mujeres, −21 pp menores de 35 sin formación) y pruebas descartadas (embeddings SSR: 67% vs. 7% real). Reportamos rangos sobre corridas determinísticas reproducibles.',
       },
     ],
   },

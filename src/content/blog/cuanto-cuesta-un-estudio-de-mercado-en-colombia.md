@@ -8,7 +8,7 @@ readingTime: "6 min"
 author: "Equipo de Metodología · Muestral"
 sources:
   - "Rangos de mercado de agencias de investigación en Colombia (estudios cualitativos, cuantitativos y corporativos, 2025–2026)."
-  - "Metodología híbrida y validación DANE EM 2025 de Muestral (muestral.co/validacion/)."
+  - "Metodología híbrida y validación mediante backtesting de Muestral (muestral.co/validacion/)."
 ---
 
 ## Rangos reales de precios en Colombia (en COP)
@@ -20,7 +20,7 @@ El costo de un estudio de mercado en Colombia depende de cuatro factores: **meto
 | **Básico / PyME (fuentes secundarias + encuesta acotada)** | $1.000.000 – $5.000.000 | 1 – 2 semanas | Revisión de escritorio, competencia y sondeo digital acotado |
 | **Estándar (cualitativo o cuantitativo en 1–2 ciudades)** | $6.000.000 – $20.000.000 | 2 – 4 semanas | 2 a 4 focus groups con reclutamiento o cientos de encuestas estructuradas |
 | **Corporativo avanzado / Multi-ciudad / Conjoint** | $25.000.000 – $100.000.000+ | 4 – 8 semanas | Muestras nacionales por cuotas, modelos econométricos, tracking o estudios mixtos |
-| **Pre-test con audiencias sintéticas (Muestral)** | Cotización según alcance (fracción del campo) | Días | Capa determinística DANE + torneo A/B + respuestas abiertas + prueba sugerida en campo |
+| **Pre-test con audiencias sintéticas (Muestral)** | Cotización según alcance (fracción del campo) | Días | Capa determinística + simulación de escenarios A/B + respuestas abiertas + prueba sugerida en campo |
 
 *\*En servicios formales facturados en Colombia se debe sumar el 19% de IVA.*
 

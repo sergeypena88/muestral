@@ -7,8 +7,8 @@ publishedAt: "2026-12-10"
 readingTime: "6 min"
 author: "Equipo de Metodología · Muestral"
 sources:
-  - "DANE — Encuesta Multipropósito 2025 (Bogotá y 21 municipios de Cundinamarca, 58.914 hogares)."
-  - "Validación pública de Muestral contrastada con Camacol 2025 y Asobancaria (muestral.co/validacion/)."
+  - "Estadísticas públicas oficiales de hogares en Colombia (DANE)."
+  - "Validación pública mediante backtesting de Muestral (muestral.co/validacion/)."
 ---
 
 ## Por qué surgieron las audiencias sintéticas
