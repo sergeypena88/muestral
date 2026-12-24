@@ -1,0 +1,8 @@
+# Redirecciones de cortesía hacia la aplicación en subdominio dedicado
+/app https://app.muestral.co 301
+/app/ https://app.muestral.co 301
+/app/* https://app.muestral.co/:splat 301
+/login https://app.muestral.co 301
+/login/ https://app.muestral.co 301
+/ingresar https://app.muestral.co 301
+/ingresar/ https://app.muestral.co 301
