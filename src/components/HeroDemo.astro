@@ -5,9 +5,9 @@
 
 <div class="hero-panel" id="heroDemo">
   <div class="hp-top">
-    <div class="hp-tabs" role="tablist" aria-label="Ejemplos ilustrativos de estudios">
+    <div class="hp-tabs" role="tablist" aria-label="Ejemplos de estudios Muestral">
       <button type="button" class="hp-tab active" role="tab" aria-selected="true" data-tab="estudio">
-        Estudio
+        Paper #1 (real)
       </button>
       <button type="button" class="hp-tab" role="tab" aria-selected="false" data-tab="abierta">
         Encuesta abierta
@@ -16,43 +16,43 @@
         Pre-test agencia
       </button>
     </div>
-    <span class="hp-badge">DEMO ILUSTRATIVA</span>
+    <span class="hp-badge">DATO REAL · DEMO</span>
   </div>
 
-  <!-- Tab 1: Estudio Vivienda -->
+  <!-- Tab 1: Hallazgos reales Paper #1 (Muestral × Zonario) -->
   <div class="hp-pane active" role="tabpanel" data-pane="estudio">
-    <div class="hp-kicker">Simulación de escenarios · vivienda en Bogotá</div>
-    <div class="hp-q">¿Cuál alternativa elegirías primero?</div>
+    <div class="hp-kicker">Cruce real · 58.914 hogares EM 2025 × 421 proyectos (Bogotá)</div>
+    <div class="hp-q">¿Qué pasa al cruzar intención con restricción de bolsillo?</div>
 
     <div class="hp-bars">
       <div class="hp-bar-row">
         <div class="hp-bar-meta">
-          <span>A · Precio base (24 meses cuota inicial)</span>
-          <span class="mono">44%</span>
+          <span>Proyectos donde la cuota supera el arriendo (1,84×)</span>
+          <span class="mono">95%</span>
         </div>
-        <div class="hp-track"><div class="hp-fill fill-gray" style="width: 44%"></div></div>
+        <div class="hp-track"><div class="hp-fill fill-amber" style="width: 95%"></div></div>
       </div>
 
       <div class="hp-bar-row">
         <div class="hp-bar-meta">
-          <span>B · Mayor área (+12% precio)</span>
-          <span class="mono">21%</span>
+          <span>Hogares expulsados de su propia UPL sin subsidio</span>
+          <span class="mono">65,5%</span>
         </div>
-        <div class="hp-track"><div class="hp-fill fill-amber" style="width: 21%"></div></div>
+        <div class="hp-track"><div class="hp-fill fill-gray" style="width: 65.5%"></div></div>
       </div>
 
       <div class="hp-bar-row">
         <div class="hp-bar-meta">
-          <span>C · Precio base + cuota inicial a 36 meses</span>
-          <span class="mono">68%</span>
+          <span>Caída demanda VIS ante choque tope 150 → 135 SMMLV</span>
+          <span class="mono">−51,3%</span>
         </div>
-        <div class="hp-track"><div class="hp-fill fill-green" style="width: 68%"></div></div>
+        <div class="hp-track"><div class="hp-fill fill-green" style="width: 51.3%"></div></div>
       </div>
     </div>
 
     <div class="hp-insight">
-      <div><strong>Lectura:</strong> ampliar el plazo de cuota inicial destraba más demanda que añadir área.</div>
-      <div><strong>Por contrastar:</strong> impacto en desistimiento en hogares estrato 3 con ahorro justo.</div>
+      <div><strong>Hallazgo:</strong> la oferta por UPL correlaciona con demanda solvente (ρ = +0,569, p = 0,001), no con intención bruta (ρ = −0,352).</div>
+      <div><strong>Límite declarado:</strong> cubre vivienda nueva en Bogotá; velocidad comercial se valida en sala de ventas.</div>
     </div>
   </div>
 
@@ -90,8 +90,8 @@
 
   <!-- Tab 3: Pre-test Agencia -->
   <div class="hp-pane" role="tabpanel" data-pane="agencia" hidden>
-    <div class="hp-kicker">Pre-test creativo · campaña consumo en Colombia</div>
-    <div class="hp-q">¿Qué claim genera mayor credibilidad sin fricción antes de pautar?</div>
+    <div class="hp-kicker">Pre-test creativo (ilustrativo) · credibilidad por claim independiente</div>
+    <div class="hp-q">¿Qué % encuentra creíble cada claim por separado antes de pautar?</div>
 
     <div class="hp-bars">
       <div class="hp-bar-row">
@@ -126,7 +126,7 @@
   </div>
 
   <div class="hp-foot">
-    <span>Ejemplo ilustrativo · Sin datos reales</span>
+    <span>Tab 1: datos reales Paper #1 · Tabs 2–3: demo ilustrativa</span>
     <button type="button" class="hp-play" id="heroPlayBtn" aria-pressed="false">
       ▷ Reproducir
     </button>

@@ -18,12 +18,12 @@ const homeFaqs = [
   {
     question: '¿Qué cobertura geográfica y de datos tiene Muestral hoy en Colombia?',
     answer:
-      'Nuestra validación publicada cubre Bogotá y municipios vecinos sobre estadísticas públicas oficiales de hogares en Colombia, contrastadas mediante backtesting contra referencias sectoriales y ventas publicadas. Para otras ciudades y categorías en Colombia calibramos previamente la muestra y declaramos explícitamente el nivel de validación vigente.',
+      'Disponible hoy: Bogotá y 21 municipios de la Sabana (81.051 hogares reales de la Encuesta Multipropósito 2025 del DANE, expandidos a 3,70 millones de hogares), contrastados mediante backtesting contra referencias sectoriales y 421 proyectos reales. En calibración: Medellín, Cali y Barranquilla.',
   },
   {
     question: '¿Cómo puedo empezar a trabajar con Muestral hoy?',
     answer:
-      'Actualmente operamos bajo la modalidad Full Service (estudios acompañados diseñados desde la decisión comercial hacia atrás) para asegurar rigor metodológico. Paralelamente puedes unirte a la lista de espera de nuestra plataforma Self-Service para equipos de producto, constructoras y agencias.',
+      'Operamos bajo la modalidad Full Service (estudios acompañados diseñados desde la decisión comercial hacia atrás) para asegurar rigor metodológico. Paralelamente nuestra plataforma Self-Service (app.muestral.co) ya opera en beta privada por invitación para equipos de producto, constructoras y agencias.',
   },
 ];
 
@@ -66,14 +66,14 @@ const serviceSchema = {
         </div>
 
         <div class="pill-row hero-pills" aria-label="Enfoque de Muestral">
-          <span class="pill">Focus groups</span>
-          <span class="pill">Encuestas abiertas</span>
-          <span class="pill">Estudios de demanda</span>
+          <span class="pill">Capacidad de pago en código (DANE)</span>
+          <span class="pill">81.051 hogares · Bogotá y Sabana</span>
+          <span class="pill">Error medido · Paper #1 abierto</span>
         </div>
 
         <p class="hero-method">
-          Cada estudio se diseña desde la decisión hacia atrás y declara explícitamente qué es
-          calculado, qué es sintético y qué conviene confirmar en campo.
+          Cada estudio separa explícitamente qué es dato DANE, qué es cálculo determinístico y qué
+          es voz sintética — sin rellenar muestras pequeñas con <em>role-play</em>.
         </p>
       </div>
 
@@ -158,9 +158,9 @@ const serviceSchema = {
           </div>
           <h3>Agencias de publicidad y marketing</h3>
           <p class="sub">
-            Pre-testea conceptos creativos, guiones, comerciales, *copys* y *claims* en días antes de
-            producir o pautar. Llega a tus *pitches* y comités con objeciones segmentadas por estrato
-            y ciudad en Colombia.
+            Pre-testea conceptos creativos, guiones, comerciales, <em>copys</em> y <em>claims</em> en
+            días antes de producir o pautar. Llega a tus <em>pitches</em> y comités con objeciones
+            segmentadas por estrato y ciudad en Colombia.
           </p>
           <ul class="bullets">
             <li>
@@ -208,12 +208,12 @@ const serviceSchema = {
 
       <div class="grid-3">
         <article class="card">
-          <div class="kicker kicker-amber">01 · Microdatos</div>
-          <h3>Paneles con contexto local</h3>
+          <div class="kicker kicker-amber">01 · Microdatos sin relleno</div>
+          <h3>Hogares reales, sin <em>role-play</em></h3>
           <p class="sub" style="margin-top: 10px;">
-            Partimos de microdatos públicos de Colombia para construir perfiles sintéticos con
-            combinaciones realistas de ingreso, tenencia, localidad y composición del hogar. Siempre
-            declaramos que son perfiles sintéticos, no participantes reales.
+            Partimos de 81.051 hogares reales de la EM 2025 del DANE (Bogotá y 21 municipios de la
+            Sabana). Antes de correr, auditamos cuántos registros cumplen tu filtro y nunca
+            rellenamos muestras pequeñas con <em>role-play</em> inventado.
           </p>
         </article>
 
@@ -222,18 +222,18 @@ const serviceSchema = {
           <h3>Sin optimismo ni precios inventados</h3>
           <p class="sub" style="margin-top: 10px;">
             La capacidad de pago se calcula primero en código determinístico con tasas, salario
-            mínimo y restricciones reales del hogar. Así evitamos que un modelo diga "sí compro" a un
-            precio que el hogar no puede sostener.
+            mínimo, arriendo de mercado y restricciones reales del hogar. Así evitamos el sesgo de
+            los modelos que aceptan o rechazan precios sin referencia de bolsillo.
           </p>
         </article>
 
         <article class="card">
-          <div class="kicker kicker-amber">03 · Clasificación</div>
-          <h3>Respuestas abiertas, no puntajes arbitrarios</h3>
+          <div class="kicker kicker-amber">03 · Clasificación y calibración</div>
+          <h3>Respuestas abiertas + calibración híbrida</h3>
           <p class="sub" style="margin-top: 10px;">
-            En lugar de pedir escalas artificiales de 1 a 5 propensas a sesgo positivo, generamos
-            razonamiento abierto y lo clasificamos de forma independiente en posturas y objeciones
-            auditables.
+            Generamos razonamiento abierto clasificado de forma independiente en posturas y
+            objeciones auditables. Cuando existe una micro-muestra real o <em>fake door</em>,
+            corregimos el sesgo de nivel con calibración híbrida (PPI) e intervalos estadísticos válidos.
           </p>
         </article>
       </div>
@@ -254,26 +254,28 @@ const serviceSchema = {
 
       <div class="grid-2">
         <article class="card card-lg">
-          <div class="pill pill-ok">4,7 – 5,5 pp error medio</div>
-          <h3 style="margin-top: 14px;">Demanda y capacidad de pago (Bogotá)</h3>
+          <div class="pill pill-ok">Paper #1 · ρ = +0,569 vs. −0,352 · 4,7–5,5 pp error</div>
+          <h3 style="margin-top: 14px;">Demanda solvente × oferta real (Bogotá 2026)</h3>
           <p class="sub" style="margin-top: 10px;">
-            Contrastado mediante <em>backtesting</em> contra <strong>estadísticas oficiales de
-            hogares</strong> y estudios publicados de compradores y ventas en Bogotá: error medio de
-            ~5 puntos porcentuales en perfil mezclado y 4 de 5 zonas top acertadas. Cubre únicamente
-            categoría vivienda.
+            Cruce publicado de <strong>58.914 hogares EM 2025</strong> contra <strong>421 proyectos
+            reales en 30 UPL urbanas</strong> (Muestral × Zonario): la oferta correlaciona con
+            demanda solvente (ρ = +0,569, p = 0,001) y no con intención bruta (ρ = −0,352); error
+            medio de 4,7–5,5 pp en perfil mezclado y 4 de 5 zonas top acertadas. Cubre categoría vivienda.
           </p>
-          <div class="card-foot">
-            <a href="/validacion/" class="text-link">Ver la validación vigente →</a>
+          <div class="card-foot" style="display: flex; flex-wrap: wrap; gap: 16px;">
+            <a href="/estudios/demanda-sintetica-vivienda-bogota-2026/" class="text-link">Leer Paper Técnico #1 →</a>
+            <a href="/validacion/" class="text-link">Ver tablas de validación →</a>
           </div>
         </article>
 
         <article class="card card-lg">
-          <div class="pill pill-warn">Pilotos n = 20 · Límites abiertos</div>
-          <h3 style="margin-top: 14px;">Respuestas abiertas en pilotos</h3>
+          <div class="pill pill-warn">810 respuestas LLM · 3/3 Top-3 · Límites abiertos</div>
+          <h3 style="margin-top: 14px;">Ablación de capa de voz y límites medidos</h3>
           <p class="sub" style="margin-top: 10px;">
-            Evaluamos texto libre frente a preguntas y etiquetas reales: el clasificador independiente
-            alcanzó 90% de acierto en piloto 1 (74% en control), descartamos embeddings SSR (67% vs.
-            7% real) y documentamos sensibilidad al prompt en preguntas amplias de opinión.
+            En corridas replicadas en Vertex AI (150×3 y 100×3) frente a encuestas del sector,
+            la voz acierta <strong>3/3 en el Top-3</strong> de atributos de proyecto y constructora,
+            pero presenta <strong>17,5–19,3 pp de MAE</strong> en niveles porcentuales cerrados.
+            Documentamos esa brecha, descartamos embeddings SSR y separamos lo direccional de lo calculado.
           </p>
           <div class="card-foot">
             <a href="/validacion/#capa-voz" class="text-link">Ver pruebas y límites →</a>
@@ -295,14 +297,14 @@ const serviceSchema = {
       </div>
 
       <div class="grid-3">
-        <a href="/estudios/" class="card resource-card">
-          <span class="pill pill-ok">Estudio abierto</span>
-          <h3>Benchmark de demanda de vivienda en Bogotá</h3>
+        <a href="/estudios/demanda-sintetica-vivienda-bogota-2026/" class="card resource-card">
+          <span class="pill pill-ok">Paper Técnico #1 · PDF + HTML</span>
+          <h3>Demanda sintética con restricción de bolsillo (Bogotá 2026)</h3>
           <p class="sub">
-            Evaluación de embudo financiero, precisión por zona y brechas abiertas documentadas en
-            tablas HTML auditables.
+            Cruce de 58.914 hogares EM 2025 × 421 proyectos en 30 UPL urbanas, shock tope VIS
+            (−51,3 %) y ablación de 810 respuestas LLM con tablas auditables.
           </p>
-          <span class="text-link">Explorar estudios →</span>
+          <span class="text-link">Leer estudio completo →</span>
         </a>
 
         <a href="/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/" class="card resource-card">
@@ -333,10 +335,10 @@ const serviceSchema = {
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Investigación a tu medida</div>
-        <h2>Empieza con un estudio acompañado o únete a la lista de autoservicio.</h2>
+        <h2>Empieza con un estudio acompañado o solicita acceso a la plataforma.</h2>
         <p class="lead">
-          Hoy operamos mediante estudios acompañados para asegurar rigor metodológico en cada
-          decisión; la plataforma de acceso directo está en preparación.
+          Disponible hoy en Bogotá y 21 municipios de la Sabana (81.051 hogares EM 2025). En
+          calibración: Medellín, Cali y Barranquilla.
         </p>
       </div>
 
@@ -358,7 +360,7 @@ const serviceSchema = {
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Paneles sobre datos reales de Bogotá y principales ciudades de Colombia.</span>
+              <span>Disponible hoy: Bogotá y 21 municipios de la Sabana (81.051 hogares EM 2025). En calibración: Medellín, Cali y Barranquilla.</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -375,31 +377,34 @@ const serviceSchema = {
         <article class="card card-lg tier-card">
           <div class="tier-head">
             <span class="mono tier-label">SELF-SERVICE</span>
-            <span class="pill">Próximamente · Lista de espera</span>
+            <span class="pill pill-brand">Beta privada · Por invitación</span>
           </div>
           <h3>Acceso directo para que tu equipo corra estudios.</h3>
           <p class="sub">
-            Estamos empaquetando el motor en una plataforma de autoservicio con controles automáticos
-            de sesgo para equipos de producto, mercadeo, constructoras y agencias.
+            Plataforma web con auditoría automática de muestra DANE, controles anti-sesgo y cálculo
+            de bolsillo en código para equipos de producto, mercadeo, constructoras y agencias.
           </p>
           <ul class="bullets">
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Audiencias modeladas con el contexto colombiano y estratos 1–6.</span>
+              <span>Audiencias filtrables por localidad, municipio, estrato 1–6 e ingreso disponible real.</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Pruebas estructuradas A/B, encuestas abiertas y exportación ejecutiva.</span>
+              <span>Pruebas A/B con "ninguna", pre-test creativo, Fake Door vivienda y calibración híbrida PPI.</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Acceso prioritario para los primeros equipos registrados en Colombia.</span>
+              <span>Revisamos cada solicitud para activar acceso con tu caso de uso en Colombia.</span>
             </li>
           </ul>
           <div class="tier-cta">
             <button type="button" class="btn btn-secondary btn-full" data-open-modal="self-service">
-              Unirme a la lista de espera →
+              Solicitar acceso a la beta →
             </button>
+            <p class="mono" style="margin-top: 10px; text-align: center; font-size: 12px; color: var(--subtle);">
+              ¿Ya tienes cuenta? <a href="https://app.muestral.co" rel="noopener" style="color: var(--brand); text-decoration: none;">Ingresar a app.muestral.co →</a>
+            </p>
           </div>
         </article>
       </div>
