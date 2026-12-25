@@ -7,7 +7,9 @@
     "dev": "astro dev --port 4321",
     "build": "astro build",
     "preview": "astro preview --port 4321",
-    "astro": "astro"
+    "astro": "astro",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:live": "node scripts/indexnow.mjs --live"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.3.0",

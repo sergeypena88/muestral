@@ -6,10 +6,19 @@ Arquitectura SEO + GEO/AEO para **Muestral** (`muestral.co`), construida con **A
 
 ```bash
 npm install
-npm run dev      # Desarrollo en http://localhost:4321
-npm run build    # Compila el sitio estático + sitemap en ./dist
-npm run preview  # Previsualiza la compilación en http://localhost:4321
+npm run dev            # Desarrollo en http://localhost:4321
+npm run build          # Compila el sitio estático + sitemap en ./dist
+npm run preview        # Previsualiza la compilación en http://localhost:4321
+npm run indexnow       # Envía las URLs de dist/sitemap-index.xml a IndexNow
+npm run indexnow:live  # Envía las URLs del sitemap en vivo (https://muestral.co/sitemap-index.xml)
 ```
+
+## Indexación en tiempo real (IndexNow)
+
+- **Clave pública:** `public/a7569bd51a93e31d3b8d122f4916aca4.txt` (servida en `https://muestral.co/a7569bd51a93e31d3b8d122f4916aca4.txt`).
+- **Envío automático tras deploy:** `.github/workflows/indexnow.yml` espera el despliegue de Cloudflare Pages en `main`, verifica la clave en vivo y notifica las URLs a `https://api.indexnow.org/indexnow` (Bing, Yandex, Naver, Seznam y Yep).
+- **Envío puntual desde terminal:** `npm run indexnow -- /blog/nuevo-articulo/` (acepta `--dry-run`, `--wait` y `--endpoint https://www.bing.com/indexnow`).
+- **Cloudflare Crawler Hints:** activado en la zona `muestral.co` como capa adicional de señalización IndexNow en edge.
 
 ## Estructura de rutas SEO/GEO
 

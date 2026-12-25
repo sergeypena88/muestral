@@ -1,0 +1,65 @@
+name: IndexNow (Bing y motores participantes)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'astro.config.mjs'
+      - 'package.json'
+      - 'scripts/indexnow.mjs'
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs o rutas específicas separadas por espacio o salto de línea (vacío = todo el sitemap en vivo)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Simular sin enviar a IndexNow (--dry-run)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: true
+
+jobs:
+  submit-indexnow:
+    name: Notificar URLs a IndexNow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Esperar despliegue de Cloudflare Pages
+        if: github.event_name == 'push'
+        run: sleep 60
+
+      - name: Enviar URLs a IndexNow
+        env:
+          INPUT_URLS: ${{ inputs.urls }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=("--wait")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          if [ -n "${INPUT_URLS// /}" ]; then
+            while IFS= read -r token; do
+              [ -n "$token" ] && ARGS+=("$token")
+            done < <(printf '%s\n' "$INPUT_URLS" | tr ', ' '\n')
+          else
+            ARGS+=("--live")
+          fi
+          node scripts/indexnow.mjs "${ARGS[@]}"
