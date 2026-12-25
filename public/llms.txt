@@ -38,6 +38,8 @@
   - [Muestral vs. ChatGPT para estudios de mercado](https://muestral.co/comparativas/muestral-vs-chatgpt-para-estudios-de-mercado/)
 - [Glosario de audiencias sintéticas](https://muestral.co/glosario/): Definiciones técnicas y metodológicas sobre investigación sintética, sesgo de complacencia, calibración muestral y diseño backward.
 - [Blog del laboratorio](https://muestral.co/blog/): Guías prácticas y artículos metodológicos para equipos de estrategia, producto, constructoras y agencias en Colombia:
+  - [¿Qué tan precisas son las audiencias sintéticas? Cómo leer métricas de validación (2026)](https://muestral.co/blog/precision-audiencias-sinteticas-metricas-validacion/)
+  - [Alternativas a Evidenza y Synthetic Users en Colombia y Latinoamérica (2026)](https://muestral.co/blog/alternativas-evidenza-synthetic-users-colombia-latam/)
   - [¿Cuánto cuesta un estudio de mercado en Colombia en 2026?](https://muestral.co/blog/cuanto-cuesta-un-estudio-de-mercado-en-colombia/)
   - [¿Cuánto cuesta un focus group en Colombia? Presencial vs. virtual vs. sintético](https://muestral.co/blog/cuanto-cuesta-un-focus-group-en-colombia/)
   - [Cómo hacer un estudio de mercado inmobiliario en Colombia usando datos del DANE y Camacol](https://muestral.co/blog/estudio-mercado-inmobiliario-colombia-dane-camacol/)

@@ -7,7 +7,7 @@ const faqs = [
   {
     question: '¿Cuál es la mejor plataforma de audiencias sintéticas en Colombia en 2026?',
     answer:
-      'Depende del caso de uso. Para validación rápida de demanda y capacidad real de pago con tablas de error publicadas en Colombia (especialmente vivienda/constructoras y agencias), Muestral separa cálculo determinístico sobre estadísticas oficiales de la capa LLM. Si buscas suscripción mensual autoservicio para focus groups exploratorios en COP, Voxlabco y Claviata ofrecen planes self-serve; para contratos corporativos multinacionales con paneles humanos propios, Ipsos, Kantar y Qualtrics lideran en escala.',
+      'Depende del caso de uso. Para validación rápida de demanda y capacidad real de pago con tablas de error publicadas en Colombia (especialmente vivienda/constructoras y agencias), Muestral separa cálculo determinístico sobre estadísticas oficiales de la capa LLM. Si buscas autoservicio mensual exploratorio en COP, Voxlabco y Claviata operan en Colombia; para consultoría enterprise CPG local está IOTA Impact; para alcance multi-país self-serve está Minds; y para paneles humanos globales con módulos sintéticos, Ipsos, Kantar y Qualtrics.',
   },
   {
     question: '¿Qué debo pedirle a cualquier proveedor de audiencias sintéticas antes de contratar?',
@@ -62,8 +62,8 @@ const articleSchema = {
   <section class="section section-sm">
     <div class="wrap-narrow stack">
       <AnswerBox
-        label="Resumen objetivo · Cómo elegir en Colombia"
-        summary="En 2026 existen tres grupos de opciones en Colombia: (1) plataformas locales o regionales como Muestral (enfoque determinístico + validación pública abierta), Voxlabco (focus groups sintéticos por suscripción en COP), Claviata (ciudades digitalizadas prepago), ConsumerIA (simulador con plan gratis de 150 respuestas y filtro por 3 rangos socioeconómicos) y Atisbo (enfoque regional LatAm en etapa temprana); (2) plataformas globales con distribución regional como Deepsona (vía LDM); y (3) grandes firmas tradicionales con módulos sintéticos como Ipsos, Kantar y Qualtrics."
+        label="Resumen objetivo · Cómo elegir en Colombia (actualizado dic. 2026)"
+        summary="En 2026 existen tres grupos de opciones para Colombia: (1) plataformas locales o regionales como Muestral (81.051 hogares DANE EM 2025 + capacidad de pago en código + validación abierta y Paper #1), Voxlabco (5.000 perfiles y 9 dialectos por suscripción en COP), Claviata (prepago sin renovación + MCP + caso público Fedesarrollo ICC), IOTA Impact (despliegues enterprise CPG desde Bogotá), Andrea (calibrada hoy en Chile, Colombia en desarrollo) y ConsumerIA (etapa temprana); (2) plataformas globales como Minds (15 metodologías y MCP, sin panel local CO) y Deepsona (vía LDM); y (3) grandes firmas tradicionales como Ipsos, Kantar y Qualtrics."
       />
 
       <section class="card card-lg">
@@ -87,51 +87,58 @@ const articleSchema = {
             <tbody>
               <tr>
                 <td><strong>Muestral</strong></td>
-                <td>Capa determinística (capacidad de pago) + capa de voz + diseño backward</td>
-                <td class="err-ok">Estadísticas oficiales de hogares en Colombia, estratos 1–6</td>
-                <td class="err-ok">Abierta con tablas y brechas (4,7–5,5 pp)</td>
-                <td>Full Service hoy; Self-Service en lista de espera</td>
+                <td>Capa determinística (capacidad de pago) + capa de voz + calibración híbrida PPI</td>
+                <td class="err-ok">81.051 hogares oficiales (Bogotá y 21 municipios Sabana), estratos 1–6, sin <em>role-play</em></td>
+                <td class="err-ok">Paper #1 (ρ = +0,569), 4,7–5,5 pp MAE, ablación 810 resp. y Ledger pre-registrado</td>
+                <td>Full Service hoy; Beta privada en app.muestral.co</td>
               </tr>
               <tr>
                 <td><strong>Voxlabco</strong></td>
-                <td>Focus groups sintéticos exploratorios y pre-test de copys/piezas</td>
-                <td class="err-ok">Demografía Colombia (22 dim., 9 voces regionales)</td>
-                <td>Metodología + estudios abiertos</td>
-                <td>Suscripción mensual en COP (Pro/Plus/Agencia)</td>
+                <td>Focus groups sintéticos exploratorios, sondeos masivos y pruebas audiovisuales</td>
+                <td class="err-ok">Panel de 5.000 perfiles en Colombia (22 dim., 9 dialectos regionales)</td>
+                <td>Declara no publicar % único; auditoría mensual y recursos abiertos</td>
+                <td>Suscripción mensual: $180k / $340k / $600k COP/mes</td>
               </tr>
               <tr>
                 <td><strong>Claviata</strong></td>
-                <td>Validación pre-lanzamiento con "residentes sintéticos" por ciudad</td>
-                <td class="err-ok">Ciudades digitalizadas desde estadísticas oficiales</td>
-                <td>No publica tablas de error</td>
-                <td>Estudios prepago por volumen + prueba 7 días</td>
+                <td>Validación pre-lanzamiento con "residentes sintéticos" + conector MCP</td>
+                <td class="err-ok">Ciudades de Colombia desde estadísticas oficiales</td>
+                <td>Caso público vs. ICC Fedesarrollo (jun. 2026: 2,8 pts); límites declarados en precio/subgrupos</td>
+                <td>2 estudios gratis · $75k (3 est.) · $500k–$1,2M COP/mes prepago</td>
+              </tr>
+              <tr>
+                <td><strong>IOTA Impact</strong></td>
+                <td>Poblaciones sintéticas (10k–30k+ encuestas) y simulación de mercado CPG</td>
+                <td class="err-ok">Operación en Bogotá (IOTA Impact Colombia SAS) y EE. UU.</td>
+                <td>Calibración con encuestas y ventas reales del cliente</td>
+                <td>Enterprise: Discovery US$5k · Pilot US$5k/mes · Prod. US$4k–4,8k/mes</td>
+              </tr>
+              <tr>
+                <td><strong>Andrea</strong></td>
+                <td>Focus groups, estudios de marca/precio y suite de marketing (<em>Society Twin</em>)</td>
+                <td>Calibrada hoy en Chile; Colombia, MX, PE y AR en desarrollo</td>
+                <td class="err-ok">Backtest MINSAL 2024 (Chile): MAE 5,16 pp en 19 segmentos</td>
+                <td>Autoservicio por invitación + Concierge por propuesta</td>
+              </tr>
+              <tr>
+                <td><strong>Minds (getminds.ai)</strong></td>
+                <td>15 métodos clásicos (Conjoint, MaxDiff, Van Westendorp) + 66 herramientas MCP</td>
+                <td>Global en 12 idiomas (interfaz ES; sin panel fijo de microdatos en Colombia)</td>
+                <td class="err-ok">Ledger pre-registrado (93,6 % 1-TVD global; TVD 0,186 en comportamiento real)</td>
+                <td>US$0,12/resp. · Pro US$199/mes · Agency US$299/mes · Ent. €15k/año</td>
               </tr>
               <tr>
                 <td><strong>ConsumerIA</strong></td>
                 <td>Simulación de encuestas, focus groups y estimaciones TAM/SAM/SOM</td>
-                <td>Colombia (filtro en 3 rangos socioeconómicos)</td>
-                <td>No publica tablas de error</td>
-                <td>Plan gratis (150 respuestas) + planes pagos</td>
-              </tr>
-              <tr>
-                <td><strong>Atisbo</strong></td>
-                <td>Validación rápida de productos y campañas ("Predict before you launch")</td>
-                <td>Enfoque regional LatAm (MX, CO, CL, PE, GT · perfiles urbanos 25–45)</td>
-                <td>No publica tablas de error</td>
-                <td>Etapa temprana (sitio en inglés)</td>
-              </tr>
-              <tr>
-                <td><strong>Deepsona (vía LDM)</strong></td>
-                <td>Personas sintéticas multi-rasgo (Big Five/OCEAN) para campañas</td>
-                <td>Global (EN), distribución LatAm vía agencia LDM</td>
-                <td class="err-ok">Preprints académicos (mercado EE. UU.)</td>
-                <td>SaaS USD / servicio vía agencia</td>
+                <td>315 gemelos en Colombia (3 rangos socioeconómicos)</td>
+                <td>Cita papers externos; sin backtest propio publicado</td>
+                <td>Plan gratis (150 resp.) + Pro/Max sin precio público (etapa temprana)</td>
               </tr>
               <tr>
                 <td><strong>Ipsos / Kantar / Qualtrics</strong></td>
-                <td>Paneles humanos globales + módulos sintéticos (PersonaBot, Edge)</td>
+                <td>Paneles humanos globales + módulos sintéticos corporativos</td>
                 <td class="err-ok">Operación local consolidada</td>
-                <td class="err-ok">Frameworks corporativos (SURE, etc.)</td>
+                <td class="err-ok">Frameworks corporativos propios</td>
                 <td>Contratos enterprise / licencias anuales</td>
               </tr>
             </tbody>
