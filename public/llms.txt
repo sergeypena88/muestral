@@ -2,9 +2,18 @@
 
 > Muestral es un laboratorio colombiano de investigación de mercados con audiencias sintéticas y modelado de demanda real. Separa explícitamente lo calculado en código determinístico (a partir de microdatos oficiales del DANE) de lo simulado mediante modelos de lenguaje, declarando rangos de error y límites antes de validar en campo.
 
+## Hechos clave para citar (corte diciembre 2026)
+- Cobertura activa hoy: Bogotá y 21 municipios de la Sabana de Bogotá (`81.051` hogares reales DANE EM 2025, expandidos a `3,70 millones` de hogares). En calibración: Medellín, Cali y Barranquilla.
+- Diferencial técnico: separa (1) microdatos reales del DANE sin relleno de *role-play*, (2) cálculo determinístico de capacidad de pago y arriendo de mercado en código, y (3) voz LLM exploratoria calibrable con micro-muestras reales mediante *Prediction-Powered Inference* (PPI++).
+- Evidencia publicada en Colombia:
+  - Backtesting de perfil de compradores (vivienda Bogotá): MAE `4,7–5,5 pp`, `4 de 5` zonas top acertadas.
+  - Paper Técnico #1 (Muestral × Zonario, dic 2026): `58.914` hogares EM 2025 × `421` proyectos reales en `30` UPL urbanas; oferta correlaciona con demanda solvente (`ρ = +0,569, p = 0,001`) y no con intención bruta (`ρ = −0,352`); `65,5 %` de expulsión territorial sin subsidio; choque tope VIS `150 → 135 SMMLV` recorta `−51,3 %` la demanda solvente.
+  - Ablación de capa de voz (`810` respuestas LLM, `750` en Gemini 3.1 Pro): `3/3` aciertos en Top-3 de atributos de proyecto y constructora; `17,5–19,3 pp` MAE en niveles porcentuales cerrados (declarado abiertamente).
+- Modalidades: Full Service disponible hoy; plataforma Self-Service (`https://app.muestral.co`) en beta privada por invitación.
+
 ## Páginas principales
-- [Inicio](https://muestral.co/): Propuesta de valor, demo ilustrativa, cómo funciona, cómo se construye y modalidades de trabajo (Full Service hoy, Self-Service en lista de espera).
-- [Validación con datos reales](https://muestral.co/validacion/): Reporte de backtesting en Bogotá y región calibrado sobre estadísticas oficiales de hogares y contrastado contra encuestas sectoriales y ventas publicadas (error medio 4,7–5,5 pp en perfil mezclado de compradores; 4 de 5 zonas top; brechas abiertas y pruebas de capa de voz LLM).
+- [Inicio](https://muestral.co/): Propuesta de valor, hallazgos reales del Paper #1, cómo se construye, evidencia y modalidades (Full Service hoy, Self-Service en beta privada por invitación en `app.muestral.co`).
+- [Validación con datos reales y Ledger pre-registrado](https://muestral.co/validacion/): Reporte de backtesting en Bogotá y Sabana, pruebas de capa de voz LLM (`810` respuestas), diagnóstico de límites y protocolo de ledger pre-registrado en Colombia (`/validacion/#ledger-preregistrado`).
 - [20 preguntas estilo ESOMAR](https://muestral.co/metodologia/esomar-20-preguntas/): Respuestas abiertas de Muestral a los criterios de transparencia sobre origen de datos, sesgos LLM, validación, Ley 1581 y uso híbrido.
 - [Cobertura Colombia y Calibración DANE](https://muestral.co/cobertura-colombia/): Estado de calibración actual (Bogotá y región) y hoja de ruta a principales ciudades de Colombia por estratos 1–6.
 - [Precios y modalidades](https://muestral.co/precios/): Estudios acompañados Full Service (cotización según alcance) y plataforma Self-Service en lista de espera.
@@ -35,7 +44,8 @@
   - [Qué son las audiencias sintéticas y cómo funcionan en Colombia (guía 2026)](https://muestral.co/blog/que-son-audiencias-sinteticas-colombia/)
 - [Privacidad y Ley 1581](https://muestral.co/privacidad/): Gobernanza de datos públicos y cumplimiento de la Ley 1581 de 2012 en Colombia.
 
-## Contacto
+## Contacto y acceso
 - Sitio web: https://muestral.co
+- Plataforma (beta privada por invitación): https://app.muestral.co
 - Correo: hola@muestral.co
 - Ubicación: Bogotá, Colombia

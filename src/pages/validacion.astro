@@ -237,13 +237,58 @@ const validationSchema = [
           </li>
           <li>
             <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span>La corrida ampliada de la capa de voz y la revisión humana de etiquetas siguen en proceso de cierre.</span>
+            <span>La ablación ampliada de voz (810 respuestas, MAE 17,5–19,3 pp en niveles cerrados y 3/3 en Top-3) ya está publicada en el <a href="/estudios/demanda-sintetica-vivienda-bogota-2026/">Paper Técnico #1</a>; la auditoría humana independiente de etiquetas sigue abierta.</span>
           </li>
           <li>
             <svg class="ico-warn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
             <span>Los estudios sintéticos filtran alternativas en etapa temprana; la confirmación final de ventas y pruebas sensoriales siempre requiere validación en campo.</span>
           </li>
         </ul>
+      </section>
+
+      <!-- PRE-REGISTERED FORECAST LEDGER -->
+      <section class="card card-lg" id="ledger-preregistrado">
+        <div class="kpi-head">
+          <div class="kicker">Trazabilidad pública · Pre-registro</div>
+          <span class="pill pill-brand">Ledger Colombia · Protocolo abierto</span>
+        </div>
+        <h2 style="margin-top: 8px;">Ledger pre-registrado de predicciones</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Para evitar el sesgo de publicar solo aciertos en retrospectiva, cada nuevo ciclo de validación
+          se registra con <strong>fecha y commit verificable antes</strong> de que salga la cifra oficial
+          o cierre el piloto de campo. Al publicarse el dato real, liquidamos MAE, TVD y diagnóstico de
+          compresión de varianza (ratio de entropía) sin modificar la predicción original.
+        </p>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Corte y universo</th>
+                <th>Benchmark objetivo</th>
+                <th>Métricas auditadas</th>
+                <th class="num">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">MUE-2026-01</td>
+                <td>Bogotá · 30 UPL urbanas (58.914 hogares EM 2025 × 421 proyectos)</td>
+                <td>Oferta real Zonario + Camacol 2025 (<a href="/estudios/demanda-sintetica-vivienda-bogota-2026/">Paper #1</a>)</td>
+                <td>ρ = +0,569 (p = 0,001) vs. −0,352; 3/3 Top-3; MAE voz 17,5–19,3 pp</td>
+                <td class="num"><span class="pill pill-ok">Liquidado · Dic 2026</span></td>
+              </tr>
+              <tr>
+                <td class="mono">MUE-2027-Q1</td>
+                <td>Bogotá + 21 municipios Sabana (81.051 hogares EM 2025)</td>
+                <td>Próximo corte sectorial 1T 2027 (demanda VIS/No VIS y perfil comprador)</td>
+                <td>Predicción ciega pre-publicación: MAE, TVD y ratio de entropía</td>
+                <td class="num"><span class="pill pill-warn">Pre-registro abierto</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- NEXT STEP CTA -->
