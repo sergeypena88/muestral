@@ -4,314 +4,154 @@ import FaqSection from '../components/FaqSection.astro';
 
 const faqs = [
   {
-    question: '¿Cómo funciona la lista de espera de los planes de plataforma?',
+    question: '¿Cuándo recibo acceso si me registro en la lista de espera?',
     answer:
-      'Estamos dando acceso por cupos antes de abrir pagos directos para validar el formato y recoger feedback de los primeros equipos. Quienes se registran reciben acceso anticipado y tarifa fundadora bloqueada. Si necesitas correr un estudio hoy mismo, Full Service ya está disponible.',
+      'Estamos habilitando cupos cada semana por orden de registro. Te escribimos en menos de 48 horas hábiles para conocer tu caso de uso, activar un piloto y darte acceso anticipado.',
   },
   {
-    question: '¿Todo viene incluido o tengo que pagar modelos de IA aparte?',
+    question: '¿Por qué todavía no hay tarifas públicas definitivas?',
     answer:
-      'Todo viene incluido. No necesitas cuentas externas ni configuraciones técnicas: el plan cubre los datos oficiales de Colombia, los modelos de IA y los reportes exportables.',
+      'Queremos definir el formato más útil —pago por estudio puntual vs. suscripción mensual para equipos— escuchando primero el feedback de los equipos que usen Muestral en Colombia.',
   },
   {
-    question: '¿Cómo se cuentan los estudios y las respuestas?',
+    question: '¿Todo viene incluido o necesito cuentas externas de IA?',
     answer:
-      'Explorar audiencias y capacidad de pago en Colombia es ilimitado. Tu bolsa mensual de respuestas se reparte como prefieras: puedes correr más estudios rápidos (de 50 a 100 hogares) o menos estudios más profundos (de 150 a 300 respuestas).',
+      'Todo viene incluido. No necesitas llaves de API ni configuraciones técnicas: el acceso cubre los datos oficiales de Colombia, los modelos de IA y los reportes exportables.',
   },
   {
-    question: '¿Puedo probar con un solo estudio sin suscripción?',
+    question: '¿Puedo correr un estudio acompañado esta misma semana?',
     answer:
-      'Sí. El pago único de referencia es de $59.000 COP (US$15) e incluye 1 estudio completo de hasta 300 respuestas. Regístrate en la lista de espera para recibir invitación y, si activas un plan mensual ese mismo mes, te descontamos el 100 %.',
+      'Sí. Si tienes una decisión urgente (lanzamiento, precio, campaña o proyecto inmobiliario), trabajamos en modalidad Full Service con propuesta cerrada según alcance.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Precios y lista de espera | Muestral"
-  description="Conoce los planes de referencia de Muestral y únete a la lista de espera con tarifa fundadora: Pago único $59.000 COP, Starter $119.000 COP/mes, Equipos Pro $490.000 COP/mes y Full Service disponible hoy."
+  title="Lista de espera y acceso anticipado | Muestral"
+  description="Únete a la lista de espera de Muestral en Colombia. Estamos abriendo acceso por cupos con tarifa fundadora para recoger feedback antes del lanzamiento público."
   canonicalPath="/precios/"
 >
-  <section class="page-hero">
+  <section class="page-hero waitlist-hero">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Ruta de navegación">
         <a href="/">Inicio</a>
         <span>/</span>
-        <span>Precios</span>
+        <span>Precios y acceso</span>
       </nav>
-      <div class="kicker">Acceso anticipado · Lista de espera abierta</div>
-      <h1>Precios simples, todo incluido.</h1>
-      <p class="intro">
-        Estamos abriendo la plataforma por cupos para recoger feedback real antes del lanzamiento
-        público. Revisa los planes de referencia y únete a la lista de espera con tarifa fundadora.
-      </p>
 
-      <div class="pricing-toolbar" role="region" aria-label="Controles de visualización de precios">
-        <div class="segmented" role="group" aria-label="Periodicidad de facturación">
-          <button type="button" class="seg-btn is-active" data-billing="mensual" aria-pressed="true">
-            Mensual
-          </button>
-          <button type="button" class="seg-btn" data-billing="anual" aria-pressed="false">
-            Anual <span class="seg-badge">-20%</span>
-          </button>
-        </div>
-
-        <div class="segmented" role="group" aria-label="Moneda de visualización">
-          <button type="button" class="seg-btn is-active" data-currency="cop" aria-pressed="true">
-            COP
-          </button>
-          <button type="button" class="seg-btn" data-currency="usd" aria-pressed="false">
-            USD
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-sm">
-    <div class="wrap stack">
-      <!-- WAITLIST BANNER PRINCIPAL -->
-      <section class="card waitlist-banner">
+      <div class="waitlist-grid">
+        <!-- COLUMNA IZQUIERDA: PROPUESTA -->
         <div class="waitlist-copy">
-          <div class="ondemand-head">
-            <span class="mono tier-label">LISTA DE ESPERA · TARIFA FUNDADORA</span>
-            <span class="pill pill-ok">Cupos por invitación</span>
-          </div>
-          <h2>Únete primero y ayúdanos a afinar los planes.</h2>
-          <p class="sub" style="margin-top: 8px;">
-            Déjanos tu correo, el plan que te interesa y qué te parecen estos precios. Te damos acceso
-            prioritario con tarifa fundadora apenas se abra tu cupo.
-          </p>
-        </div>
-        <div class="waitlist-actions">
-          <button type="button" class="btn btn-primary" data-open-modal="waitlist">
-            Unirme a la lista de espera →
-          </button>
-        </div>
-      </section>
-
-      <!-- TIER CARDS (3 PLANES DE REFERENCIA) -->
-      <div class="grid-3 pricing-grid">
-        <!-- TIER 1: STARTER -->
-        <article class="card card-lg tier-card">
-          <div class="tier-head">
-            <span class="mono tier-label">STARTER</span>
-            <span class="pill">Lista de espera · 1 usuario</span>
-          </div>
-
-          <div class="price-block">
-            <div
-              class="price-display price-muted"
-              data-price-cop-mensual="$119.000"
-              data-price-cop-anual="$95.000"
-              data-price-usd-mensual="US$29"
-              data-price-usd-anual="US$23"
-            >
-              $119.000
-            </div>
-            <div
-              class="price-unit mono"
-              data-unit-cop-mensual="COP / mes + IVA · precio de referencia"
-              data-unit-cop-anual="COP / mes (anual) + IVA · referencia"
-              data-unit-usd-mensual="USD / mes · precio de referencia"
-              data-unit-usd-anual="USD / mes (anual) · referencia"
-            >
-              COP / mes + IVA · precio de referencia
-            </div>
-          </div>
-
-          <p class="sub">
-            Para consultores, emprendedores y marcas que validan decisiones cada mes.
+          <div class="kicker">Acceso anticipado · Lista de espera abierta</div>
+          <h1>Únete a la lista de espera.</h1>
+          <p class="intro">
+            Estamos abriendo Muestral por cupos para recoger feedback real de los primeros equipos
+            en Colombia antes de publicar tarifas definitivas.
           </p>
 
-          <ul class="bullets">
+          <ul class="bullets waitlist-bullets">
             <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Audiencias y capacidad de pago ilimitadas en toda Colombia</span>
+              <svg class="ico-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Acceso anticipado</strong> a audiencias y capacidad de pago en toda Colombia, todo incluido (sin configuraciones técnicas).</span>
             </li>
             <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Hasta 10 estudios / mes</strong> (1.000 respuestas)</span>
+              <svg class="ico-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Tarifa fundadora</strong> y un estudio piloto para validar tu primera decisión comercial.</span>
             </li>
             <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Pruebas de conceptos, precios, A/B y piezas gráficas</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Exportación de reportes en PDF y CSV</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Recargas prepago si necesitas estudios extra</span>
+              <svg class="ico-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Voz directa en los planes:</strong> tu feedback nos ayuda a definir el esquema de precios y volumen más útil.</span>
             </li>
           </ul>
 
-          <div class="tier-cta">
-            <button type="button" class="btn btn-secondary btn-full" data-open-modal="starter">
-              Unirme a la lista (Starter) →
+          <div class="urgent-box">
+            <div>
+              <span class="mono urgent-label">¿TIENES UNA DECISIÓN URGENTE HOY?</span>
+              <p class="sub" style="margin-top: 4px; font-size: 14.5px;">
+                También hacemos estudios acompañados (<strong>Full Service</strong>) con entrega en días.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-modal="full-service">
+              Solicitar estudio acompañado →
             </button>
           </div>
-        </article>
+        </div>
 
-        <!-- TIER 2: EQUIPOS PRO (DESTACADO) -->
-        <article class="card card-lg card-highlight tier-card">
-          <div class="tier-head">
-            <span class="mono tier-label">EQUIPOS PRO</span>
-            <span class="pill pill-brand">Lista de espera · Más elegido</span>
+        <!-- COLUMNA DERECHA: FORMULARIO DIRECTO DE WAITLIST -->
+        <div class="card card-lg card-highlight waitlist-card">
+          <div class="waitlist-card-head">
+            <span class="mono tier-label">ACCESO ANTICIPADO</span>
+            <span class="pill pill-ok">Cupos abiertos</span>
           </div>
+          <h2 class="waitlist-form-title">Reserva tu cupo</h2>
+          <p class="sub" style="margin-top: 6px; font-size: 14.5px;">
+            Te respondemos en menos de 48 horas hábiles para activar tu acceso.
+          </p>
 
-          <div class="price-block">
-            <div
-              class="price-display"
-              data-price-cop-mensual="$490.000"
-              data-price-cop-anual="$392.000"
-              data-price-usd-mensual="US$125"
-              data-price-usd-anual="US$100"
-            >
-              $490.000
+          <form id="waitlistForm" class="wl-form">
+            <div class="wl-row">
+              <label class="wl-field">
+                <span>Nombre y apellido</span>
+                <input type="text" name="nombre" required placeholder="Ej. Catalina Rojas" />
+              </label>
+              <label class="wl-field">
+                <span>Correo corporativo</span>
+                <input type="email" name="email" required placeholder="nombre@empresa.com" />
+              </label>
             </div>
-            <div
-              class="price-unit mono"
-              data-unit-cop-mensual="COP / mes · hasta 5 usuarios (+ IVA)"
-              data-unit-cop-anual="COP / mes (anual) · hasta 5 usuarios (+ IVA)"
-              data-unit-usd-mensual="USD / mes · hasta 5 usuarios"
-              data-unit-usd-anual="USD / mes (anual) · hasta 5 usuarios"
-            >
-              COP / mes · hasta 5 usuarios (+ IVA)
+
+            <div class="wl-row">
+              <label class="wl-field">
+                <span>Empresa</span>
+                <input type="text" name="empresa" required placeholder="Agencia / Constructora / Marca" />
+              </label>
+              <label class="wl-field">
+                <span>¿Cómo prefieres pagar?</span>
+                <select name="modalidad_preferida">
+                  <option value="Pago por estudio puntual">Pago por estudio puntual</option>
+                  <option value="Plan mensual individual">Plan mensual individual</option>
+                  <option value="Plan mensual para equipo / agencia">Plan mensual para equipo / agencia</option>
+                  <option value="Estudio acompañado (Full Service)">Estudio acompañado (Full Service)</option>
+                </select>
+              </label>
             </div>
-            <p
-              class="price-anchor"
-              data-price-cop-mensual="~$98.000 COP por usuario al mes · tarifa fundadora"
-              data-price-cop-anual="~$78.400 COP por usuario al mes · tarifa fundadora"
-              data-price-usd-mensual="~US$25 por usuario al mes · tarifa fundadora"
-              data-price-usd-anual="~US$20 por usuario al mes · tarifa fundadora"
-            >
-              ~$98.000 COP por usuario al mes · tarifa fundadora
+
+            <label class="wl-field">
+              <span>¿Qué decisión probarías primero? <span class="opt">(opcional)</span></span>
+              <textarea
+                name="feedback"
+                rows="3"
+                placeholder="Ej. Pre-testear 3 conceptos de campaña, validar un precio o evaluar un proyecto de vivienda."
+              ></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Unirme a la lista de espera →
+            </button>
+
+            <p class="wl-note">
+              Sin cobros ni tarjeta. Tratamos tus datos conforme a nuestra
+              <a href="/privacidad/">política de privacidad (Ley 1581)</a>.
             </p>
-          </div>
+          </form>
 
-          <p class="sub">
-            Para agencias, constructoras y equipos que prueban campañas, precios y proyectos cada semana.
-          </p>
-
-          <ul class="bullets">
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Todo lo de Starter, para <strong>hasta 5 usuarios</strong></span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Hasta 35 estudios / mes</strong> (3.500 respuestas)</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Módulo especializado para <strong>Constructoras y vivienda</strong></span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Validación cruzada con múltiples modelos de IA</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Calibración con tus propios datos + sesión inicial de onboarding</span>
-            </li>
-          </ul>
-
-          <div class="tier-cta">
-            <button type="button" class="btn btn-primary btn-full" data-open-modal="pro">
-              Reservar tarifa fundadora →
-            </button>
-          </div>
-        </article>
-
-        <!-- TIER 3: FULL SERVICE -->
-        <article class="card card-lg tier-card">
-          <div class="tier-head">
-            <span class="mono tier-label">FULL SERVICE</span>
-            <span class="pill pill-ok">Disponible hoy</span>
-          </div>
-
-          <div class="price-block">
-            <div
-              class="price-display price-muted"
-              data-price-cop-mensual="Desde $2,5 M"
-              data-price-cop-anual="Desde $2,5 M"
-              data-price-usd-mensual="Desde US$650"
-              data-price-usd-anual="Desde US$650"
-            >
-              Desde $2,5 M
-            </div>
-            <div
-              class="price-unit mono"
-              data-unit-cop-mensual="COP / estudio (+ IVA) · o plan corporativo"
-              data-unit-cop-anual="COP / estudio (+ IVA) · o plan corporativo"
-              data-unit-usd-mensual="USD / estudio · o plan corporativo"
-              data-unit-usd-anual="USD / estudio · o plan corporativo"
-            >
-              COP / estudio (+ IVA) · o plan corporativo
+          <div id="waitlistSuccess" class="wl-success" hidden>
+            <div class="pill pill-ok">Registro listo</div>
+            <h3>Gracias por sumarte a la lista de espera.</h3>
+            <p class="sub">
+              Prellenamos tu registro para enviarlo directo a <code>hola@muestral.co</code> y priorizar tu cupo con tarifa fundadora.
+            </p>
+            <div class="wl-success-actions">
+              <a id="waitlistMailto" href="mailto:hola@muestral.co" class="btn btn-primary">
+                Confirmar registro por correo →
+              </a>
+              <button type="button" class="btn btn-secondary" id="waitlistResetBtn">
+                Editar datos
+              </button>
             </div>
           </div>
-
-          <p class="sub">
-            Estudios llave en mano para lanzamientos, proyectos inmobiliarios y decisiones de alta inversión.
-          </p>
-
-          <ul class="bullets">
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Diseño y ejecución acompañados por nuestro equipo</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Muestras ampliadas y validación cruzada completa</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Validación híbrida con pauta real o bases propias (Ley 1581)</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Reporte ejecutivo y presentación a tu comité</span>
-            </li>
-            <li>
-              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Opción de plan corporativo o para agencias de alto volumen</span>
-            </li>
-          </ul>
-
-          <div class="tier-cta">
-            <button type="button" class="btn btn-secondary btn-full" data-open-modal="full-service">
-              Solicitar propuesta hoy
-            </button>
-          </div>
-        </article>
-      </div>
-
-      <!-- PAGO ÚNICO SIN SUSCRIPCIÓN -->
-      <section class="card ondemand-strip">
-        <div class="ondemand-copy">
-          <div class="ondemand-head">
-            <span class="mono tier-label">PAGO ÚNICO · LISTA DE ESPERA</span>
-            <span class="pill pill-brand">100 % abonable al primer mes</span>
-          </div>
-          <h3>¿Solo quieres probar un estudio?
-            <span
-              class="accent"
-              data-price-cop-mensual="$59.000 COP"
-              data-price-cop-anual="$59.000 COP"
-              data-price-usd-mensual="US$15"
-              data-price-usd-anual="US$15"
-            >$59.000 COP</span>
-            <span class="ondemand-iva mono" data-unit-cop-mensual="+ IVA" data-unit-cop-anual="+ IVA" data-unit-usd-mensual="pago único" data-unit-usd-anual="pago único">+ IVA</span>
-          </h3>
-          <p class="sub" style="margin-top: 6px;">
-            1 estudio completo (hasta 300 respuestas) en cualquier ciudad de Colombia, con reporte exportable en minutos.
-          </p>
         </div>
-        <button type="button" class="btn btn-secondary" data-open-modal="puntual">
-          Reservar estudio piloto →
-        </button>
-      </section>
+      </div>
     </div>
   </section>
 
@@ -319,148 +159,93 @@ const faqs = [
 </BaseLayout>
 
 <script>
-  let billing: 'mensual' | 'anual' = 'mensual';
-  let currency: 'cop' | 'usd' = 'cop';
+  const wlForm = document.getElementById('waitlistForm') as HTMLFormElement | null;
+  const wlSuccess = document.getElementById('waitlistSuccess');
+  const wlMailto = document.getElementById('waitlistMailto') as HTMLAnchorElement | null;
+  const wlReset = document.getElementById('waitlistResetBtn');
 
-  const billingBtns = document.querySelectorAll<HTMLButtonElement>('[data-billing]');
-  const currencyBtns = document.querySelectorAll<HTMLButtonElement>('[data-currency]');
-  const priceEls = document.querySelectorAll<HTMLElement>('[data-price-cop-mensual]');
-  const unitEls = document.querySelectorAll<HTMLElement>('[data-unit-cop-mensual]');
+  wlForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!wlForm || !wlSuccess) return;
+    const data = new FormData(wlForm);
+    const nombre = String(data.get('nombre') || '');
+    const email = String(data.get('email') || '');
+    const empresa = String(data.get('empresa') || '');
+    const modalidad = String(data.get('modalidad_preferida') || '');
+    const feedback = String(data.get('feedback') || '').trim() || '(Sin comentario adicional)';
 
-  function renderPrices() {
-    const key = `${currency}-${billing}`;
-    priceEls.forEach((el) => {
-      const val = el.getAttribute(`data-price-${key}`);
-      if (val) el.textContent = val;
-    });
-    unitEls.forEach((el) => {
-      const val = el.getAttribute(`data-unit-${key}`);
-      if (val) el.textContent = val;
-    });
-  }
+    const subject = encodeURIComponent(`[Muestral · Lista de espera] ${empresa} — ${nombre}`);
+    const body = encodeURIComponent(
+      `Solicitud: Lista de espera / Acceso anticipado\nNombre: ${nombre}\nCorreo: ${email}\nEmpresa: ${empresa}\nModalidad preferida: ${modalidad}\n\nQué probaría primero / feedback:\n${feedback}`
+    );
 
-  billingBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      billing = (btn.dataset.billing as 'mensual' | 'anual') || 'mensual';
-      billingBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      renderPrices();
-    });
+    if (wlMailto) {
+      wlMailto.href = `mailto:hola@muestral.co?subject=${subject}&body=${body}`;
+    }
+    wlForm.hidden = true;
+    wlSuccess.hidden = false;
   });
 
-  currencyBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currency = (btn.dataset.currency as 'cop' | 'usd') || 'cop';
-      currencyBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      renderPrices();
-    });
+  wlReset?.addEventListener('click', () => {
+    if (!wlForm || !wlSuccess) return;
+    wlSuccess.hidden = true;
+    wlForm.hidden = false;
   });
 </script>
 
 <style>
-  .pricing-toolbar {
-    margin-top: 28px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
+  .waitlist-hero {
+    padding-bottom: 72px;
   }
 
-  .segmented {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    gap: 4px;
+  .waitlist-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 44px;
+    align-items: start;
+    margin-top: 8px;
   }
 
-  .seg-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.15s ease, color 0.15s ease;
+  .waitlist-copy h1 {
+    max-width: 15ch;
   }
 
-  .seg-btn:hover {
-    color: var(--ink);
-  }
-
-  .seg-btn.is-active {
-    background: var(--brand);
-    color: #ffffff;
-  }
-
-  .seg-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 2px 6px;
-    border-radius: 999px;
-    background: var(--ok-soft);
-    color: var(--ok);
-  }
-
-  .seg-btn.is-active .seg-badge {
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-  }
-
-  .waitlist-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    background: var(--warm);
-    border: 1px solid #e2d9c8;
-    padding: 28px 32px;
-  }
-
-  .waitlist-copy {
-    max-width: 62ch;
-  }
-
-  .waitlist-banner h2 {
-    font-size: clamp(24px, 2.6vw, 30px);
-  }
-
-  .waitlist-actions {
-    flex-shrink: 0;
-  }
-
-  .pricing-grid {
-    align-items: stretch;
-  }
-
-  .tier-card {
-    display: flex;
-    flex-direction: column;
+  .waitlist-bullets {
+    margin-top: 26px;
     gap: 14px;
   }
 
-  .tier-head {
+  .urgent-box {
+    margin-top: 30px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .urgent-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--subtle);
+    display: block;
+  }
+
+  .waitlist-card {
+    background: #ffffff;
+  }
+
+  .waitlist-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
+    margin-bottom: 10px;
   }
 
   .tier-label {
@@ -469,73 +254,92 @@ const faqs = [
     color: var(--subtle);
   }
 
-  .price-block {
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
+  .waitlist-form-title {
+    font-size: 28px;
   }
 
-  .price-display {
-    font-family: var(--serif);
-    font-size: clamp(30px, 3vw, 40px);
-    font-weight: 500;
-    color: var(--brand);
-    line-height: 1.1;
-    margin-top: 2px;
-    font-variant-numeric: tabular-nums;
+  .wl-form {
+    margin-top: 20px;
+    display: grid;
+    gap: 14px;
   }
 
-  .price-muted {
+  .wl-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .wl-field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .wl-field span {
+    font-size: 12.5px;
+    font-weight: 600;
     color: var(--ink);
   }
 
-  .price-unit {
-    margin-top: 6px;
+  .wl-field .opt {
+    font-weight: 400;
+    color: var(--subtle);
+  }
+
+  .wl-field input,
+  .wl-field select,
+  .wl-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    background: #ffffff;
+  }
+
+  .wl-field input:focus,
+  .wl-field select:focus,
+  .wl-field textarea:focus {
+    outline: 2px solid var(--brand-soft);
+    border-color: var(--brand);
+  }
+
+  .wl-note {
     font-size: 12px;
     color: var(--subtle);
+    line-height: 1.5;
   }
 
-  .price-anchor {
-    margin-top: 8px;
-    font-size: 12.5px;
+  .wl-note a {
     color: var(--brand);
-    background: var(--brand-soft);
-    padding: 6px 10px;
-    border-radius: 8px;
-    line-height: 1.45;
   }
 
-  .tier-cta {
-    margin-top: auto;
-    padding-top: 20px;
+  .wl-success {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+    justify-items: start;
   }
 
-  .ondemand-strip {
+  .wl-success-actions {
+    margin-top: 6px;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    background: var(--tint);
-    border-color: #c8dce0;
-    padding: 24px 28px;
-  }
-
-  .ondemand-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: 10px;
-    margin-bottom: 8px;
   }
 
-  .ondemand-iva {
-    font-size: 12.5px;
-    color: var(--subtle);
-    font-weight: 400;
-    margin-left: 4px;
+  @media (max-width: 920px) {
+    .waitlist-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
   }
 
-  .ondemand-copy {
-    max-width: 68ch;
+  @media (max-width: 560px) {
+    .wl-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>
