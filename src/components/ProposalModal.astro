@@ -71,15 +71,14 @@
     </form>
 
     <div id="modalSuccess" class="modal-success" hidden>
-      <div class="pill pill-ok">Solicitud lista</div>
-      <h3>Gracias. Ya preparamos tu resumen.</h3>
+      <div class="pill pill-ok">Resumen preparado</div>
+      <h3>Listo. Solo confirma el envío desde tu correo.</h3>
       <p>
-        En esta maqueta estática aún no hay backend conectado; puedes enviarlo en un clic a
-        <code>hola@muestral.co</code> o conectar este formulario a un endpoint de Cloudflare Pages Functions.
+        Prellenamos tu solicitud para enviarla directo a <code>hola@muestral.co</code> y responderte en menos de 24 horas hábiles.
       </p>
       <div class="success-actions">
         <a id="mailtoFallback" href="mailto:hola@muestral.co" class="btn btn-primary">
-          Abrir correo prellenado →
+          Enviar correo a hola@muestral.co →
         </a>
         <button type="button" class="btn btn-secondary" id="resetModalBtn">Cerrar</button>
       </div>
@@ -106,16 +105,49 @@
     form.hidden = false;
     successBox.hidden = true;
 
-    const isSelf = mode === 'self-service';
-    if (modeInput) modeInput.value = isSelf ? 'Self-Service (Lista de espera)' : 'Full Service';
-    if (kicker) kicker.textContent = isSelf ? 'Próximamente · Lista de espera' : 'Estudio acompañado · Colombia';
-    if (title) title.textContent = isSelf ? 'Unirme a la lista de espera Self-Service' : 'Solicitar una propuesta';
-    if (sub) {
-      sub.textContent = isSelf
-        ? 'Te damos acceso prioritario apenas abramos la plataforma de autoservicio para equipos en Colombia.'
-        : 'Cuéntanos qué decisión necesitas evaluar y te respondemos con alcance, tiempos, muestra recomendada y límites claros.';
-    }
-    if (submitBtn) submitBtn.textContent = isSelf ? 'Registrarme en la lista de espera' : 'Enviar solicitud';
+    const modos: Record<string, { label: string; kicker: string; title: string; sub: string; btn: string }> = {
+      starter: {
+        label: 'Plataforma Starter ($119k COP/mes)',
+        kicker: 'Plataforma · Plan Starter',
+        title: 'Activar plan Starter',
+        sub: 'Te habilitamos tu espacio en app.muestral.co con Audiencias y Bolsillo ilimitados (65 ciudades · 3.112 barrios) y hasta 10 estudios/mes (1.000 respuestas en Gemini 3.1 Pro).',
+        btn: 'Solicitar activación Starter',
+      },
+      pro: {
+        label: 'Plataforma Equipos Pro ($490k COP/mes · 5 usuarios)',
+        kicker: 'Plataforma · Tarifa Fundadora',
+        title: 'Activar Equipos Pro',
+        sub: 'Incluye hasta 5 usuarios, 35 estudios/mes (3.500 respuestas con Gemini + Claude), módulo Constructoras, PPI++ y onboarding metodológico.',
+        btn: 'Solicitar activación Pro',
+      },
+      puntual: {
+        label: 'Estudio Pago Único ($59k COP · 300 respuestas)',
+        kicker: 'Pago único · Sin suscripción',
+        title: 'Correr 1 estudio puntual',
+        sub: 'Incluye hasta 300 respuestas sintéticas (ej. 100 hogares × 3 corridas) con Gemini 3.1 Pro incluido. Si pasas a un plan mensual ese mes, te abonamos el 100 %.',
+        btn: 'Solicitar estudio puntual',
+      },
+      'self-service': {
+        label: 'Plataforma Self-Service (Acceso anticipado)',
+        kicker: 'Plataforma · Acceso anticipado',
+        title: 'Solicitar acceso a la plataforma',
+        sub: 'Te habilitamos acceso a app.muestral.co con tarifa fundadora para equipos en Colombia.',
+        btn: 'Solicitar acceso',
+      },
+      'full-service': {
+        label: 'Full Service / Enterprise (desde $2,5 M COP)',
+        kicker: 'Estudio acompañado · Colombia',
+        title: 'Solicitar una propuesta cerrada',
+        sub: 'Cuéntanos qué decisión necesitas evaluar y te respondemos con alcance, tiempos, muestra recomendada y límites claros.',
+        btn: 'Enviar solicitud',
+      },
+    };
+    const cfg = modos[mode] ?? modos['full-service'];
+    if (modeInput) modeInput.value = cfg.label;
+    if (kicker) kicker.textContent = cfg.kicker;
+    if (title) title.textContent = cfg.title;
+    if (sub) sub.textContent = cfg.sub;
+    if (submitBtn) submitBtn.textContent = cfg.btn;
     if (industry && industrySelect) {
       industrySelect.value = industry;
     }

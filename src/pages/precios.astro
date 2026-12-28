@@ -5,26 +5,31 @@ import FaqSection from '../components/FaqSection.astro';
 
 const faqs = [
   {
-    question: '¿Cómo se define el valor de un estudio Full Service en Muestral?',
+    question: '¿Tengo que traer mis propias cuentas o API keys de Google, OpenAI o Anthropic?',
     answer:
-      'Depende de tres variables concretas: la complejidad de la decisión (número de alternativas o estímulos a contrastar), la cobertura geográfica en Colombia (Bogotá y Cundinamarca con validación vigente vs. calibración a medida en otras ciudades) y si se requiere capa determinística de capacidad de pago además de entrevistas/encuestas abiertas sintéticas.',
+      'No. Todos los planes de Muestral son 100 % gestionados: incluyen los modelos de IA (Gemini 3.1 Pro y, en Pro/Enterprise, triangulación multi-modelo con Claude), el cómputo, los microdatos oficiales del DANE y las actualizaciones de mercado. Nunca pagas tokens por aparte ni administras cuotas de nube.',
   },
   {
-    question: '¿Cuánto ahorra un pre-test con Muestral frente a un estudio tradicional en Colombia?',
+    question: '¿Cómo funcionan los estudios y respuestas incluidos en cada plan?',
     answer:
-      'Un estudio cualitativo o cuantitativo tradicional en Colombia suele tomar entre 2 y 6 semanas y requerir inversión alta en reclutamiento de participantes. Muestral entrega señales en rangos en días para filtrar primero las opciones débiles y concentrar tu presupuesto de campo únicamente en la alternativa finalista.',
+      'La exploración de audiencias, filtros en 65 ciudades y 3.112 barrios y el cálculo determinista de bolsillo (DANE EM/ECV 2025 + motor fiscal 2026 + arriendos) son ilimitados dentro de tu plan. Tu cupo mensual de respuestas sintéticas se adapta a cómo prefieras trabajar: puedes correr estudios rápidos exploratorios (50–100 hogares × 1 corrida) o estudios rigurosos multi-corrida (100–150 hogares × 3 corridas) desde la misma bolsa.',
   },
   {
-    question: '¿Cuándo estará disponible el plan Self-Service con suscripción mensual?',
+    question: '¿Puedo probar con un solo estudio sin suscripción mensual?',
     answer:
-      'Actualmente estamos empaquetando el motor con controles automáticos de sesgo para equipos de constructoras, agencias de publicidad y marketing y producto. Quienes se registran en la lista de espera reciben acceso prioritario y condiciones preferenciales de lanzamiento.',
+      'Sí. Puedes contratar un Estudio Pago Único por $59.000 COP (US$15) con hasta 300 respuestas sintéticas (ej. 100 hogares × 3 corridas en cualquier ciudad de Colombia, modelos de IA incluidos). Si decides pasar a Starter o Equipos Pro ese mismo mes, te abonamos el 100 % al primer mes.',
+  },
+  {
+    question: '¿Cómo se compara Muestral frente a plataformas locales, globales y campo tradicional?',
+    answer:
+      'Un estudio tradicional en Colombia cuesta entre $6 M y $60 M+ COP y toma de 2 a 6 semanas; las plataformas globales cobran alrededor de US$199 por usuario/mes sin microdatos ni estratos de Colombia; y las herramientas locales económicas no incluyen microdatos reales del DANE ni motor financiero determinista. Muestral combina rigor estadístico colombiano con precios accesibles en COP.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Precios y modalidades de estudio en Colombia | Muestral"
-  description="Conoce las modalidades de Muestral en Colombia: estudios acompañados Full Service (cotización según alcance y decisión) y lista de espera Self-Service, con comparativa de entregables y tiempos."
+  title="Precios y planes de audiencias sintéticas en Colombia | Muestral"
+  description="Planes transparentes en COP y USD con modelos de IA incluidos (sin API keys): Estudio pago único $59.000 COP, Starter $119.000 COP/mes, Equipos Pro $490.000 COP/mes (5 usuarios) y Full Service desde $2,5 M COP."
   canonicalPath="/precios/"
 >
   <section class="page-hero">
@@ -32,150 +37,411 @@ const faqs = [
       <nav class="breadcrumbs" aria-label="Ruta de navegación">
         <a href="/">Inicio</a>
         <span>/</span>
-        <span>Precios y modalidades</span>
+        <span>Precios y planes</span>
       </nav>
-      <div class="kicker">Modalidades y alcance · Colombia</div>
-      <h1>Empieza con un estudio acompañado y paga solo por la decisión que necesitas validar.</h1>
+      <div class="kicker">Precios transparentes · Colombia 2026</div>
+      <h1>Rigor estadístico colombiano a una fracción del campo tradicional.</h1>
       <p class="intro">
-        Hoy operamos mediante estudios acompañados (<em>Full Service</em>) cotizados según alcance y
-        cobertura en Colombia para garantizar rigor metodológico. La plataforma <em>Self-Service</em>
-        por suscripción está en preparación.
+        Empieza con un estudio puntual desde <strong>$59.000 COP</strong> o activa tu equipo con acceso
+        ilimitado a microdatos del DANE (<strong>65 ciudades · 103.600 hogares · 3.112 barrios</strong>)
+        y <strong>modelos de IA incluidos</strong>. Sin API keys propias ni cobros ocultos por token.
       </p>
+
+      <div class="pricing-toolbar" role="region" aria-label="Controles de visualización de precios">
+        <div class="segmented" role="group" aria-label="Periodicidad de facturación">
+          <button type="button" class="seg-btn is-active" data-billing="mensual" aria-pressed="true">
+            Mensual
+          </button>
+          <button type="button" class="seg-btn" data-billing="anual" aria-pressed="false">
+            Anual <span class="seg-badge">-20%</span>
+          </button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Moneda de visualización">
+          <button type="button" class="seg-btn is-active" data-currency="cop" aria-pressed="true">
+            COP
+          </button>
+          <button type="button" class="seg-btn" data-currency="usd" aria-pressed="false">
+            USD
+          </button>
+        </div>
+
+        <span class="pill pill-brand toolbar-pill">
+          Modelos Gemini + Claude incluidos · Sin API keys
+        </span>
+      </div>
     </div>
   </section>
 
   <section class="section section-sm">
     <div class="wrap stack">
-      <AnswerBox
-        label="Cómo cotizamos en Muestral"
-        summary="En la etapa actual de Muestral, cada estudio Full Service se cotiza a medida según el número de alternativas a contrastar, el nivel de modelado determinístico sobre microdatos del DANE y las ciudades requeridas en Colombia. Entregamos propuesta cerrada con alcance, cronograma en días y límites declarados antes de iniciar."
-      />
-
-      <!-- TIER CARDS -->
-      <div class="grid-2">
-        <article class="card card-lg card-highlight tier-card">
-          <div class="tier-head">
-            <span class="mono tier-label">FULL SERVICE · POR ESTUDIO</span>
-            <span class="pill pill-ok">Disponible hoy</span>
+      <!-- PUERTA DE ENTRADA SIN SUSCRIPCIÓN (DESTACADA ARRIBA O COMPACTA) -->
+      <section class="card ondemand-strip">
+        <div class="ondemand-copy">
+          <div class="ondemand-head">
+            <span class="mono tier-label">PAGO ÚNICO · SIN SUSCRIPCIÓN</span>
+            <span class="pill pill-brand">100 % abonable a tu primer mes</span>
           </div>
-          <div class="price-display">Cotización según alcance</div>
+          <h3>Prueba con 1 estudio completo por
+            <span
+              class="accent"
+              data-price-cop-mensual="$59.000 COP"
+              data-price-cop-anual="$59.000 COP"
+              data-price-usd-mensual="US$15"
+              data-price-usd-anual="US$15"
+            >$59.000 COP</span>
+            <span class="ondemand-iva mono" data-unit-cop-mensual="+ IVA" data-unit-cop-anual="+ IVA" data-unit-usd-mensual="pago único" data-unit-usd-anual="pago único">+ IVA</span>
+          </h3>
+          <p class="sub" style="margin-top: 6px;">
+            Incluye <strong>hasta 300 respuestas sintéticas</strong> (ej. 100 hogares × 3 corridas o 300 × 1) en
+            cualquier ciudad o barrio de Colombia, modelo <strong>Gemini 3.1 Pro incluido</strong>, diagnóstico
+            Anti-Pew, deal-breakers (NCA) y exportación PDF/CSV.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-modal="puntual">
+          Correr 1 estudio puntual →
+        </button>
+      </section>
+
+      <!-- TIER CARDS (3 PLANES) -->
+      <div class="grid-3 pricing-grid">
+        <!-- TIER 1: STARTER -->
+        <article class="card card-lg tier-card">
+          <div class="tier-head">
+            <span class="mono tier-label">PLATAFORMA · STARTER</span>
+            <span class="pill">1 usuario</span>
+          </div>
+
+          <div class="price-block">
+            <div
+              class="price-display price-muted"
+              data-price-cop-mensual="$119.000"
+              data-price-cop-anual="$95.000"
+              data-price-usd-mensual="US$29"
+              data-price-usd-anual="US$23"
+            >
+              $119.000
+            </div>
+            <div
+              class="price-unit mono"
+              data-unit-cop-mensual="COP / mes + IVA"
+              data-unit-cop-anual="COP / mes (facturado anual) + IVA"
+              data-unit-usd-mensual="USD / mes"
+              data-unit-usd-anual="USD / mes (facturado anual)"
+            >
+              COP / mes + IVA
+            </div>
+          </div>
+
           <p class="sub">
-            Ideal para <strong>constructoras</strong> (proyectos VIS/No VIS, cuota inicial, precios
-            por m²) y <strong>agencias de publicidad y marketing</strong> (pitches y pre-test de
-            campañas en días).
+            Para emprendedores, consultores y marcas que quieren validar ideas, precios y mensajes cada mes
+            con datos reales de Colombia.
           </p>
 
           <ul class="bullets">
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Diseño Backward</strong> con el equipo de metodología de Muestral.</span>
+              <span><strong>Audiencias y Bolsillo ilimitados</strong> en <strong>65 ciudades y 3.112 barrios</strong> (103.600 hogares DANE).</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Configuración de muestra local en Bogotá y principales ciudades de Colombia.</span>
+              <span><strong>Hasta 10 estudios / mes</strong> (bolsa de <strong>1.000 respuestas sintéticas</strong>: rápidas ×1 o rigurosas ×3).</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Simulación de escenarios A/B, encuestas abiertas y clasificación independiente de objeciones.</span>
+              <span><strong>Modelo Gemini 3.1 Pro incluido</strong> (sin API keys ni gastos aparte en nube).</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Entregable ejecutivo en rangos + sesión de trabajo + diseño de prueba mínima en campo.</span>
+              <span>Plantillas A/B, Pre-test creativo (con imágenes/PDF), Test de oferta, <strong>Anti-Pew</strong> y <strong>deal-breakers (NCA)</strong>.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Exportación HTML, PDF y CSV + recarga prepago si necesitas más estudios ese mes.</span>
             </li>
           </ul>
 
           <div class="tier-cta">
-            <button type="button" class="btn btn-primary btn-full" data-open-modal="full-service">
-              Solicitar propuesta cerrada
+            <button type="button" class="btn btn-secondary btn-full" data-open-modal="starter">
+              Empezar con Starter →
             </button>
           </div>
         </article>
 
-        <article class="card card-lg tier-card">
+        <!-- TIER 2: EQUIPOS PRO (DESTACADO) -->
+        <article class="card card-lg card-highlight tier-card">
           <div class="tier-head">
-            <span class="mono tier-label">SELF-SERVICE · PLATAFORMA</span>
-            <span class="pill">Próximamente · Lista de espera</span>
+            <span class="mono tier-label">PLATAFORMA · EQUIPOS PRO</span>
+            <span class="pill pill-ok">Más elegido · Fundador</span>
           </div>
-          <div class="price-display price-muted">Planes mensuales en COP</div>
+
+          <div class="price-block">
+            <div
+              class="price-display"
+              data-price-cop-mensual="$490.000"
+              data-price-cop-anual="$392.000"
+              data-price-usd-mensual="US$125"
+              data-price-usd-anual="US$100"
+            >
+              $490.000
+            </div>
+            <div
+              class="price-unit mono"
+              data-unit-cop-mensual="COP / mes · hasta 5 usuarios (+ IVA)"
+              data-unit-cop-anual="COP / mes (anual) · hasta 5 usuarios (+ IVA)"
+              data-unit-usd-mensual="USD / mes · hasta 5 usuarios"
+              data-unit-usd-anual="USD / mes (anual) · hasta 5 usuarios"
+            >
+              COP / mes · hasta 5 usuarios (+ IVA)
+            </div>
+            <p
+              class="price-anchor"
+              data-price-cop-mensual="~$98.000 COP (~US$25) por usuario/mes · vs. US$199 por usuario en plataformas globales."
+              data-price-cop-anual="~$78.400 COP (~US$20) por usuario/mes · vs. US$199 por usuario en plataformas globales."
+              data-price-usd-mensual="~US$25 por usuario/mes · vs. US$199 por usuario/mes en plataformas globales sin datos de Colombia."
+              data-price-usd-anual="~US$20 por usuario/mes · vs. US$199 por usuario/mes en plataformas globales sin datos de Colombia."
+            >
+              ~$98.000 COP (~US$25) por usuario/mes · vs. US$199 por usuario en plataformas globales.
+            </p>
+          </div>
+
           <p class="sub">
-            Pensado para equipos que necesitan correr pre-tests recurrentes cada semana (agencias,
-            equipos de mercadeo, producto e innovación en Colombia).
+            Para <strong>agencias de publicidad, constructoras y equipos de producto/mercadeo</strong>
+            que prueban campañas, precios y proyectos cada semana.
           </p>
 
           <ul class="bullets">
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Acceso directo a audiencias calibradas al contexto colombiano (estratos 1–6).</span>
+              <span><strong>Hasta 5 usuarios</strong> + acceso ilimitado a <strong>Audiencias, Bolsillo y módulo Constructoras</strong> (arriendos Aptología + embudo VIS/No VIS).</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Controles automáticos anti-sesgo de complacencia y tope de selección múltiple.</span>
+              <span><strong>Hasta 35 estudios / mes</strong> (bolsa flexible de <strong>3.500 respuestas sintéticas/mes</strong>).</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Exportación ejecutiva en HTML, PDF y CSV para presentaciones a clientes o comités.</span>
+              <span><strong>Triangulación Multi-Modelo incluida (Gemini + Claude)</strong> para auditar divergencia en decisiones clave.</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Acceso prioritario y tarifa fundadora para los primeros equipos registrados.</span>
+              <span><strong>Calibración Híbrida PPI++</strong> con tus propias encuestas/leads + pre-test visual de anuncios y PDFs.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Tarifa fundadora bloqueada + sesión inicial de onboarding metodológico con tu equipo.</span>
             </li>
           </ul>
 
           <div class="tier-cta">
-            <button type="button" class="btn btn-secondary btn-full" data-open-modal="self-service">
-              Unirme a la lista de espera →
+            <button type="button" class="btn btn-primary btn-full" data-open-modal="pro">
+              Activar Equipos Pro →
+            </button>
+          </div>
+        </article>
+
+        <!-- TIER 3: FULL SERVICE / ENTERPRISE -->
+        <article class="card card-lg tier-card">
+          <div class="tier-head">
+            <span class="mono tier-label">FULL SERVICE · ENTERPRISE</span>
+            <span class="pill pill-brand">Acompañado</span>
+          </div>
+
+          <div class="price-block">
+            <div
+              class="price-display price-muted"
+              data-price-cop-mensual="Desde $2,5 M"
+              data-price-cop-anual="Desde $2,5 M"
+              data-price-usd-mensual="Desde US$650"
+              data-price-usd-anual="Desde US$650"
+            >
+              Desde $2,5 M
+            </div>
+            <div
+              class="price-unit mono"
+              data-unit-cop-mensual="COP / estudio (+ IVA) · o plan agencia $1,19 M/mes"
+              data-unit-cop-anual="COP / estudio (+ IVA) · o plan agencia anual"
+              data-unit-usd-mensual="USD / estudio · o plan agencia US$299/mes"
+              data-unit-usd-anual="USD / estudio · o plan agencia anual"
+            >
+              COP / estudio (+ IVA) · o plan agencia $1,19 M/mes
+            </div>
+          </div>
+
+          <p class="sub">
+            Para <strong>constructoras, bancos, CPG y agencias de alto volumen</strong> que requieren
+            acompañamiento metodológico llave en mano o hasta 10.000 respuestas/mes.
+          </p>
+
+          <ul class="bullets">
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Diseño Backward acompañado</strong> por el equipo de metodología de Muestral.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Muestras grandes (<strong>300–500 hogares × 3 corridas</strong>) + <strong>Triangulación Multi-Modelo obligatoria</strong>.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>Validación híbrida:</strong> calibración PPI++ con tus leads/encuestas o prueba <em>Fake Door</em> en Meta.</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Integración de datos privados anonimizados bajo <strong>Ley 1581</strong> (sin entrenar modelos de terceros).</span>
+            </li>
+            <li>
+              <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Entregable ejecutivo en rangos + sesión con comité + opción de <strong>Plan Agencia (10 usuarios · 10.000 resp./mes)</strong>.</span>
+            </li>
+          </ul>
+
+          <div class="tier-cta">
+            <button type="button" class="btn btn-secondary btn-full" data-open-modal="full-service">
+              Solicitar propuesta cerrada
             </button>
           </div>
         </article>
       </div>
 
-      <!-- SCOPE COMPARISON TABLE -->
+      <AnswerBox
+        label="Cómo se comparan estos precios con el mercado real"
+        summary="En Colombia, herramientas locales exploratorias cobran entre $75k y $1,2 M COP/mes con perfiles sintéticos sin microdatos del DANE ni motor financiero; plataformas globales como Minds o Articos cobran entre US$29 y US$199 por usuario/mes sin datos ni estratos colombianos; y el campo tradicional cuesta $6 M–$60 M+ COP. Muestral iguala el precio de entrada global (US$29 / $119k COP) y da 5 usuarios por $490k COP/mes con 103.600 hogares reales del DANE y modelos de IA incluidos."
+      />
+
+      <!-- COMPARATIVA VS ALTERNATIVAS EN COLOMBIA Y GLOBAL -->
       <section class="card card-lg">
-        <h2>Qué incluye cada formato de estudio</h2>
+        <h2>Cómo se ubica Muestral frente al mercado (2026)</h2>
         <p class="sub" style="margin-top: 8px;">
-          Comparación transparente de entregables, tiempos y nivel de acompañamiento.
+          Referencia objetiva de precio, volumen incluido y calibración local frente a alternativas en
+          Colombia, EE. UU./Europa y campo tradicional.
         </p>
 
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Entregable / Capacidad</th>
-                <th>Full Service (Hoy)</th>
-                <th>Self-Service (Próximamente)</th>
-                <th>Campo tradicional (Referencia)</th>
+                <th>Alternativa</th>
+                <th>Precio de referencia</th>
+                <th>Volumen típico</th>
+                <th>Calibración Colombia</th>
+                <th>Tiempo a señal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>Muestral · Starter / Pro</strong></td>
+                <td class="err-ok"><strong>$119k / $490k COP/mes</strong> <span class="muted-note">(Estudio único $59k · Pro = 5 usuarios)</span></td>
+                <td class="err-ok">10–35 estudios/mes (1.000–3.500 resp. en Gemini 3.1 Pro + Claude)</td>
+                <td class="err-ok">103.600 hogares DANE · 65 ciudades · 3.112 barrios + motor financiero</td>
+                <td class="err-ok">Minutos / horas</td>
+              </tr>
+              <tr>
+                <td><strong>Locales exploratorias</strong> <span class="muted-note">(Voxlabco, Claviata)</span></td>
+                <td>$75k – $1,2 M COP/mes</td>
+                <td>3 a 20 estudios o 6–120 focus groups/mes</td>
+                <td>Perfiles sintéticos / censos agregados (sin motor de bolsillo ni arriendos)</td>
+                <td>Horas</td>
+              </tr>
+              <tr>
+                <td><strong>Globales self-serve</strong> <span class="muted-note">(Minds, Articos, Ask Rally)</span></td>
+                <td>US$29 – US$199 / usuario / mes <span class="muted-note">(o US$0,12/resp.)</span></td>
+                <td>Hasta 5.000 resp./mes por asiento (en Pro)</td>
+                <td class="err-warn">Sin panel de microdatos ni estratos 1–6 de Colombia</td>
+                <td>Horas</td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise sintético</strong> <span class="muted-note">(IOTA, Synthetic Users, Evidenza)</span></td>
+                <td>US$12,5k – US$50k+ / año</td>
+                <td>Contratos anuales / pilotos corporativos</td>
+                <td>A medida por proyecto</td>
+                <td>1 a 4 semanas</td>
+              </tr>
+              <tr>
+                <td><strong>Campo tradicional Colombia</strong> <span class="muted-note">(focus groups / encuestas)</span></td>
+                <td>$6 M – $60 M+ COP / estudio</td>
+                <td>1 estudio con reclutamiento humano</td>
+                <td class="err-ok">Participantes humanos reales</td>
+                <td>2 a 6 semanas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sub" style="margin-top: 12px; font-size: 13.5px;">
+          ¿Quieres ver el detalle metodología por metodología? Lee nuestra
+          <a href="/comparativas/mejores-plataformas-audiencias-sinteticas-colombia/" style="color: var(--brand); font-weight: 500;">
+            comparativa completa de plataformas en Colombia →
+          </a>
+        </p>
+      </section>
+
+      <!-- TABLA DE CAPACIDADES POR PLAN -->
+      <section class="card card-lg">
+        <h2>Qué incluye cada plan de Muestral</h2>
+        <p class="sub" style="margin-top: 8px;">
+          Comparación transparente de cobertura, volumen de estudios, rigor metodológico y acompañamiento.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Capacidad / Entregable</th>
+                <th>Pago único ($59k)</th>
+                <th>Starter ($119k/mes)</th>
+                <th>Equipos Pro ($490k/mes)</th>
+                <th>Full Service (Desde $2,5 M)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Tiempo a primera señal</strong></td>
-                <td class="err-ok">Días</td>
-                <td class="err-ok">Horas / 1 día</td>
-                <td>2 a 6 semanas</td>
+                <td><strong>Usuarios incluidos</strong></td>
+                <td>1 usuario</td>
+                <td>1 usuario</td>
+                <td class="err-ok">Hasta 5 usuarios</td>
+                <td>Ilimitados (comité)</td>
               </tr>
               <tr>
-                <td><strong>Diseño Backward acompañado</strong></td>
+                <td><strong>Audiencias + Bolsillo (65 ciudades · 3.112 barrios)</strong></td>
+                <td>Para tu estudio</td>
+                <td class="err-ok">Ilimitado</td>
+                <td class="err-ok">Ilimitado + Constructoras</td>
+                <td class="err-ok">Ilimitado + cruces a medida</td>
+              </tr>
+              <tr>
+                <td><strong>Estudios / respuestas sintéticas</strong></td>
+                <td>1 estudio (300 resp.)</td>
+                <td>Hasta 10 / mes (1.000 resp.)</td>
+                <td class="err-ok">Hasta 35 / mes (3.500 resp.)</td>
+                <td>300–500 hogares × 3 corridas</td>
+              </tr>
+              <tr>
+                <td><strong>Modelos de IA incluidos (sin API keys)</strong></td>
+                <td>Gemini 3.1 Pro</td>
+                <td>Gemini 3.1 Pro</td>
+                <td class="err-ok">Gemini + Claude (Triangulación)</td>
+                <td class="err-ok">Multi-modelo obligatorio</td>
+              </tr>
+              <tr>
+                <td><strong>Blindaje Anti-Pew + Matriz NCA</strong></td>
+                <td class="err-ok">Automático</td>
+                <td class="err-ok">Automático</td>
+                <td class="err-ok">Automático</td>
+                <td class="err-ok">Automático + auditoría</td>
+              </tr>
+              <tr>
+                <td><strong>Pre-test visual (imágenes y PDFs)</strong></td>
+                <td>Incluido</td>
+                <td>Incluido</td>
                 <td class="err-ok">Incluido</td>
-                <td>Plantillas guiadas</td>
-                <td>Incluido (consultora)</td>
+                <td class="err-ok">Incluido</td>
               </tr>
               <tr>
-                <td><strong>Capa determinística (capacidad de pago DANE)</strong></td>
-                <td class="err-ok">Incluida (vivienda / a medida)</td>
-                <td>Módulos precalibrados</td>
-                <td>No aplica (autorreporte)</td>
-              </tr>
-              <tr>
-                <td><strong>Declaración de rangos y brechas abiertas</strong></td>
-                <td class="err-ok">Estándar obligatorio</td>
-                <td class="err-ok">Estándar obligatorio</td>
-                <td>Margen muestral clásico</td>
-              </tr>
-              <tr>
-                <td><strong>Prueba sugerida en campo humano</strong></td>
-                <td class="err-ok">Incluida en entregable</td>
-                <td>Guía recomendada</td>
-                <td>Es el estudio en campo</td>
+                <td><strong>Calibración Híbrida PPI++ / Fake Door</strong></td>
+                <td>—</td>
+                <td>—</td>
+                <td>Panel PPI++ autoservicio</td>
+                <td class="err-ok">Acompañada de punta a punta</td>
               </tr>
             </tbody>
           </table>
@@ -186,7 +452,7 @@ const faqs = [
       <section class="card card-lg limits-card calc-banner">
         <div>
           <div class="kicker kicker-amber">Herramienta gratuita · Colombia</div>
-          <h3>¿Quieres estimar el tiempo y ahorro frente a un estudio tradicional?</h3>
+          <h3>¿Quieres estimar el ahorro frente a un estudio tradicional?</h3>
           <p class="sub" style="margin-top: 6px;">
             Usa nuestro estimador interactivo para comparar cronograma, número de alternativas y
             flujo híbrido recomendado para tu proyecto o campaña.
@@ -197,14 +463,131 @@ const faqs = [
     </div>
   </section>
 
-  <FaqSection title="Preguntas frecuentes sobre precios y alcance" items={faqs} />
+  <FaqSection title="Preguntas frecuentes sobre precios y planes" items={faqs} />
 </BaseLayout>
 
+<script>
+  let billing: 'mensual' | 'anual' = 'mensual';
+  let currency: 'cop' | 'usd' = 'cop';
+
+  const billingBtns = document.querySelectorAll<HTMLButtonElement>('[data-billing]');
+  const currencyBtns = document.querySelectorAll<HTMLButtonElement>('[data-currency]');
+  const priceEls = document.querySelectorAll<HTMLElement>('[data-price-cop-mensual]');
+  const unitEls = document.querySelectorAll<HTMLElement>('[data-unit-cop-mensual]');
+
+  function renderPrices() {
+    const key = `${currency}-${billing}`;
+    priceEls.forEach((el) => {
+      const val = el.getAttribute(`data-price-${key}`);
+      if (val) el.textContent = val;
+    });
+    unitEls.forEach((el) => {
+      const val = el.getAttribute(`data-unit-${key}`);
+      if (val) el.textContent = val;
+    });
+  }
+
+  billingBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      billing = (btn.dataset.billing as 'mensual' | 'anual') || 'mensual';
+      billingBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderPrices();
+    });
+  });
+
+  currencyBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currency = (btn.dataset.currency as 'cop' | 'usd') || 'cop';
+      currencyBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderPrices();
+    });
+  });
+</script>
+
 <style>
+  .pricing-toolbar {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    gap: 4px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--ink);
+  }
+
+  .seg-btn.is-active {
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  .seg-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .seg-btn.is-active .seg-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .toolbar-pill {
+    margin-left: auto;
+  }
+
+  @media (max-width: 820px) {
+    .toolbar-pill {
+      margin-left: 0;
+    }
+  }
+
+  .pricing-grid {
+    align-items: stretch;
+  }
+
   .tier-card {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
 
   .tier-head {
@@ -216,27 +599,90 @@ const faqs = [
   }
 
   .tier-label {
-    font-size: 12px;
+    font-size: 11.5px;
     letter-spacing: 0.08em;
     color: var(--subtle);
   }
 
+  .price-block {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
   .price-display {
     font-family: var(--serif);
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: clamp(30px, 3vw, 40px);
     font-weight: 500;
     color: var(--brand);
-    line-height: 1.15;
-    margin-top: 4px;
+    line-height: 1.1;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
   }
 
   .price-muted {
     color: var(--ink);
   }
 
+  .price-unit {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  .price-anchor {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 6px 10px;
+    border-radius: 8px;
+    line-height: 1.45;
+  }
+
   .tier-cta {
     margin-top: auto;
-    padding-top: 22px;
+    padding-top: 20px;
+  }
+
+  .ondemand-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--tint);
+    border-color: #c8dce0;
+    padding: 24px 28px;
+  }
+
+  .ondemand-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .ondemand-iva {
+    font-size: 12.5px;
+    color: var(--subtle);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  .ondemand-copy {
+    max-width: 70ch;
+  }
+
+  .row-highlight td {
+    background: #f4fafb;
+  }
+
+  .muted-note {
+    color: var(--subtle);
+    font-size: 12.5px;
+    display: block;
+    margin-top: 2px;
   }
 
   .calc-banner {
