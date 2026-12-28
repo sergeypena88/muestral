@@ -35,10 +35,10 @@
   --dark-ink: #e8ebf0;
   --dark-muted: #b4bcc8;
 
-  /* Typography */
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Typography — alineada con app.muestral.co (sans-serif de sistema + mono) */
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Radii & Layout */
   --r: 14px;
