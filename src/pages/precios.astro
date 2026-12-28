@@ -4,31 +4,31 @@ import FaqSection from '../components/FaqSection.astro';
 
 const faqs = [
   {
-    question: '¿Tengo que traer mis propias API keys de Google, OpenAI o Anthropic?',
+    question: '¿Todo viene incluido o tengo que pagar modelos de IA aparte?',
     answer:
-      'No. Todos los planes de Muestral son 100 % gestionados: incluyen los modelos de IA (Gemini 3.1 Pro y, en Pro/Enterprise, triangulación multi-modelo con Claude), el cómputo, los microdatos oficiales del DANE y las actualizaciones de mercado. Nunca pagas tokens por aparte.',
+      'Todo viene incluido. No necesitas cuentas externas ni configuraciones técnicas: el plan cubre los datos oficiales de Colombia, los modelos de IA y los reportes exportables.',
   },
   {
-    question: '¿Cómo funcionan los estudios y respuestas incluidos en cada plan?',
+    question: '¿Cómo se cuentan los estudios y las respuestas?',
     answer:
-      'La exploración de audiencias, filtros en 65 ciudades y 3.112 barrios y el cálculo determinista de bolsillo son ilimitados dentro de tu plan. Tu bolsa mensual de respuestas sintéticas es flexible: puedes correr estudios rápidos exploratorios (50–100 hogares × 1 corrida) o estudios rigurosos multi-corrida (100–150 hogares × 3 corridas) según la decisión.',
+      'Explorar audiencias y capacidad de pago en Colombia es ilimitado. Tu bolsa mensual de respuestas se reparte como prefieras: puedes correr más estudios rápidos (de 50 a 100 hogares) o menos estudios más profundos (de 150 a 300 respuestas).',
   },
   {
-    question: '¿Puedo probar con un solo estudio sin suscripción mensual?',
+    question: '¿Puedo probar con un solo estudio sin suscripción?',
     answer:
-      'Sí. El Estudio Pago Único cuesta $59.000 COP (US$15) e incluye hasta 300 respuestas sintéticas (ej. 100 hogares × 3 corridas) en cualquier ciudad de Colombia, con modelos de IA incluidos. Si activas Starter o Equipos Pro ese mismo mes, te abonamos el 100 % al primer mes.',
+      'Sí. El pago único cuesta $59.000 COP (US$15) e incluye 1 estudio completo de hasta 300 respuestas. Si activas un plan mensual ese mismo mes, te descontamos el 100 % del pago único.',
   },
   {
-    question: '¿Hay cláusula de permanencia o costos ocultos?',
+    question: '¿Hay permanencia o costos ocultos?',
     answer:
-      'No. En modalidad mensual puedes pausar, cambiar de plan o cancelar antes de tu siguiente ciclo. Si un mes necesitas correr más estudios, puedes sumar recargas prepago sin cambiar de plan.',
+      'No. En planes mensuales puedes cambiar de plan o cancelar cuando quieras antes del siguiente cobro. Si un mes necesitas más volumen, puedes agregar estudios prepago sin cambiar de plan.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Precios y planes | Muestral"
-  description="Planes transparentes en COP y USD con modelos de IA incluidos: Pago único $59.000 COP, Starter $119.000 COP/mes, Equipos Pro $490.000 COP/mes (5 usuarios) y Full Service desde $2,5 M COP."
+  title="Precios | Muestral"
+  description="Planes simples en COP y USD con todo incluido: Pago único $59.000 COP, Starter $119.000 COP/mes, Equipos Pro $490.000 COP/mes y Full Service desde $2,5 M COP."
   canonicalPath="/precios/"
 >
   <section class="page-hero">
@@ -38,11 +38,11 @@ const faqs = [
         <span>/</span>
         <span>Precios</span>
       </nav>
-      <div class="kicker">Precios · Colombia</div>
+      <div class="kicker">Precios</div>
       <h1>Precios simples, todo incluido.</h1>
       <p class="intro">
-        Microdatos oficiales del DANE (<strong>65 ciudades · 103.600 hogares · 3.112 barrios</strong>)
-        y <strong>modelos de IA gestionados</strong> en un solo plan. Sin API keys propias ni cobros por token.
+        Valida conceptos, precios y campañas con audiencias reales de Colombia.
+        Datos oficiales e inteligencia artificial incluidos, sin configuraciones técnicas.
       </p>
 
       <div class="pricing-toolbar" role="region" aria-label="Controles de visualización de precios">
@@ -63,10 +63,6 @@ const faqs = [
             USD
           </button>
         </div>
-
-        <span class="pill pill-brand toolbar-pill">
-          Modelos Gemini + Claude incluidos · Sin API keys
-        </span>
       </div>
     </div>
   </section>
@@ -95,38 +91,38 @@ const faqs = [
             <div
               class="price-unit mono"
               data-unit-cop-mensual="COP / mes + IVA"
-              data-unit-cop-anual="COP / mes (facturado anual) + IVA"
+              data-unit-cop-anual="COP / mes (anual) + IVA"
               data-unit-usd-mensual="USD / mes"
-              data-unit-usd-anual="USD / mes (facturado anual)"
+              data-unit-usd-anual="USD / mes (anual)"
             >
               COP / mes + IVA
             </div>
           </div>
 
           <p class="sub">
-            Para consultores, emprendedores y marcas que validan ideas, precios y mensajes cada mes.
+            Para consultores, emprendedores y marcas que validan decisiones cada mes.
           </p>
 
           <ul class="bullets">
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Audiencias y Bolsillo ilimitados</strong> en 65 ciudades y 3.112 barrios (103.600 hogares DANE).</span>
+              <span>Audiencias y capacidad de pago ilimitadas en toda Colombia</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Hasta 10 estudios / mes</strong> (1.000 respuestas sintéticas flexibles).</span>
+              <span><strong>Hasta 10 estudios / mes</strong> (1.000 respuestas)</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Gemini 3.1 Pro incluido</strong> (sin API keys).</span>
+              <span>Pruebas de conceptos, precios, A/B y piezas gráficas</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Pre-test creativo (imágenes/PDF), dilemas A/B, diagnóstico <strong>Anti-Pew</strong> y <strong>deal-breakers (NCA)</strong>.</span>
+              <span>Exportación de reportes en PDF y CSV</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Exportación HTML, PDF y CSV + recargas prepago a demanda.</span>
+              <span>Recargas prepago si necesitas estudios extra</span>
             </li>
           </ul>
 
@@ -165,40 +161,39 @@ const faqs = [
             </div>
             <p
               class="price-anchor"
-              data-price-cop-mensual="~$98.000 COP por usuario/mes · 5 asientos incluidos"
-              data-price-cop-anual="~$78.400 COP por usuario/mes · 5 asientos incluidos"
-              data-price-usd-mensual="~US$25 por usuario/mes · 5 asientos incluidos"
-              data-price-usd-anual="~US$20 por usuario/mes · 5 asientos incluidos"
+              data-price-cop-mensual="~$98.000 COP por usuario al mes"
+              data-price-cop-anual="~$78.400 COP por usuario al mes"
+              data-price-usd-mensual="~US$25 por usuario al mes"
+              data-price-usd-anual="~US$20 por usuario al mes"
             >
-              ~$98.000 COP por usuario/mes · 5 asientos incluidos
+              ~$98.000 COP por usuario al mes
             </p>
           </div>
 
           <p class="sub">
-            Para <strong>agencias, constructoras y equipos de producto o mercadeo</strong> que validan
-            campañas, precios y proyectos todas las semanas.
+            Para agencias, constructoras y equipos que prueban campañas, precios y proyectos cada semana.
           </p>
 
           <ul class="bullets">
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Hasta 5 usuarios</strong> + Audiencias, Bolsillo y módulo <strong>Constructoras · Vivienda</strong> ilimitados.</span>
+              <span>Todo lo de Starter, para <strong>hasta 5 usuarios</strong></span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Hasta 35 estudios / mes</strong> (3.500 respuestas sintéticas flexibles).</span>
+              <span><strong>Hasta 35 estudios / mes</strong> (3.500 respuestas)</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Triangulación Multi-Modelo incluida (Gemini + Claude)</strong> para decisiones críticas.</span>
+              <span>Módulo especializado para <strong>Constructoras y vivienda</strong></span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Calibración Híbrida PPI++</strong> con tus propios datos + pre-test visual de anuncios y PDFs.</span>
+              <span>Validación cruzada con múltiples modelos de IA</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Tarifa fundadora bloqueada + sesión inicial de onboarding con tu equipo.</span>
+              <span>Calibración con tus propios datos + sesión inicial de onboarding</span>
             </li>
           </ul>
 
@@ -212,7 +207,7 @@ const faqs = [
         <!-- TIER 3: FULL SERVICE / ENTERPRISE -->
         <article class="card card-lg tier-card">
           <div class="tier-head">
-            <span class="mono tier-label">FULL SERVICE · ENTERPRISE</span>
+            <span class="mono tier-label">FULL SERVICE</span>
             <span class="pill pill-brand">Acompañado</span>
           </div>
 
@@ -228,40 +223,39 @@ const faqs = [
             </div>
             <div
               class="price-unit mono"
-              data-unit-cop-mensual="COP / estudio (+ IVA) · o plan agencia"
-              data-unit-cop-anual="COP / estudio (+ IVA) · o plan agencia anual"
-              data-unit-usd-mensual="USD / estudio · o plan agencia"
-              data-unit-usd-anual="USD / estudio · o plan agencia anual"
+              data-unit-cop-mensual="COP / estudio (+ IVA) · o plan corporativo"
+              data-unit-cop-anual="COP / estudio (+ IVA) · o plan corporativo"
+              data-unit-usd-mensual="USD / estudio · o plan corporativo"
+              data-unit-usd-anual="USD / estudio · o plan corporativo"
             >
-              COP / estudio (+ IVA) · o plan agencia
+              COP / estudio (+ IVA) · o plan corporativo
             </div>
           </div>
 
           <p class="sub">
-            Para <strong>constructoras, bancos, CPG y agencias de alto volumen</strong> que prefieren
-            estudios llave en mano o despliegues corporativos.
+            Estudios llave en mano para lanzamientos, proyectos inmobiliarios y decisiones de alta inversión.
           </p>
 
           <ul class="bullets">
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Diseño Backward acompañado</strong> por el equipo de metodología de Muestral.</span>
+              <span>Diseño y ejecución acompañados por nuestro equipo</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Muestras grandes (<strong>300–500 hogares × 3 corridas</strong>) + <strong>Triangulación Multi-Modelo obligatoria</strong>.</span>
+              <span>Muestras ampliadas y validación cruzada completa</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span><strong>Validación híbrida:</strong> calibración PPI++ con tus leads/encuestas o prueba <em>Fake Door</em> en Meta.</span>
+              <span>Validación híbrida con pauta real o bases propias (Ley 1581)</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Datos privados anonimizados bajo <strong>Ley 1581</strong> + entregable ejecutivo y sesión con comité.</span>
+              <span>Reporte ejecutivo y presentación a tu comité</span>
             </li>
             <li>
               <svg class="ico-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Opción de <strong>Plan Agencia</strong> (10 usuarios · hasta 10.000 respuestas/mes).</span>
+              <span>Opción de plan corporativo o para agencias de alto volumen</span>
             </li>
           </ul>
 
@@ -273,14 +267,14 @@ const faqs = [
         </article>
       </div>
 
-      <!-- PAGO ÚNICO SIN SUSCRIPCIÓN (DISCRETO Y LIMPIO DEBAJO DE LOS 3 PLANES) -->
+      <!-- PAGO ÚNICO SIN SUSCRIPCIÓN -->
       <section class="card ondemand-strip">
         <div class="ondemand-copy">
           <div class="ondemand-head">
             <span class="mono tier-label">PAGO ÚNICO · SIN SUSCRIPCIÓN</span>
-            <span class="pill pill-brand">100 % abonable a tu primer mes</span>
+            <span class="pill pill-brand">100 % abonable al primer mes</span>
           </div>
-          <h3>¿Solo quieres probar un estudio puntual?
+          <h3>¿Solo quieres probar un estudio?
             <span
               class="accent"
               data-price-cop-mensual="$59.000 COP"
@@ -291,86 +285,12 @@ const faqs = [
             <span class="ondemand-iva mono" data-unit-cop-mensual="+ IVA" data-unit-cop-anual="+ IVA" data-unit-usd-mensual="pago único" data-unit-usd-anual="pago único">+ IVA</span>
           </h3>
           <p class="sub" style="margin-top: 6px;">
-            1 estudio completo con <strong>hasta 300 respuestas sintéticas</strong> (ej. 100 hogares × 3 corridas),
-            Gemini 3.1 Pro incluido, diagnóstico Anti-Pew, deal-breakers (NCA) y exportación PDF/CSV.
+            1 estudio completo (hasta 300 respuestas) en cualquier ciudad de Colombia, con reporte exportable en minutos.
           </p>
         </div>
         <button type="button" class="btn btn-secondary" data-open-modal="puntual">
-          Correr 1 estudio puntual →
+          Probar 1 estudio →
         </button>
-      </section>
-
-      <!-- TABLA DE CAPACIDADES POR PLAN -->
-      <section class="card card-lg">
-        <h2>Qué incluye cada plan</h2>
-        <p class="sub" style="margin-top: 8px;">
-          Comparación directa de usuarios, cobertura, volumen de estudios y módulos metodológicos.
-        </p>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Capacidad</th>
-                <th>Pago único</th>
-                <th>Starter</th>
-                <th>Equipos Pro</th>
-                <th>Full Service</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Usuarios incluidos</strong></td>
-                <td>1 usuario</td>
-                <td>1 usuario</td>
-                <td class="err-ok">Hasta 5 usuarios</td>
-                <td>Ilimitados (comité)</td>
-              </tr>
-              <tr>
-                <td><strong>Audiencias + Bolsillo (65 ciudades · 3.112 barrios)</strong></td>
-                <td>Para tu estudio</td>
-                <td class="err-ok">Ilimitado</td>
-                <td class="err-ok">Ilimitado + Constructoras</td>
-                <td class="err-ok">Ilimitado + cruces a medida</td>
-              </tr>
-              <tr>
-                <td><strong>Estudios / respuestas sintéticas</strong></td>
-                <td>1 estudio (300 resp.)</td>
-                <td>Hasta 10 / mes (1.000 resp.)</td>
-                <td class="err-ok">Hasta 35 / mes (3.500 resp.)</td>
-                <td>300–500 hogares × 3 corridas</td>
-              </tr>
-              <tr>
-                <td><strong>Modelos de IA incluidos (sin API keys)</strong></td>
-                <td>Gemini 3.1 Pro</td>
-                <td>Gemini 3.1 Pro</td>
-                <td class="err-ok">Gemini + Claude</td>
-                <td class="err-ok">Multi-modelo obligatorio</td>
-              </tr>
-              <tr>
-                <td><strong>Diagnóstico Anti-Pew + Matriz NCA</strong></td>
-                <td class="err-ok">Automático</td>
-                <td class="err-ok">Automático</td>
-                <td class="err-ok">Automático</td>
-                <td class="err-ok">Automático + auditoría</td>
-              </tr>
-              <tr>
-                <td><strong>Pre-test visual (imágenes y PDFs)</strong></td>
-                <td>Incluido</td>
-                <td>Incluido</td>
-                <td class="err-ok">Incluido</td>
-                <td class="err-ok">Incluido</td>
-              </tr>
-              <tr>
-                <td><strong>Calibración Híbrida PPI++ / Fake Door</strong></td>
-                <td>—</td>
-                <td>—</td>
-                <td>Panel PPI++ autoservicio</td>
-                <td class="err-ok">Acompañada de punta a punta</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </section>
     </div>
   </section>
@@ -482,16 +402,6 @@ const faqs = [
     color: #ffffff;
   }
 
-  .toolbar-pill {
-    margin-left: auto;
-  }
-
-  @media (max-width: 820px) {
-    .toolbar-pill {
-      margin-left: 0;
-    }
-  }
-
   .pricing-grid {
     align-items: stretch;
   }
@@ -583,6 +493,6 @@ const faqs = [
   }
 
   .ondemand-copy {
-    max-width: 70ch;
+    max-width: 68ch;
   }
 </style>
