@@ -29,14 +29,15 @@ import AnswerBox from '../components/AnswerBox.astro';
     <div class="wrap-narrow stack">
       <AnswerBox
         label="Estado actual de cobertura en Colombia"
-        summary="Hoy Muestral opera con 103.600 hogares reales del DANE (expandidos a 9,93 millones de hogares) en 65 ciudades urbanas de Colombia —incluidas las 32 capitales de departamento, Bogotá y 21 municipios de la Sabana— con estratos 1 a 6, motor fiscal 2026 e indicadores oficiales por ciudad. Además cuenta con 3.112 barrios y zonas calibradas con filtro de barrio + radio en Bogotá, Medellín, Cali y Barranquilla. El backtesting publicado contra ventas y encuestas sectoriales cubre hoy vivienda en Bogotá."
+        summary="Hoy Muestral opera con 103.600 hogares reales del DANE (expandidos a 9,93 millones de hogares) en 65 ciudades urbanas de Colombia —incluidas las 32 capitales de departamento, Bogotá y 21 municipios de la Sabana— con estratos 1 a 6, motor fiscal 2026 e indicadores socioeconómicos locales. Además cuenta con 3.112 barrios y zonas calibradas con filtro de barrio + radio en Bogotá, Medellín, Cali y Barranquilla. El backtesting publicado contra ventas y encuestas sectoriales cubre hoy vivienda en Bogotá."
       />
 
       <section class="card card-lg">
         <h2>Matriz de cobertura y estado de validación</h2>
         <p class="sub" style="margin-top: 8px;">
-          Transparencia total sobre microdatos activos en producción, granularidad geográfica y
-          donde ya existe benchmark publicado contra ventas/encuestas.
+          Transparencia sobre la cobertura activa en producción, la granularidad geográfica y
+          dónde ya existe benchmark publicado contra ventas y encuestas (el anexo técnico de fuentes
+          se comparte en sesión de propuesta o bajo NDA).
         </p>
 
         <div class="table-wrap">
@@ -44,7 +45,7 @@ import AnswerBox from '../components/AnswerBox.astro';
             <thead>
               <tr>
                 <th>Región / Ciudad</th>
-                <th>Base de datos oficial</th>
+                <th>Base estadística</th>
                 <th>Granularidad y variables clave</th>
                 <th class="num">Estado</th>
               </tr>
@@ -52,31 +53,31 @@ import AnswerBox from '../components/AnswerBox.astro';
             <tbody>
               <tr>
                 <td><strong>Bogotá D.C. y 21 municipios de la Sabana</strong></td>
-                <td>DANE EM 2025 (81.051 hogares · 3,70 M exp.) + Catastro IDECA</td>
-                <td>2.190 barrios + radio, UPL/UTIEM, estrato 1–6, ingreso, arriendo, tenencia, banca digital, formalidad</td>
+                <td>Microdatos oficiales de hogares (DANE) + capas territoriales municipales</td>
+                <td>2.190 barrios + radio, localidad/zona, estrato 1–6, ingreso, arriendo, tenencia, formalidad y hábitos digitales</td>
                 <td class="num err-ok">Activo · Backtest publicado (vivienda)</td>
               </tr>
               <tr>
                 <td><strong>Medellín</strong></td>
-                <td>DANE ECV 2025 + ECV Medellín 2025 (DAP) + datos.gov.co</td>
+                <td>Microdatos oficiales de hogares (DANE) + capas municipales</td>
                 <td>372 barrios/comunas + radio, estrato 1–6, tenencia, gasto vivienda, bienes, TIC y salud</td>
                 <td class="num err-ok">Activo (barrio + radio)</td>
               </tr>
               <tr>
                 <td><strong>Cali</strong></td>
-                <td>DANE ECV 2025 + estratificación DAPM Cali + datos.gov.co</td>
+                <td>Microdatos oficiales de hogares (DANE) + capas municipales</td>
                 <td>364 barrios/comunas + radio, estrato 1–6, tenencia, gasto vivienda, bienes, TIC y salud</td>
                 <td class="num err-ok">Activo (barrio + radio)</td>
               </tr>
               <tr>
                 <td><strong>Barranquilla</strong></td>
-                <td>DANE ECV 2025 + POT / estratificación Alcaldía + datos.gov.co</td>
+                <td>Microdatos oficiales de hogares (DANE) + capas municipales</td>
                 <td>186 barrios/localidades + radio, estrato 1–6, tenencia, gasto vivienda, bienes, TIC y salud</td>
                 <td class="num err-ok">Activo (barrio + radio)</td>
               </tr>
               <tr>
                 <td><strong>Otras 40 capitales y ciudades intermedias</strong></td>
-                <td>DANE ECV 2025 (5 módulos) + indicadores datos.gov.co 2026</td>
+                <td>Microdatos oficiales de hogares (DANE) + indicadores locales</td>
                 <td>Todas las 32 capitales + 12 intermedias/AM (Cartagena, Bucaramanga, Pereira, Manizales, Ibagué, Cúcuta, Santa Marta, Villavicencio y más)</td>
                 <td class="num err-ok">Activo (ciudad + estrato)</td>
               </tr>
@@ -90,9 +91,8 @@ import AnswerBox from '../components/AnswerBox.astro';
         <p class="sub" style="margin-top: 10px;">
           Tener microdatos oficiales en 65 ciudades no equivale a prometer precisión idéntica en
           todas las categorías sin contraste previo. En cada propuesta y reporte declaramos qué capas
-          salen directamente de microdatos DANE/indicadores oficiales, dónde existe backtesting
-          publicado (hoy vivienda en Bogotá) y qué conviene contrastar en campo o con calibración
-          híbrida PPI++.
+          salen directamente de estadísticas oficiales, dónde existe backtesting publicado (hoy
+          vivienda en Bogotá) y qué conviene contrastar en campo o con calibración híbrida.
         </p>
         <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
           <a href="/validacion/" class="btn btn-secondary btn-sm">Ver reporte de validación →</a>
