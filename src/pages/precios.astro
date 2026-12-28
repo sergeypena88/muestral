@@ -4,6 +4,11 @@ import FaqSection from '../components/FaqSection.astro';
 
 const faqs = [
   {
+    question: '¿Cómo funciona la lista de espera de los planes de plataforma?',
+    answer:
+      'Estamos dando acceso por cupos antes de abrir pagos directos para validar el formato y recoger feedback de los primeros equipos. Quienes se registran reciben acceso anticipado y tarifa fundadora bloqueada. Si necesitas correr un estudio hoy mismo, Full Service ya está disponible.',
+  },
+  {
     question: '¿Todo viene incluido o tengo que pagar modelos de IA aparte?',
     answer:
       'Todo viene incluido. No necesitas cuentas externas ni configuraciones técnicas: el plan cubre los datos oficiales de Colombia, los modelos de IA y los reportes exportables.',
@@ -16,19 +21,14 @@ const faqs = [
   {
     question: '¿Puedo probar con un solo estudio sin suscripción?',
     answer:
-      'Sí. El pago único cuesta $59.000 COP (US$15) e incluye 1 estudio completo de hasta 300 respuestas. Si activas un plan mensual ese mismo mes, te descontamos el 100 % del pago único.',
-  },
-  {
-    question: '¿Hay permanencia o costos ocultos?',
-    answer:
-      'No. En planes mensuales puedes cambiar de plan o cancelar cuando quieras antes del siguiente cobro. Si un mes necesitas más volumen, puedes agregar estudios prepago sin cambiar de plan.',
+      'Sí. El pago único de referencia es de $59.000 COP (US$15) e incluye 1 estudio completo de hasta 300 respuestas. Regístrate en la lista de espera para recibir invitación y, si activas un plan mensual ese mismo mes, te descontamos el 100 %.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Precios | Muestral"
-  description="Planes simples en COP y USD con todo incluido: Pago único $59.000 COP, Starter $119.000 COP/mes, Equipos Pro $490.000 COP/mes y Full Service desde $2,5 M COP."
+  title="Precios y lista de espera | Muestral"
+  description="Conoce los planes de referencia de Muestral y únete a la lista de espera con tarifa fundadora: Pago único $59.000 COP, Starter $119.000 COP/mes, Equipos Pro $490.000 COP/mes y Full Service disponible hoy."
   canonicalPath="/precios/"
 >
   <section class="page-hero">
@@ -38,11 +38,11 @@ const faqs = [
         <span>/</span>
         <span>Precios</span>
       </nav>
-      <div class="kicker">Precios</div>
+      <div class="kicker">Acceso anticipado · Lista de espera abierta</div>
       <h1>Precios simples, todo incluido.</h1>
       <p class="intro">
-        Valida conceptos, precios y campañas con audiencias reales de Colombia.
-        Datos oficiales e inteligencia artificial incluidos, sin configuraciones técnicas.
+        Estamos abriendo la plataforma por cupos para recoger feedback real antes del lanzamiento
+        público. Revisa los planes de referencia y únete a la lista de espera con tarifa fundadora.
       </p>
 
       <div class="pricing-toolbar" role="region" aria-label="Controles de visualización de precios">
@@ -69,13 +69,33 @@ const faqs = [
 
   <section class="section section-sm">
     <div class="wrap stack">
-      <!-- TIER CARDS (3 PLANES PRINCIPALES) -->
+      <!-- WAITLIST BANNER PRINCIPAL -->
+      <section class="card waitlist-banner">
+        <div class="waitlist-copy">
+          <div class="ondemand-head">
+            <span class="mono tier-label">LISTA DE ESPERA · TARIFA FUNDADORA</span>
+            <span class="pill pill-ok">Cupos por invitación</span>
+          </div>
+          <h2>Únete primero y ayúdanos a afinar los planes.</h2>
+          <p class="sub" style="margin-top: 8px;">
+            Déjanos tu correo, el plan que te interesa y qué te parecen estos precios. Te damos acceso
+            prioritario con tarifa fundadora apenas se abra tu cupo.
+          </p>
+        </div>
+        <div class="waitlist-actions">
+          <button type="button" class="btn btn-primary" data-open-modal="waitlist">
+            Unirme a la lista de espera →
+          </button>
+        </div>
+      </section>
+
+      <!-- TIER CARDS (3 PLANES DE REFERENCIA) -->
       <div class="grid-3 pricing-grid">
         <!-- TIER 1: STARTER -->
         <article class="card card-lg tier-card">
           <div class="tier-head">
             <span class="mono tier-label">STARTER</span>
-            <span class="pill">1 usuario</span>
+            <span class="pill">Lista de espera · 1 usuario</span>
           </div>
 
           <div class="price-block">
@@ -90,12 +110,12 @@ const faqs = [
             </div>
             <div
               class="price-unit mono"
-              data-unit-cop-mensual="COP / mes + IVA"
-              data-unit-cop-anual="COP / mes (anual) + IVA"
-              data-unit-usd-mensual="USD / mes"
-              data-unit-usd-anual="USD / mes (anual)"
+              data-unit-cop-mensual="COP / mes + IVA · precio de referencia"
+              data-unit-cop-anual="COP / mes (anual) + IVA · referencia"
+              data-unit-usd-mensual="USD / mes · precio de referencia"
+              data-unit-usd-anual="USD / mes (anual) · referencia"
             >
-              COP / mes + IVA
+              COP / mes + IVA · precio de referencia
             </div>
           </div>
 
@@ -128,7 +148,7 @@ const faqs = [
 
           <div class="tier-cta">
             <button type="button" class="btn btn-secondary btn-full" data-open-modal="starter">
-              Empezar con Starter →
+              Unirme a la lista (Starter) →
             </button>
           </div>
         </article>
@@ -137,7 +157,7 @@ const faqs = [
         <article class="card card-lg card-highlight tier-card">
           <div class="tier-head">
             <span class="mono tier-label">EQUIPOS PRO</span>
-            <span class="pill pill-ok">Más elegido</span>
+            <span class="pill pill-brand">Lista de espera · Más elegido</span>
           </div>
 
           <div class="price-block">
@@ -161,12 +181,12 @@ const faqs = [
             </div>
             <p
               class="price-anchor"
-              data-price-cop-mensual="~$98.000 COP por usuario al mes"
-              data-price-cop-anual="~$78.400 COP por usuario al mes"
-              data-price-usd-mensual="~US$25 por usuario al mes"
-              data-price-usd-anual="~US$20 por usuario al mes"
+              data-price-cop-mensual="~$98.000 COP por usuario al mes · tarifa fundadora"
+              data-price-cop-anual="~$78.400 COP por usuario al mes · tarifa fundadora"
+              data-price-usd-mensual="~US$25 por usuario al mes · tarifa fundadora"
+              data-price-usd-anual="~US$20 por usuario al mes · tarifa fundadora"
             >
-              ~$98.000 COP por usuario al mes
+              ~$98.000 COP por usuario al mes · tarifa fundadora
             </p>
           </div>
 
@@ -199,16 +219,16 @@ const faqs = [
 
           <div class="tier-cta">
             <button type="button" class="btn btn-primary btn-full" data-open-modal="pro">
-              Activar Equipos Pro →
+              Reservar tarifa fundadora →
             </button>
           </div>
         </article>
 
-        <!-- TIER 3: FULL SERVICE / ENTERPRISE -->
+        <!-- TIER 3: FULL SERVICE -->
         <article class="card card-lg tier-card">
           <div class="tier-head">
             <span class="mono tier-label">FULL SERVICE</span>
-            <span class="pill pill-brand">Acompañado</span>
+            <span class="pill pill-ok">Disponible hoy</span>
           </div>
 
           <div class="price-block">
@@ -261,7 +281,7 @@ const faqs = [
 
           <div class="tier-cta">
             <button type="button" class="btn btn-secondary btn-full" data-open-modal="full-service">
-              Solicitar propuesta
+              Solicitar propuesta hoy
             </button>
           </div>
         </article>
@@ -271,7 +291,7 @@ const faqs = [
       <section class="card ondemand-strip">
         <div class="ondemand-copy">
           <div class="ondemand-head">
-            <span class="mono tier-label">PAGO ÚNICO · SIN SUSCRIPCIÓN</span>
+            <span class="mono tier-label">PAGO ÚNICO · LISTA DE ESPERA</span>
             <span class="pill pill-brand">100 % abonable al primer mes</span>
           </div>
           <h3>¿Solo quieres probar un estudio?
@@ -289,7 +309,7 @@ const faqs = [
           </p>
         </div>
         <button type="button" class="btn btn-secondary" data-open-modal="puntual">
-          Probar 1 estudio →
+          Reservar estudio piloto →
         </button>
       </section>
     </div>
@@ -400,6 +420,29 @@ const faqs = [
   .seg-btn.is-active .seg-badge {
     background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
+  }
+
+  .waitlist-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--warm);
+    border: 1px solid #e2d9c8;
+    padding: 28px 32px;
+  }
+
+  .waitlist-copy {
+    max-width: 62ch;
+  }
+
+  .waitlist-banner h2 {
+    font-size: clamp(24px, 2.6vw, 30px);
+  }
+
+  .waitlist-actions {
+    flex-shrink: 0;
   }
 
   .pricing-grid {

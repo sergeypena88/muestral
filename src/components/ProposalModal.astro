@@ -49,9 +49,10 @@
       </div>
 
       <label class="field">
-        <span>¿Qué decisión quieres probar primero?</span>
+        <span id="modalDecisionLabel">¿Qué decisión quieres probar primero?</span>
         <textarea
           name="decision"
+          id="modalDecisionInput"
           rows="3"
           required
           placeholder="Ej. Evaluar esquema de cuota inicial (24 vs. 36 meses) en Bogotá, o pre-testear 3 conceptos de campaña antes de pautar."
@@ -98,6 +99,8 @@
   const modeInput = document.getElementById('modalModeInput') as HTMLInputElement | null;
   const industrySelect = document.getElementById('modalIndustrySelect') as HTMLSelectElement | null;
   const submitBtn = document.getElementById('modalSubmitBtn');
+  const decisionLabel = document.getElementById('modalDecisionLabel');
+  const decisionInput = document.getElementById('modalDecisionInput') as HTMLTextAreaElement | null;
   const mailtoFallback = document.getElementById('mailtoFallback') as HTMLAnchorElement | null;
 
   function openModal(mode: string, industry?: string) {
@@ -105,41 +108,57 @@
     form.hidden = false;
     successBox.hidden = true;
 
-    const modos: Record<string, { label: string; kicker: string; title: string; sub: string; btn: string }> = {
+    const modos: Record<
+      string,
+      { label: string; kicker: string; title: string; sub: string; btn: string; askFeedback?: boolean }
+    > = {
+      waitlist: {
+        label: 'Lista de espera · Plataforma Muestral',
+        kicker: 'Lista de espera · Acceso anticipado',
+        title: 'Unirme a la lista de espera',
+        sub: 'Te avisamos apenas abramos tu cupo con tarifa fundadora. Cuéntanos qué plan te interesa y qué te parecen los precios.',
+        btn: 'Registrarme en la lista de espera',
+        askFeedback: true,
+      },
       starter: {
-        label: 'Plan Starter ($119k COP/mes)',
-        kicker: 'Plan Starter',
-        title: 'Activar Starter',
-        sub: 'Acceso ilimitado a audiencias en toda Colombia y hasta 10 estudios al mes (1.000 respuestas), todo incluido.',
-        btn: 'Solicitar activación',
+        label: 'Lista de espera · Starter ($119k COP/mes)',
+        kicker: 'Lista de espera · Starter',
+        title: 'Reservar cupo Starter',
+        sub: 'Precio de referencia $119.000 COP/mes (hasta 10 estudios). Cuéntanos qué te parece este precio y qué probarías primero.',
+        btn: 'Unirme a la lista (Starter)',
+        askFeedback: true,
       },
       pro: {
-        label: 'Plan Equipos Pro ($490k COP/mes · 5 usuarios)',
-        kicker: 'Equipos Pro',
-        title: 'Activar Equipos Pro',
-        sub: 'Hasta 5 usuarios, 35 estudios al mes (3.500 respuestas), módulo de vivienda y sesión inicial de onboarding.',
-        btn: 'Solicitar activación',
+        label: 'Lista de espera · Equipos Pro ($490k COP/mes · 5 usuarios)',
+        kicker: 'Lista de espera · Tarifa fundadora',
+        title: 'Reservar tarifa fundadora Pro',
+        sub: 'Precio de referencia $490.000 COP/mes para hasta 5 usuarios y 35 estudios. Cuéntanos si el formato encaja con tu equipo.',
+        btn: 'Reservar tarifa fundadora',
+        askFeedback: true,
       },
       puntual: {
-        label: 'Estudio Pago Único ($59k COP · 300 respuestas)',
-        kicker: 'Pago único · Sin suscripción',
-        title: 'Probar 1 estudio',
-        sub: '1 estudio completo de hasta 300 respuestas en cualquier ciudad de Colombia. 100 % abonable si pasas a un plan mensual ese mes.',
-        btn: 'Solicitar estudio puntual',
+        label: 'Lista de espera · Pago Único ($59k COP)',
+        kicker: 'Lista de espera · Pago único',
+        title: 'Reservar estudio piloto',
+        sub: '1 estudio completo por $59.000 COP (100 % abonable al primer mes). Cuéntanos qué decisión te gustaría probar.',
+        btn: 'Reservar estudio piloto',
+        askFeedback: true,
       },
       'self-service': {
-        label: 'Plataforma Muestral',
-        kicker: 'Acceso a plataforma',
-        title: 'Solicitar acceso',
-        sub: 'Cuéntanos sobre tu equipo y te habilitamos el acceso a app.muestral.co.',
-        btn: 'Solicitar acceso',
+        label: 'Lista de espera · Plataforma Muestral',
+        kicker: 'Lista de espera · Acceso anticipado',
+        title: 'Unirme a la lista de espera',
+        sub: 'Te damos acceso prioritario con tarifa fundadora apenas abramos tu cupo en app.muestral.co.',
+        btn: 'Registrarme en la lista de espera',
+        askFeedback: true,
       },
       'full-service': {
         label: 'Full Service (desde $2,5 M COP)',
-        kicker: 'Estudio acompañado',
+        kicker: 'Disponible hoy · Estudio acompañado',
         title: 'Solicitar una propuesta',
         sub: 'Cuéntanos qué decisión necesitas evaluar y te respondemos con alcance, tiempos y propuesta cerrada.',
         btn: 'Enviar solicitud',
+        askFeedback: false,
       },
     };
     const cfg = modos[mode] ?? modos['full-service'];
@@ -148,6 +167,16 @@
     if (title) title.textContent = cfg.title;
     if (sub) sub.textContent = cfg.sub;
     if (submitBtn) submitBtn.textContent = cfg.btn;
+    if (decisionLabel) {
+      decisionLabel.textContent = cfg.askFeedback
+        ? '¿Qué te parece este precio y qué decisión probarías primero?'
+        : '¿Qué decisión quieres probar primero?';
+    }
+    if (decisionInput) {
+      decisionInput.placeholder = cfg.askFeedback
+        ? 'Ej. Me interesa Equipos Pro para campañas; el precio me parece bien / preferiría pagar por estudio...'
+        : 'Ej. Evaluar esquema de cuota inicial (24 vs. 36 meses) en Bogotá, o pre-testear 3 conceptos de campaña antes de pautar.';
+    }
     if (industry && industrySelect) {
       industrySelect.value = industry;
     }
