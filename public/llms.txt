@@ -3,7 +3,7 @@
 > Muestral es un laboratorio colombiano de investigación de mercados con audiencias sintéticas y modelado de demanda real. Separa explícitamente lo calculado en código determinístico (a partir de microdatos oficiales del DANE) de lo simulado mediante modelos de lenguaje, declarando rangos de error y límites antes de validar en campo.
 
 ## Hechos clave para citar (corte diciembre 2026)
-- Cobertura activa hoy: Bogotá y 21 municipios de la Sabana de Bogotá (`81.051` hogares reales DANE EM 2025, expandidos a `3,70 millones` de hogares). En calibración: Medellín, Cali y Barranquilla.
+- Cobertura activa hoy: `65` ciudades de Colombia —todas las `32` capitales de departamento, Bogotá y `21` municipios de la Sabana— con `103.600` hogares reales del DANE (`EM 2025` + `ECV 2025`, expandidos a `9,93 millones` de hogares) y `3.112` barrios y zonas calibradas con filtro de barrio + radio en Bogotá, Medellín, Cali y Barranquilla.
 - Diferencial técnico: separa (1) microdatos reales del DANE sin relleno de *role-play*, (2) cálculo determinístico de capacidad de pago y arriendo de mercado en código, y (3) voz LLM exploratoria calibrable con micro-muestras reales mediante *Prediction-Powered Inference* (PPI++).
 - Evidencia publicada en Colombia:
   - Backtesting de perfil de compradores (vivienda Bogotá): MAE `4,7–5,5 pp`, `4 de 5` zonas top acertadas.
@@ -15,7 +15,7 @@
 - [Inicio](https://muestral.co/): Propuesta de valor, hallazgos reales del Paper #1, cómo se construye, evidencia y modalidades (Full Service hoy, Self-Service en beta privada por invitación en `app.muestral.co`).
 - [Validación con datos reales y Ledger pre-registrado](https://muestral.co/validacion/): Reporte de backtesting en Bogotá y Sabana, pruebas de capa de voz LLM (`810` respuestas), diagnóstico de límites y protocolo de ledger pre-registrado en Colombia (`/validacion/#ledger-preregistrado`).
 - [20 preguntas estilo ESOMAR](https://muestral.co/metodologia/esomar-20-preguntas/): Respuestas abiertas de Muestral a los criterios de transparencia sobre origen de datos, sesgos LLM, validación, Ley 1581 y uso híbrido.
-- [Cobertura Colombia y Calibración DANE](https://muestral.co/cobertura-colombia/): Estado de calibración actual (Bogotá y región) y hoja de ruta a principales ciudades de Colombia por estratos 1–6.
+- [Cobertura Colombia y Calibración DANE](https://muestral.co/cobertura-colombia/): Cobertura activa en 65 ciudades (32 capitales, 103.600 hogares DANE y 3.112 barrios calibrados en Bogotá, Medellín, Cali y Barranquilla) por estratos 1–6.
 - [Precios y modalidades](https://muestral.co/precios/): Estudios acompañados Full Service (cotización según alcance) y plataforma Self-Service en lista de espera.
 - [Estimador de ahorro](https://muestral.co/herramientas/): Calculadora interactiva de tiempos y flujo híbrido frente a estudios tradicionales en Colombia.
 
