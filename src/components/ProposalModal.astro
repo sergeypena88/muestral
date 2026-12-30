@@ -18,6 +18,7 @@
 
     <form id="proposalForm" class="modal-form">
       <input type="hidden" name="modalidad" id="modalModeInput" value="Full Service" />
+      <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;pointer-events:none" />
 
       <div class="field-row">
         <label class="field">
@@ -63,6 +64,7 @@
         <button type="submit" class="btn btn-primary btn-full" id="modalSubmitBtn">
           Enviar solicitud
         </button>
+        <p id="modalError" class="modal-error" hidden></p>
         <p class="modal-note">
           Al enviar aceptas el tratamiento de datos de contacto conforme a nuestra
           <a href="/privacidad/">política de privacidad (Ley 1581)</a>. También puedes escribir directo a
@@ -72,16 +74,16 @@
     </form>
 
     <div id="modalSuccess" class="modal-success" hidden>
-      <div class="pill pill-ok">Resumen preparado</div>
-      <h3>Listo. Solo confirma el envío desde tu correo.</h3>
+      <div class="pill pill-ok">Solicitud recibida</div>
+      <h3>¡Listo! Ya recibimos tus datos.</h3>
       <p>
-        Prellenamos tu solicitud para enviarla directo a <code>hola@muestral.co</code> y responderte en menos de 24 horas hábiles.
+        Guardamos tu solicitud y te responderemos en menos de 24 horas hábiles. Si necesitas añadir algo urgente, puedes escribirnos a <code>hola@muestral.co</code>.
       </p>
       <div class="success-actions">
-        <a id="mailtoFallback" href="mailto:hola@muestral.co" class="btn btn-primary">
-          Enviar correo a hola@muestral.co →
+        <button type="button" class="btn btn-primary" id="resetModalBtn">Cerrar</button>
+        <a id="mailtoFallback" href="mailto:hola@muestral.co" class="btn btn-secondary">
+          Escribir a hola@muestral.co
         </a>
-        <button type="button" class="btn btn-secondary" id="resetModalBtn">Cerrar</button>
       </div>
     </div>
   </div>
@@ -98,10 +100,13 @@
   const sub = document.getElementById('modalSub');
   const modeInput = document.getElementById('modalModeInput') as HTMLInputElement | null;
   const industrySelect = document.getElementById('modalIndustrySelect') as HTMLSelectElement | null;
-  const submitBtn = document.getElementById('modalSubmitBtn');
+  const submitBtn = document.getElementById('modalSubmitBtn') as HTMLButtonElement | null;
+  const modalError = document.getElementById('modalError');
   const decisionLabel = document.getElementById('modalDecisionLabel');
   const decisionInput = document.getElementById('modalDecisionInput') as HTMLTextAreaElement | null;
   const mailtoFallback = document.getElementById('mailtoFallback') as HTMLAnchorElement | null;
+  let activeOrigin = 'modal_propuesta';
+  let activeBtnText = 'Enviar solicitud';
 
   function openModal(mode: string, industry?: string) {
     if (!dialog || !form || !successBox) return;
@@ -138,6 +143,12 @@
       },
     };
     const cfg = modos[mode] ?? modos['full-service'];
+    activeOrigin = mode === 'waitlist' || mode === 'self-service' ? 'modal_waitlist' : 'modal_propuesta';
+    activeBtnText = cfg.btn;
+    if (modalError) {
+      modalError.hidden = true;
+      modalError.textContent = '';
+    }
     if (modeInput) modeInput.value = cfg.label;
     if (kicker) kicker.textContent = cfg.kicker;
     if (title) title.textContent = cfg.title;
@@ -174,19 +185,70 @@
     if (e.target === dialog) dialog.close();
   });
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form || !successBox) return;
+    if (modalError) {
+      modalError.hidden = true;
+      modalError.textContent = '';
+    }
     const data = new FormData(form);
-    const subject = encodeURIComponent(`[Muestral] ${data.get('modalidad')} — ${data.get('empresa')}`);
+    const modalidad = String(data.get('modalidad') || '').trim();
+    const nombre = String(data.get('nombre') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const empresa = String(data.get('empresa') || '').trim();
+    const industria = String(data.get('industria') || '').trim();
+    const decision = String(data.get('decision') || '').trim();
+    const sitioWeb = String(data.get('sitio_web') || '');
+
+    const subject = encodeURIComponent(`[Muestral] ${modalidad} — ${empresa}`);
     const body = encodeURIComponent(
-      `Modalidad: ${data.get('modalidad')}\nNombre: ${data.get('nombre')}\nCorreo: ${data.get('email')}\nEmpresa: ${data.get('empresa')}\nIndustria: ${data.get('industria')}\n\nDecisión a evaluar:\n${data.get('decision')}`
+      `Modalidad: ${modalidad}\nNombre: ${nombre}\nCorreo: ${email}\nEmpresa: ${empresa}\nIndustria: ${industria}\n\nDecisión a evaluar:\n${decision}`
     );
     if (mailtoFallback) {
       mailtoFallback.href = `mailto:hola@muestral.co?subject=${subject}&body=${body}`;
     }
-    form.hidden = true;
-    successBox.hidden = false;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando…';
+    }
+    try {
+      const resp = await fetch('https://app.muestral.co/api/public/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          origen: activeOrigin,
+          modalidad,
+          nombre,
+          email,
+          empresa,
+          industria,
+          mensaje: decision,
+          pagina: window.location.pathname,
+          sitio_web: sitioWeb,
+        }),
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        throw new Error(json.error || 'No se pudo enviar la solicitud. Intenta de nuevo.');
+      }
+      form.reset();
+      form.hidden = true;
+      successBox.hidden = false;
+    } catch (err) {
+      if (modalError) {
+        modalError.textContent =
+          (err instanceof Error ? err.message : 'Error de conexión.') +
+          ' También puedes escribirnos directo a hola@muestral.co.';
+        modalError.hidden = false;
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = activeBtnText;
+      }
+    }
   });
 </script>
 
@@ -302,6 +364,16 @@
     font-size: 12px;
     color: var(--subtle);
     line-height: 1.5;
+  }
+
+  .modal-error {
+    font-size: 13px;
+    color: #b42318;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin: 0;
   }
 
   .modal-note a {

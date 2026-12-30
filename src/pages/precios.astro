@@ -89,6 +89,7 @@ const faqs = [
           </p>
 
           <form id="waitlistForm" class="wl-form">
+            <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;pointer-events:none" />
             <div class="wl-row">
               <label class="wl-field">
                 <span>Nombre y apellido</span>
@@ -125,9 +126,10 @@ const faqs = [
               ></textarea>
             </label>
 
-            <button type="submit" class="btn btn-primary btn-full">
+            <button type="submit" class="btn btn-primary btn-full" id="waitlistSubmitBtn">
               Unirme a la lista de espera →
             </button>
+            <p id="waitlistError" class="wl-error" hidden></p>
 
             <p class="wl-note">
               Sin cobros ni tarjeta. Tratamos tus datos conforme a nuestra
@@ -136,18 +138,18 @@ const faqs = [
           </form>
 
           <div id="waitlistSuccess" class="wl-success" hidden>
-            <div class="pill pill-ok">Registro listo</div>
-            <h3>Gracias por sumarte a la lista de espera.</h3>
+            <div class="pill pill-ok">Cupo reservado</div>
+            <h3>¡Listo! Quedaste en la lista de espera.</h3>
             <p class="sub">
-              Prellenamos tu registro para enviarlo directo a <code>hola@muestral.co</code> y priorizar tu cupo con tarifa fundadora.
+              Recibimos tu solicitud. Te escribimos en menos de 48 horas hábiles para activar tu acceso anticipado con tarifa fundadora.
             </p>
             <div class="wl-success-actions">
-              <a id="waitlistMailto" href="mailto:hola@muestral.co" class="btn btn-primary">
-                Confirmar registro por correo →
-              </a>
               <button type="button" class="btn btn-secondary" id="waitlistResetBtn">
-                Editar datos
+                Registrar otro correo
               </button>
+              <a id="waitlistMailto" href="mailto:hola@muestral.co" class="btn btn-secondary">
+                Escribir a hola@muestral.co
+              </a>
             </div>
           </div>
         </div>
@@ -159,31 +161,76 @@ const faqs = [
 </BaseLayout>
 
 <script>
+  const LEADS_API_URL = 'https://app.muestral.co/api/public/leads';
   const wlForm = document.getElementById('waitlistForm') as HTMLFormElement | null;
   const wlSuccess = document.getElementById('waitlistSuccess');
   const wlMailto = document.getElementById('waitlistMailto') as HTMLAnchorElement | null;
   const wlReset = document.getElementById('waitlistResetBtn');
+  const wlSubmit = document.getElementById('waitlistSubmitBtn') as HTMLButtonElement | null;
+  const wlError = document.getElementById('waitlistError');
 
-  wlForm?.addEventListener('submit', (e) => {
+  wlForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!wlForm || !wlSuccess) return;
+    if (wlError) {
+      wlError.hidden = true;
+      wlError.textContent = '';
+    }
     const data = new FormData(wlForm);
-    const nombre = String(data.get('nombre') || '');
-    const email = String(data.get('email') || '');
-    const empresa = String(data.get('empresa') || '');
-    const modalidad = String(data.get('modalidad_preferida') || '');
-    const feedback = String(data.get('feedback') || '').trim() || '(Sin comentario adicional)';
+    const nombre = String(data.get('nombre') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const empresa = String(data.get('empresa') || '').trim();
+    const modalidad = String(data.get('modalidad_preferida') || '').trim();
+    const feedback = String(data.get('feedback') || '').trim();
+    const sitioWeb = String(data.get('sitio_web') || '');
 
     const subject = encodeURIComponent(`[Muestral · Lista de espera] ${empresa} — ${nombre}`);
     const body = encodeURIComponent(
-      `Solicitud: Lista de espera / Acceso anticipado\nNombre: ${nombre}\nCorreo: ${email}\nEmpresa: ${empresa}\nModalidad preferida: ${modalidad}\n\nQué probaría primero / feedback:\n${feedback}`
+      `Solicitud: Lista de espera / Acceso anticipado\nNombre: ${nombre}\nCorreo: ${email}\nEmpresa: ${empresa}\nModalidad preferida: ${modalidad}\n\nQué probaría primero / feedback:\n${feedback || '(Sin comentario adicional)'}`
     );
-
     if (wlMailto) {
       wlMailto.href = `mailto:hola@muestral.co?subject=${subject}&body=${body}`;
     }
-    wlForm.hidden = true;
-    wlSuccess.hidden = false;
+
+    if (wlSubmit) {
+      wlSubmit.disabled = true;
+      wlSubmit.textContent = 'Registrando…';
+    }
+    try {
+      const resp = await fetch(LEADS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          origen: 'waitlist_precios',
+          modalidad,
+          nombre,
+          email,
+          empresa,
+          mensaje: feedback,
+          pagina: window.location.pathname,
+          sitio_web: sitioWeb,
+        }),
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        throw new Error(json.error || 'No se pudo completar el registro. Intenta de nuevo.');
+      }
+      wlForm.reset();
+      wlForm.hidden = true;
+      wlSuccess.hidden = false;
+    } catch (err) {
+      if (wlError) {
+        wlError.textContent =
+          (err instanceof Error ? err.message : 'Error de conexión.') +
+          ' También puedes escribirnos directo a hola@muestral.co.';
+        wlError.hidden = false;
+      }
+    } finally {
+      if (wlSubmit) {
+        wlSubmit.disabled = false;
+        wlSubmit.textContent = 'Unirme a la lista de espera →';
+      }
+    }
   });
 
   wlReset?.addEventListener('click', () => {
@@ -310,6 +357,16 @@ const faqs = [
     font-size: 12px;
     color: var(--subtle);
     line-height: 1.5;
+  }
+
+  .wl-error {
+    font-size: 13px;
+    color: #b42318;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin: 0;
   }
 
   .wl-note a {
